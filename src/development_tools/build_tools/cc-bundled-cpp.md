@@ -7,7 +7,7 @@ Linking a bundled C++ library is very similar to linking a bundled C library. Th
 
 `build.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_bundled_cpp/build.rs }}
 ```
 
@@ -19,7 +19,7 @@ Linking a bundled C++ library is very similar to linking a bundled C library. Th
 
 `src/main.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_bundled_cpp/src/main.rs }}
 ```
 

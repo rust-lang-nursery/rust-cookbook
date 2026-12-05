@@ -11,7 +11,7 @@ when run. Cargo sets some [environment variables][cargo-env] which may be useful
 
 `build.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_defines/build.rs }}
 ```
 
@@ -23,7 +23,7 @@ when run. Cargo sets some [environment variables][cargo-env] which may be useful
 
 `src/main.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_defines/src/main.rs }}
 ```
 
