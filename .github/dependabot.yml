@@ -33,6 +33,7 @@ updates:
       - "/crates/development_tools/build_tools/cc_defines"
       - "/crates/development_tools/build_tools/cc_external_static"
       - "/crates/development_tools/build_tools/cc_shared_library"
+      - "/crates/development_tools/debugging/config_log"
       - "/crates/development_tools/debugging/log4rs"
       - "/crates/development_tools/debugging/syslog"
       - "/crates/development_tools/debugging/tracing"
