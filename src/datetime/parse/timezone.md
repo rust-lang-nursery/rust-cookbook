@@ -2,10 +2,9 @@
 
 [![jiff-badge]][jiff] [![cat-date-and-time-badge]][cat-date-and-time]
 
-Use `jiff` when the time zone name must survive a round trip through text;
-see [Choosing between chrono, time and jiff]. Parses an RFC 9557 string, which includes an IANA time zone name
+Parses an RFC 9557 string, which includes an IANA time zone name
 (`[America/New_York]`) as well as the offset, into a [`ZonedDateTime`] using
-[`FromStr`]. Output is formatted with [`ZonedDateTime::strftime`], which can print the
+[`FromStr`], so the time zone survives a round trip through text. Output is formatted with [`ZonedDateTime::strftime`], which can print the
 zone abbreviation (`EDT`), and [`strtime::parse`] handles custom patterns.
 Invalid input returns an `Err`.
 

@@ -76,8 +76,6 @@ Keep lines sorted.
 [bzip2]: https://docs.rs/bzip2/
 [cc-badge]: https://img.shields.io/crates/v/cc.svg?label=cc
 [cc]: https://docs.rs/cc
-[chrono-badge]: https://img.shields.io/crates/v/chrono.svg?label=chrono
-[chrono]: https://docs.rs/chrono/
 [clap-badge]: https://img.shields.io/crates/v/clap.svg?label=clap
 [clap]: https://docs.rs/clap/
 [config-badge]: https://img.shields.io/crates/v/config.svg?label=config

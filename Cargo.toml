@@ -11,6 +11,7 @@ members = [
   "crates/data_structures/bitfield",
   "crates/datetime/*",
   "crates/development_tools/build_tools/*",
+  "crates/development_tools/debugging/config_log",
   "crates/development_tools/debugging/log4rs",
   "crates/development_tools/debugging/syslog",
   "crates/development_tools/debugging/tracing",
@@ -92,7 +93,6 @@ base64 = { version = "0.23", optional = true }
 bitflags = { version = "2", optional = true }
 bzip2 = { version = "0.6", optional = true }
 cc = { version = "1", optional = true }
-chrono = "0.4"
 clap = { version = "4.5", features = ["derive"] }
 config = { version = "0.15", optional = true }
 confy = { version = "2", optional = true }
