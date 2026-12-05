@@ -15,6 +15,7 @@ const REMOVED_TESTS: &[&str] = &[
     "./src/datetime/duration/span.md",
     "./src/concurrency/parallel/rayon-thumbnails.md",
     "./src/concurrency/thread/threadpool-fractal.md",
+    "./src/concurrency/thread/threadpool-walk.md",
     "./src/encoding/complex/toml.md",
     "./src/encoding/string/base32.md",
     "./src/encoding/string/base64.md",

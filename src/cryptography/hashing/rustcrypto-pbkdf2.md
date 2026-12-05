@@ -1,9 +1,8 @@
-## Salt and hash a password with PBKDF2 using pbkdf2
+## Salt and hash a password with PBKDF2
 
 [![pbkdf2-badge]][pbkdf2] [![cat-cryptography-badge]][cat-cryptography]
 
-Use this form when you want to store a single string per user; see
-[Choosing between ring and RustCrypto]. [`Pbkdf2::hash_password`] generates a
+This form stores a single string per user. [`Pbkdf2::hash_password`] generates a
 random salt and returns a PHC string such as
 `$pbkdf2-sha256$i=600000,l=32$salt$hash`, which holds the algorithm, iteration
 count, salt and hash together. [`Pbkdf2::verify_password`] reads those
