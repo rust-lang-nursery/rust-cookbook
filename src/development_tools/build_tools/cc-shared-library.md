@@ -37,7 +37,7 @@ that `OUT_DIR`, so the example runs without manually setting
 
 `build.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_shared_library/build.rs }}
 ```
 
@@ -61,7 +61,7 @@ that `OUT_DIR`, so the example runs without manually setting
 
 `src/main.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_shared_library/src/main.rs }}
 ```
 

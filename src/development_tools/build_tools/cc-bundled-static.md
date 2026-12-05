@@ -16,7 +16,7 @@ For more complex build requirements, [`cc::Build`][cc-build] offers a full suite
 
 `build.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_bundled_static/build.rs }}
 ```
 
@@ -28,7 +28,7 @@ For more complex build requirements, [`cc::Build`][cc-build] offers a full suite
 
 `src/main.rs`
 
-```rust
+```rust,noplayground
 {{#include ../../../crates/development_tools/build_tools/cc_bundled_static/src/main.rs }}
 ```
 
