@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-46271efe.js";
+            window.path_to_searchindex_js = "../searchindex-220070f9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-99bd5099.js"></script>
+        <script src="../toc-ce9fa017.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -282,79 +282,87 @@ fn main() {
         println!("{:2} parcels: {:&gt;10.2?}", parcels, mean);
     }
 }</code></pre>
-<h2 id="choosing-between-chrono-time-and-jiff"><a class="header" href="#choosing-between-chrono-time-and-jiff">Choosing between chrono, time and jiff</a></h2>
-<!-- not-a-recipe -->
-<ul>
-<li><a href="https://docs.rs/chrono/"><code>chrono</code></a> and <a href="https://docs.rs/time/"><code>time</code></a> are both very widely used, and both are supported by
-crates such as <code>serde</code>, <code>diesel</code> and <code>sqlx</code>. <code>chrono</code> has a larger API, but
-needs the separate <a href="https://docs.rs/chrono-tz/"><code>chrono-tz</code></a> crate for IANA time zones. <code>time</code> is smaller
-and only knows fixed UTC offsets, with no time zone database.</li>
-<li><a href="https://docs.rs/jiff/"><code>jiff</code></a> has IANA time zone support built in, using the system’s time zone
-database, or a bundled copy on platforms without one. Its <a href="https://docs.rs/jiff/*/jiff/struct.Span.html"><code>Span</code></a> and
-<a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html"><code>ZonedDateTime</code></a> types make DST-aware arithmetic the default. It has fewer
-third-party integrations so far. Its author explains the design in
-<a href="https://burntsushi.net/jiff/">A datetime library for Rust</a>.</li>
-<li><code>jiff</code> has reached 1.0, so its API is stable. <code>chrono</code> and <code>time</code> are still
-pre-1.0, so their APIs may still change.</li>
-</ul>
-<p>If your code works with time zones and has no existing <code>chrono</code> or <code>time</code>
-dependency, <code>jiff</code> is worth considering. Otherwise stay with whatever your
-dependencies already use.</p>
-<h2 id="perform-checked-date-and-time-calculations"><a class="header" href="#perform-checked-date-and-time-calculations">Perform checked date and time calculations</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Calculates and displays the date and time two weeks from now using
-<a href="https://docs.rs/chrono/*/chrono/struct.Date.html#method.checked_add_signed"><code>DateTime::checked_add_signed</code></a> and the date of the day before that using
-<a href="https://docs.rs/chrono/*/chrono/struct.Date.html#method.checked_sub_signed"><code>DateTime::checked_sub_signed</code></a>. The methods return None if the date and time
-cannot be calculated.</p>
-<p>Escape sequences that are available for the
-<a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.format"><code>DateTime::format</code></a> can be found at <a href="https://docs.rs/chrono/*/chrono/format/strftime/index.html"><code>chrono::format::strftime</code></a>.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::{DateTime, Duration, Utc};
-
-fn day_earlier(date_time: DateTime&lt;Utc&gt;) -&gt; Option&lt;DateTime&lt;Utc&gt;&gt; {
-    date_time.checked_sub_signed(Duration::days(1))
-}
+<h2 id="perform-checked-date-and-time-calculations-with-duration"><a class="header" href="#perform-checked-date-and-time-calculations-with-duration">Perform checked date and time calculations with Duration</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/time/" title="Open time on docs.rs">time</a><button type="button" class="crate-chip-copy" data-copy="time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }" title="Copy time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }" aria-label="Copy time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/time-rs/time" title="Open time source repository" aria-label="time source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Adds a <a href="https://doc.rust-lang.org/std/time/struct.Duration.html"><code>Duration</code></a> with <a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.checked_add"><code>OffsetDateTime::checked_add</code></a>, which returns <code>None</code>
+on overflow. A <a href="https://doc.rust-lang.org/std/time/struct.Duration.html"><code>Duration</code></a> is an exact length of time, so a day is always 24
+hours and daylight saving time is not applied. Subtracting two datetimes gives
+the <a href="https://doc.rust-lang.org/std/time/struct.Duration.html"><code>Duration</code></a> between them.</p>
+<blockquote>
+<p>This recipe requires the <a href="https://docs.rs/crate/time/*/features#macros"><code>macros</code></a> feature flag of <code>time</code> to be enabled in <code>Cargo.toml</code>.</p>
+</blockquote>
+<pre class="playground"><code class="language-rust edition2018">use time::macros::datetime;
+use time::{Duration, OffsetDateTime};
 
 fn main() {
-    let now = Utc::now();
-    println!("{}", now);
+    let start = datetime!(2024-03-09 12:00 -5);
 
-    let almost_three_weeks_from_now = now
-        .checked_add_signed(Duration::weeks(2))
-        .and_then(|in_2weeks| in_2weeks.checked_add_signed(Duration::weeks(1)))
-        .and_then(day_earlier);
+    // A `Duration` is an exact length of time, so a "day" is always 24 hours.
+    // There is no time zone database, so DST changes are not applied.
+    let next_day = start.checked_add(Duration::days(1));
+    println!("{start} + 1 day = {next_day:?}");
 
-    match almost_three_weeks_from_now {
-        Some(x) =&gt; println!("{}", x),
-        None =&gt; eprintln!("Almost three weeks from now overflows!"),
-    }
+    let later = start
+        .checked_add(Duration::weeks(2))
+        .and_then(|t| t.checked_add(Duration::hours(27)));
+    println!("Two weeks and 27 hours later: {later:?}");
 
-    match now.checked_add_signed(Duration::max_value()) {
-        Some(x) =&gt; println!("{}", x),
-        None =&gt; eprintln!(
-            "We can't use chrono to tell the time for the Solar System to complete more than one full orbit around the galactic center."
-        ),
-    }
+    // `checked_add` returns `None` on overflow instead of panicking.
+    let overflow = start.checked_add(Duration::MAX);
+    println!("Overflow is None: {}", overflow.is_none());
+
+    let end: OffsetDateTime = datetime!(2024-03-12 09:30 -4);
+    let diff = end - start;
+    println!(
+        "Until {end}: {}h {}m",
+        diff.whole_hours(),
+        diff.whole_minutes() % 60
+    );
 }</code></pre>
-<h2 id="convert-a-local-time-to-another-timezone"><a class="header" href="#convert-a-local-time-to-another-timezone">Convert a local time to another timezone</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Gets the local time and displays it using <a href="https://docs.rs/chrono/*/chrono/offset/struct.Local.html#method.now"><code>offset::Local::now</code></a> and then converts it to the UTC standard using the <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.from_utc"><code>DateTime::from_utc</code></a> struct method. A time is then converted using the <a href="https://docs.rs/chrono/*/chrono/offset/struct.FixedOffset.html"><code>offset::FixedOffset</code></a> struct and the UTC time is then converted to UTC+8 and UTC-2.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::{DateTime, FixedOffset, Local, Utc};
+<h2 id="perform-calendar-arithmetic-with-span"><a class="header" href="#perform-calendar-arithmetic-with-span">Perform calendar arithmetic with Span</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/jiff/" title="Open jiff on docs.rs">jiff</a><button type="button" class="crate-chip-copy" data-copy="jiff = &quot;1.0&quot;" title="Copy jiff = &quot;1.0&quot;" aria-label="Copy jiff = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/BurntSushi/jiff" title="Open jiff source repository" aria-label="jiff source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>A <a href="https://docs.rs/jiff/*/jiff/struct.Span.html"><code>Span</code></a> is a duration made of calendar units such as days and weeks as
+well as clock units. <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.checked_add"><code>ZonedDateTime::checked_add</code></a> applies it with the time zone taken
+into account, so adding one day to 12:00 before a spring-forward change gives
+12:00 the next day, while adding 24 hours gives 13:00. <code>checked_add</code> returns an
+<code>Err</code> rather than panicking on overflow, and <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.until"><code>ZonedDateTime::until</code></a> computes the
+difference between two datetimes.</p>
+<pre class="playground"><code class="language-rust edition2018">use jiff::{Span, SpanRound, Unit, ZonedDateTime, civil};
 
-fn main() {
-    let local_time = Local::now();
-    let utc_time = DateTime::&lt;Utc&gt;::from_utc(local_time.naive_utc(), Utc);
-    let china_timezone = FixedOffset::east(8 * 3600);
-    let rio_timezone = FixedOffset::west(2 * 3600);
-    println!("Local time now is {}", local_time);
-    println!("UTC time now is {}", utc_time);
-    println!(
-        "Time in Hong Kong now is {}",
-        utc_time.with_timezone(&amp;china_timezone)
-    );
-    println!(
-        "Time in Rio de Janeiro now is {}",
-        utc_time.with_timezone(&amp;rio_timezone)
-    );
+fn main() -&gt; Result&lt;(), jiff::Error&gt; {
+    let start = civil::date(2024, 3, 9)
+        .at(12, 0, 0, 0)
+        .in_tz("America/New_York")?;
+
+    // Calendar-aware arithmetic: clocks spring forward on March 10, so that day
+    // is only 23 hours long. Adding one day still lands on 12:00, while adding
+    // 24 hours lands on 13:00.
+    let next_day = start.checked_add(Span::new().days(1))?;
+    println!("{start} + 1 day   = {next_day}");
+
+    let in_24_hours = start.checked_add(Span::new().hours(24))?;
+    println!("{start} + 24 hours = {in_24_hours}");
+
+    // Mixed units, and checked_add returns `Err` on overflow instead of panicking.
+    let later = start.checked_add(Span::new().weeks(2).days(1).hours(3))?;
+    println!("Two weeks, a day and 3 hours later: {later}");
+
+    let overflow = start.checked_add(Span::new().years(10_000));
+    println!("Overflow is an error: {}", overflow.is_err());
+
+    // The difference between two datetimes, balanced up to hours.
+    let end: ZonedDateTime = "2024-03-12T09:30:00-04:00[America/New_York]".parse()?;
+    let diff = start.until((Unit::Hour, &amp;end))?;
+    println!("Until {end}: {diff:#}");
+
+    let rounded = start.until(&amp;end)?.round(
+        SpanRound::new()
+            .largest(Unit::Day)
+            .smallest(Unit::Hour)
+            .relative(&amp;start),
+    )?;
+    println!("Rounded: {rounded:#}");
+    Ok(())
 }</code></pre>
 <!--
 Links, in a few categories. Follow the existing structure.

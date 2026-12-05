@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-46271efe.js";
+            window.path_to_searchindex_js = "../searchindex-220070f9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-99bd5099.js"></script>
+        <script src="../toc-ce9fa017.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,116 +182,151 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="parsing-and-displaying"><a class="header" href="#parsing-and-displaying">Parsing and Displaying</a></h1>
-<h2 id="examine-the-date-and-time"><a class="header" href="#examine-the-date-and-time">Examine the date and time</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Gets the current UTC <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html"><code>DateTime</code></a> and its hour/minute/second via <a href="https://docs.rs/chrono/*/chrono/trait.Timelike.html"><code>Timelike</code></a>
-and its year/month/day/weekday via <a href="https://docs.rs/chrono/*/chrono/trait.Datelike.html"><code>Datelike</code></a>.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::{Datelike, Timelike, Utc};
-
-fn main() {
-    let now = Utc::now();
-
-    let (is_pm, hour) = now.hour12();
-    println!(
-        "The current UTC time is {:02}:{:02}:{:02} {}",
-        hour,
-        now.minute(),
-        now.second(),
-        if is_pm { "PM" } else { "AM" }
-    );
-    println!(
-        "And there have been {} seconds since midnight",
-        now.num_seconds_from_midnight()
-    );
-
-    let (is_common_era, year) = now.year_ce();
-    println!(
-        "The current UTC date is {}-{:02}-{:02} {:?} ({})",
-        year,
-        now.month(),
-        now.day(),
-        now.weekday(),
-        if is_common_era { "CE" } else { "BCE" }
-    );
-    println!(
-        "And the Common Era began {} days ago",
-        now.num_days_from_ce()
-    );
-}</code></pre>
 <h2 id="convert-date-to-unix-timestamp-and-vice-versa"><a class="header" href="#convert-date-to-unix-timestamp-and-vice-versa">Convert date to UNIX timestamp and vice versa</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Converts a date given by <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveDate.html#method.from_ymd"><code>NaiveDate::from_ymd</code></a> and <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveTime.html#method.from_hms"><code>NaiveTime::from_hms</code></a>
-to <a href="https://en.wikipedia.org/wiki/Unix_time">UNIX timestamp</a> using <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveDateTime.html#method.timestamp"><code>NaiveDateTime::timestamp</code></a>.
-Then it calculates what was the date after one billion seconds
-since January 1, 1970 0:00:00 UTC, using <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveDateTime.html#method.from_timestamp"><code>NaiveDateTime::from_timestamp</code></a>.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::{NaiveDate, NaiveDateTime};
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/time/" title="Open time on docs.rs">time</a><button type="button" class="crate-chip-copy" data-copy="time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }" title="Copy time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }" aria-label="Copy time = { version = &quot;0.3&quot;, features = [&quot;macros&quot;] }"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/time-rs/time" title="Open time source repository" aria-label="time source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Converts a date and time given with the <a href="https://docs.rs/time/*/time/macros/macro.datetime.html"><code>datetime!</code></a> macro to a <a href="https://en.wikipedia.org/wiki/Unix_time">UNIX timestamp</a>
+using <a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.unix_timestamp"><code>OffsetDateTime::unix_timestamp</code></a>. Then it calculates what the date was
+after one billion seconds since January 1, 1970 0:00:00 UTC, using
+<a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.from_unix_timestamp"><code>OffsetDateTime::from_unix_timestamp</code></a> and <a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.checked_add"><code>OffsetDateTime::checked_add</code></a>.</p>
+<blockquote>
+<p>This recipe requires the <a href="https://docs.rs/crate/time/*/features#macros"><code>macros</code></a> feature flag of <code>time</code> to be enabled in <code>Cargo.toml</code>.</p>
+</blockquote>
+<pre class="playground"><code class="language-rust edition2018">use time::{Duration, OffsetDateTime};
 
-fn main() {
-    let date_time: NaiveDateTime = NaiveDate::from_ymd(2017, 11, 12).and_hms(17, 33, 44);
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    // Create a datetime at 2017-11-12 17:33:44 UTC and convert to UNIX timestamp.
+    let dt = time::macros::datetime!(2017-11-12 17:33:44 +0);
     println!(
         "Number of seconds between 1970-01-01 00:00:00 and {} is {}.",
-        date_time,
-        date_time.timestamp()
+        dt,
+        dt.unix_timestamp()
     );
 
-    let date_time_after_a_billion_seconds = NaiveDateTime::from_timestamp(1_000_000_000, 0);
+    // Calculate what the date was after one billion seconds since the UNIX epoch.
+    let after_billion = OffsetDateTime::from_unix_timestamp(0)?
+        .checked_add(Duration::seconds(1_000_000_000))
+        .ok_or("timestamp overflow")?;
     println!(
         "Date after a billion seconds since 1970-01-01 00:00:00 was {}.",
-        date_time_after_a_billion_seconds
+        after_billion
     );
+
+    Ok(())
 }</code></pre>
 <h2 id="display-formatted-date-and-time"><a class="header" href="#display-formatted-date-and-time">Display formatted date and time</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Gets and displays the current time in UTC using <a href="https://docs.rs/chrono/*/chrono/offset/struct.Utc.html#method.now"><code>Utc::now</code></a>. Formats the
-current time in the well-known formats <a href="https://www.ietf.org/rfc/rfc2822.txt">RFC 2822</a> using <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.to_rfc2822"><code>DateTime::to_rfc2822</code></a>
-and <a href="https://www.ietf.org/rfc/rfc3339.txt">RFC 3339</a> using <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.to_rfc3339"><code>DateTime::to_rfc3339</code></a>, and in a custom format using
-<a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.format"><code>DateTime::format</code></a>.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::{DateTime, Utc};
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/jiff/" title="Open jiff on docs.rs">jiff</a><button type="button" class="crate-chip-copy" data-copy="jiff = &quot;1.0&quot;" title="Copy jiff = &quot;1.0&quot;" aria-label="Copy jiff = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/BurntSushi/jiff" title="Open jiff source repository" aria-label="jiff source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Gets the current time with <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.now"><code>ZonedDateTime::now</code></a> and converts it to UTC with
+<a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.in_tz"><code>ZonedDateTime::in_tz</code></a>. Formats it in the well-known formats <a href="https://www.ietf.org/rfc/rfc2822.txt">RFC 2822</a> using
+<a href="https://docs.rs/jiff/*/jiff/fmt/rfc2822/fn.to_string.html"><code>rfc2822::to_string</code></a> and <a href="https://www.ietf.org/rfc/rfc3339.txt">RFC 3339</a> by displaying its <a href="https://docs.rs/jiff/*/jiff/struct.Timestamp.html"><code>Timestamp</code></a>, and in a
+custom format using <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.strftime"><code>ZonedDateTime::strftime</code></a>.</p>
+<p>The conversion specifiers available to <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.strftime"><code>ZonedDateTime::strftime</code></a> are listed in
+<a href="https://docs.rs/jiff/*/jiff/fmt/strtime/index.html"><code>jiff::fmt::strtime</code></a>.</p>
+<pre class="playground"><code class="language-rust edition2018">use jiff::{ZonedDateTime, fmt::rfc2822};
 
-fn main() {
-    let now: DateTime&lt;Utc&gt; = Utc::now();
+fn main() -&gt; Result&lt;(), jiff::Error&gt; {
+    let now = ZonedDateTime::now().in_tz("UTC")?;
 
-    println!("UTC now is: {}", now);
-    println!("UTC now in RFC 2822 is: {}", now.to_rfc2822());
-    println!("UTC now in RFC 3339 is: {}", now.to_rfc3339());
+    println!("UTC now is: {now}");
+    println!("UTC now in RFC 2822 is: {}", rfc2822::to_string(&amp;now)?);
+    println!("UTC now in RFC 3339 is: {}", now.timestamp());
     println!(
         "UTC now in a custom format is: {}",
-        now.format("%a %b %e %T %Y")
+        now.strftime("%a %b %e %T %Y")
     );
+    Ok(())
 }</code></pre>
-<h2 id="parse-string-into-datetime-struct"><a class="header" href="#parse-string-into-datetime-struct">Parse string into DateTime struct</a></h2>
-<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/chrono/" title="Open chrono on docs.rs">chrono</a><button type="button" class="crate-chip-copy" data-copy="chrono = &quot;0.4&quot;" title="Copy chrono = &quot;0.4&quot;" aria-label="Copy chrono = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20chrono%3A%3A%7BDateTime%2C%20Duration%2C%20Utc%7D%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20now%3A%20DateTime%3CUtc%3E%20%3D%20Utc%3A%3Anow%28%29%3B%0A%20%20%20%20println%21%28%22now%3A%20%20%20%20%20%20%7B%7D%22%2C%20now.format%28%22%25Y-%25m-%25d%20%25H%3A%25M%3A%25S%22%29%29%3B%0A%20%20%20%20println%21%28%22tomorrow%3A%20%7B%7D%22%2C%20%28now%20%2B%20Duration%3A%3Adays%281%29%29.to_rfc3339%28%29%29%3B%0A%7D%0A" title="Try chrono in the Rust Playground" aria-label="Try chrono in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/chronotope/chrono" title="Open chrono source repository" aria-label="chrono source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
-<p>Parses a <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html"><code>DateTime</code></a> struct from strings representing the well-known formats
-<a href="https://www.ietf.org/rfc/rfc2822.txt">RFC 2822</a>, <a href="https://www.ietf.org/rfc/rfc3339.txt">RFC 3339</a>, and a custom format, using
-<a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.parse_from_rfc2822"><code>DateTime::parse_from_rfc2822</code></a>, <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.parse_from_rfc3339"><code>DateTime::parse_from_rfc3339</code></a>, and
-<a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.parse_from_str"><code>DateTime::parse_from_str</code></a> respectively.</p>
-<p>Escape sequences that are available for the <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.parse_from_str"><code>DateTime::parse_from_str</code></a> can be
-found at <a href="https://docs.rs/chrono/*/chrono/format/strftime/index.html"><code>chrono::format::strftime</code></a>. Note that the <a href="https://docs.rs/chrono/*/chrono/struct.DateTime.html#method.parse_from_str"><code>DateTime::parse_from_str</code></a>
-requires that such a DateTime struct must be creatable that it uniquely
-identifies a date and a time. For parsing dates and times without timezones use
-<a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveDate.html"><code>NaiveDate</code></a>, <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveTime.html"><code>NaiveTime</code></a>, and <a href="https://docs.rs/chrono/*/chrono/naive/struct.NaiveDateTime.html"><code>NaiveDateTime</code></a>.</p>
-<pre class="playground"><code class="language-rust edition2024">use chrono::format::ParseError;
-use chrono::{DateTime, NaiveDate, NaiveDateTime, NaiveTime};
+<h2 id="parse-a-string-into-a-date-and-time"><a class="header" href="#parse-a-string-into-a-date-and-time">Parse a string into a date and time</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/jiff/" title="Open jiff on docs.rs">jiff</a><button type="button" class="crate-chip-copy" data-copy="jiff = &quot;1.0&quot;" title="Copy jiff = &quot;1.0&quot;" aria-label="Copy jiff = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/BurntSushi/jiff" title="Open jiff source repository" aria-label="jiff source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Parses strings in the well-known formats <a href="https://www.ietf.org/rfc/rfc2822.txt">RFC 2822</a> and <a href="https://www.ietf.org/rfc/rfc3339.txt">RFC 3339</a>, and in a
+custom format, using <a href="https://docs.rs/jiff/*/jiff/fmt/rfc2822/fn.parse.html"><code>rfc2822::parse</code></a>, <a href="https://doc.rust-lang.org/std/primitive.str.html#method.parse"><code>str::parse</code></a> into a <a href="https://docs.rs/jiff/*/jiff/struct.Timestamp.html"><code>Timestamp</code></a>,
+and <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.strptime"><code>ZonedDateTime::strptime</code></a> respectively.</p>
+<p>The conversion specifiers available to <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.strptime"><code>ZonedDateTime::strptime</code></a> are listed in
+<a href="https://docs.rs/jiff/*/jiff/fmt/strtime/index.html"><code>jiff::fmt::strtime</code></a>. A <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html"><code>ZonedDateTime</code></a> must identify a single instant, so
+the input needs an offset or time zone. For dates and times without one, parse
+into the civil types <a href="https://docs.rs/jiff/*/jiff/civil/struct.Date.html"><code>Date</code></a>, <a href="https://docs.rs/jiff/*/jiff/civil/struct.Time.html"><code>Time</code></a> and <a href="https://docs.rs/jiff/*/jiff/civil/struct.DateTime.html"><code>DateTime</code></a>.</p>
+<pre class="playground"><code class="language-rust edition2018">use jiff::civil::{Date, DateTime, Time};
+use jiff::{Timestamp, ZonedDateTime, fmt::rfc2822};
 
-fn main() -&gt; Result&lt;(), ParseError&gt; {
-    let rfc2822 = DateTime::parse_from_rfc2822("Tue, 1 Jul 2003 10:52:37 +0200")?;
-    println!("{}", rfc2822);
+fn main() -&gt; Result&lt;(), jiff::Error&gt; {
+    let rfc2822 = rfc2822::parse("Tue, 1 Jul 2003 10:52:37 +0200")?;
+    println!("{rfc2822}");
 
-    let rfc3339 = DateTime::parse_from_rfc3339("1996-12-19T16:39:57-08:00")?;
-    println!("{}", rfc3339);
+    let rfc3339: Timestamp = "1996-12-19T16:39:57-08:00".parse()?;
+    println!("{rfc3339}");
 
-    let custom = DateTime::parse_from_str("5.8.1994 8:00 am +0000", "%d.%m.%Y %H:%M %P %z")?;
-    println!("{}", custom);
+    let custom = ZonedDateTime::strptime("%d.%m.%Y %l:%M %P %z", "5.8.1994 8:00 am +0000")?;
+    println!("{custom}");
 
-    let time_only = NaiveTime::parse_from_str("23:56:04", "%H:%M:%S")?;
-    println!("{}", time_only);
+    let time_only = Time::strptime("%H:%M:%S", "23:56:04")?;
+    println!("{time_only}");
 
-    let date_only = NaiveDate::parse_from_str("2015-09-05", "%Y-%m-%d")?;
-    println!("{}", date_only);
+    let date_only: Date = "2015-09-05".parse()?;
+    println!("{date_only}");
 
-    let no_timezone = NaiveDateTime::parse_from_str("2015-09-05 23:56:04", "%Y-%m-%d %H:%M:%S")?;
-    println!("{}", no_timezone);
+    let no_timezone = DateTime::strptime("%Y-%m-%d %H:%M:%S", "2015-09-05 23:56:04")?;
+    println!("{no_timezone}");
 
+    Ok(())
+}</code></pre>
+<h2 id="parse-and-format-a-datetime-with-format-descriptions"><a class="header" href="#parse-and-format-a-datetime-with-format-descriptions">Parse and format a datetime with format descriptions</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/time/" title="Open time on docs.rs">time</a><button type="button" class="crate-chip-copy" data-copy="time = { version = &quot;0.3&quot;, features = [&quot;formatting&quot;, &quot;macros&quot;, &quot;parsing&quot;] }" title="Copy time = { version = &quot;0.3&quot;, features = [&quot;formatting&quot;, &quot;macros&quot;, &quot;parsing&quot;] }" aria-label="Copy time = { version = &quot;0.3&quot;, features = [&quot;formatting&quot;, &quot;macros&quot;, &quot;parsing&quot;] }"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/time-rs/time" title="Open time source repository" aria-label="time source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Parses an RFC 3339 string with <a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.parse"><code>OffsetDateTime::parse</code></a> and <a href="https://docs.rs/time/*/time/format_description/well_known/struct.Rfc3339.html"><code>Rfc3339</code></a>.
+Custom patterns are written with the <a href="https://docs.rs/time/*/time/macros/macro.format_description.html"><code>format_description!</code></a> macro, so a typo
+in <code>"[hour repr:12]"</code> is a build error rather than a runtime one, and used with
+<a href="https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.format"><code>OffsetDateTime::format</code></a> and <a href="https://docs.rs/time/*/time/struct.Date.html#method.parse"><code>Date::parse</code></a>. Invalid input returns an
+<code>Err</code>.</p>
+<blockquote>
+<p>This recipe requires the <a href="https://docs.rs/crate/time/*/features#formatting"><code>formatting</code></a>, <a href="https://docs.rs/crate/time/*/features#macros"><code>macros</code></a> and <a href="https://docs.rs/crate/time/*/features#parsing"><code>parsing</code></a> feature flags of <code>time</code> to be enabled in <code>Cargo.toml</code>.</p>
+</blockquote>
+<pre class="playground"><code class="language-rust edition2018">use time::format_description::well_known::Rfc3339;
+use time::macros::format_description;
+use time::{Date, OffsetDateTime};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let parsed = OffsetDateTime::parse("2024-07-11T01:14:00-04:00", &amp;Rfc3339)?;
+    println!("Parsed:    {parsed}");
+
+    let format = format_description!(
+        "[weekday], [month repr:long] [day padding:none], [year] at [hour repr:12 padding:none]:[minute] [period] [offset_hour sign:mandatory]:[offset_minute]"
+    );
+    println!("Formatted: {}", parsed.format(&amp;format)?);
+
+    // Parsing with a custom format description.
+    let date = Date::parse("11/07/2024", format_description!("[day]/[month]/[year]"))?;
+    println!("Custom:    {date}");
+
+    // Invalid input is an `Err`, not a panic.
+    let bad = OffsetDateTime::parse("not a date", &amp;Rfc3339);
+    println!("Invalid:   {}", bad.is_err());
+    Ok(())
+}</code></pre>
+<h2 id="parse-and-format-a-datetime-with-a-time-zone"><a class="header" href="#parse-and-format-a-datetime-with-a-time-zone">Parse and format a datetime with a time zone</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/jiff/" title="Open jiff on docs.rs">jiff</a><button type="button" class="crate-chip-copy" data-copy="jiff = &quot;1.0&quot;" title="Copy jiff = &quot;1.0&quot;" aria-label="Copy jiff = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/BurntSushi/jiff" title="Open jiff source repository" aria-label="jiff source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/date-and-time">Date and time</a></p>
+<p>Parses an RFC 9557 string, which includes an IANA time zone name
+(<code>[America/New_York]</code>) as well as the offset, into a <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html"><code>ZonedDateTime</code></a> using
+<a href="https://doc.rust-lang.org/std/str/trait.FromStr.html"><code>FromStr</code></a>, so the time zone survives a round trip through text. Output is formatted with <a href="https://docs.rs/jiff/*/jiff/struct.ZonedDateTime.html#method.strftime"><code>ZonedDateTime::strftime</code></a>, which can print the
+zone abbreviation (<code>EDT</code>), and <a href="https://docs.rs/jiff/*/jiff/fmt/strtime/fn.parse.html"><code>strtime::parse</code></a> handles custom patterns.
+Invalid input returns an <code>Err</code>.</p>
+<pre class="playground"><code class="language-rust edition2018">use jiff::ZonedDateTime;
+use jiff::civil::Date;
+use jiff::fmt::strtime;
+
+fn main() -&gt; Result&lt;(), jiff::Error&gt; {
+    // RFC 9557 strings carry an IANA time zone name alongside the offset.
+    let zoned: ZonedDateTime = "2024-07-11T01:14:00-04:00[America/New_York]".parse()?;
+    println!("Parsed:    {zoned}");
+    println!(
+        "Formatted: {}",
+        zoned.strftime("%A, %B %-d, %Y at %-I:%M %p %Z")
+    );
+
+    // Parsing with a custom strftime-style pattern.
+    let date: Date = strtime::parse("%d/%m/%Y", "11/07/2024")?.to_date()?;
+    println!("Custom:    {date}");
+
+    // Invalid input is an `Err`, not a panic.
+    let bad = "not a date".parse::&lt;ZonedDateTime&gt;();
+    println!("Invalid:   {}", bad.is_err());
     Ok(())
 }</code></pre>
 <!--
@@ -309,7 +344,7 @@ Keep lines sorted.
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../datetime/jiff.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../datetime/timezone.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -323,7 +358,7 @@ Keep lines sorted.
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../datetime/jiff.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../datetime/timezone.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
