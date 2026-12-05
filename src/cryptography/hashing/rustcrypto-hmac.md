@@ -1,9 +1,9 @@
-## Sign and verify a message with HMAC using hmac and sha2
+## Sign and verify a message with HMAC digest
 
 [![hmac-badge]][hmac] [![sha2-badge]][sha2] [![cat-cryptography-badge]][cat-cryptography]
 
-Use `hmac` when the hash function should be chosen with a type alias; see
-[Choosing between ring and RustCrypto]. [`Hmac`] wraps any hash from the
+The hash function is chosen with a type alias; see
+[The RustCrypto crates]. [`Hmac`] wraps any hash from the
 RustCrypto family, so `type HmacSha256 = Hmac<Sha256>` becomes SHA-512 by
 changing one word. [`Mac::finalize`] computes the tag and
 [`Mac::verify_slice`] compares a tag in constant time.
