@@ -41,6 +41,7 @@
 - [Cryptography](cryptography.md)
   - [Hashing](cryptography/hashing.md)
   - [Extensible RustCrypto](cryptography/extensible.md)
+  - [Post-Quantum](cryptography/post-quantum.md)
 - [Data Structures](data_structures.md)
   - [Bitfield](data_structures/bitfield.md)
   - [Collections](data_structures/collections.md)

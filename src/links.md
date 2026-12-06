@@ -66,6 +66,8 @@ Keep lines sorted.
 [anyhow]: https://docs.rs/anyhow/
 [argon2-badge]: https://img.shields.io/crates/v/argon2.svg?label=argon2
 [argon2]: https://docs.rs/argon2/
+[aws-lc-rs-badge]: https://img.shields.io/crates/v/aws-lc-rs.svg?label=aws-lc-rs
+[aws-lc-rs]: https://docs.rs/aws-lc-rs/
 [axum-badge]: https://img.shields.io/crates/v/axum.svg?label=axum
 [axum]: https://docs.rs/axum/
 [base64-badge]: https://img.shields.io/crates/v/base64.svg?label=base64

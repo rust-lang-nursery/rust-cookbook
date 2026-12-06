@@ -21,6 +21,7 @@ updates:
       - "/crates/configuration/config"
       - "/crates/configuration/confy"
       - "/crates/configuration/figment"
+      - "/crates/cryptography/pqc"
       - "/crates/cryptography/rustcrypto"
       - "/crates/data_structures/bitfield"
       - "/crates/database/rusqlite"
