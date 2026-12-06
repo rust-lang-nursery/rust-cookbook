@@ -74,6 +74,8 @@
   - [Directory Traversal](file/dir.md)
   - [File Watching](file/watch.md)
   - [Find an Executable](file/which.md)
+- [Foreign Function Interface](ffi.md)
+  - [Calling C](ffi/calling-c.md)
 - [Hardware Support](hardware.md)
   - [Processor](hardware/processor.md)
 - [Memory Management](mem.md)

@@ -33,6 +33,8 @@ Keep lines sorted.
 [cat-development-tools]: https://crates.io/categories/development-tools
 [cat-encoding-badge]: https://img.shields.io/badge/encoding--x.svg?style=social
 [cat-encoding]: https://crates.io/categories/encoding
+[cat-external-ffi-bindings-badge]: https://img.shields.io/badge/external_ffi_bindings--x.svg?style=social
+[cat-external-ffi-bindings]: https://crates.io/categories/external-ffi-bindings
 [cat-filesystem-badge]: https://img.shields.io/badge/filesystem--x.svg?style=social
 [cat-filesystem]: https://crates.io/categories/filesystem
 [cat-hardware-support-badge]: https://img.shields.io/badge/hardware_support--x.svg?style=social
@@ -118,6 +120,8 @@ Keep lines sorted.
 [leptos-axum]: https://docs.rs/leptos_axum/
 [leptos-router-badge]: https://img.shields.io/crates/v/leptos_router.svg?label=leptos_router
 [leptos-router]: https://docs.rs/leptos_router/
+[libc-badge]: https://img.shields.io/crates/v/libc.svg?label=libc
+[libc]: https://docs.rs/libc/
 [log-badge]: https://img.shields.io/crates/v/log.svg?label=log
 [log4rs-badge]: https://img.shields.io/crates/v/log4rs.svg?label=log4rs
 [log4rs]: https://docs.rs/log4rs/

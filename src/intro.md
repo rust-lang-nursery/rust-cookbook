@@ -23,6 +23,7 @@ New here? See [how to use the recipes](about.md#how-to-use-the-recipes).
 - [Encoding](encoding.md)
 - [Error Handling](errors.md)
 - [File System](file.md)
+- [Foreign Function Interface](ffi.md)
 - [Hardware Support](hardware.md)
 - [Memory Management](mem.md)
 - [Multimedia](multimedia.md)

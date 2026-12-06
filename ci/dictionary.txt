@@ -124,6 +124,7 @@ enum
 EnvLogger
 EnvVar
 eprintln
+errno
 ErrorKind
 exif
 EXIF

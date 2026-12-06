@@ -16,6 +16,7 @@ members = [
   "crates/development_tools/debugging/syslog",
   "crates/development_tools/debugging/tracing",
   "crates/encoding/*",
+  "crates/ffi/*",
   "crates/file/*",
   "crates/hardware/*",
   "crates/multimedia/*",
