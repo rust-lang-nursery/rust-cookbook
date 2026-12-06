@@ -10,10 +10,12 @@
 | [Export a Rust function to C][ex-export] | [![std-badge]][std] | [![cat-development-tools-badge]][cat-development-tools] |
 | [Generate a C header with cbindgen][ex-cbindgen] | [![cbindgen-badge]][cbindgen] | [![cat-development-tools-badge]][cat-development-tools] |
 | [Give C an opaque handle][ex-opaque-handle] | [![std-badge]][std] | [![cat-development-tools-badge]][cat-development-tools] |
+| [Keep panics from crossing the boundary][ex-catch-panic] | [![std-badge]][std] | [![cat-development-tools-badge]][cat-development-tools] |
 
 [ex-argc-argv]: ffi/calling-c.html#pass-the-programs-arguments-to-c-as-argc-and-argv
 [ex-bindgen]: ffi/calling-c.html#generate-bindings-from-a-c-header
 [ex-c-callback]: ffi/calling-c.html#pass-a-rust-callback-to-c
+[ex-catch-panic]: ffi/calling-rust.html#keep-panics-from-crossing-the-boundary
 [ex-cbindgen]: ffi/calling-rust.html#generate-a-c-header-with-cbindgen
 [ex-export]: ffi/calling-rust.html#export-a-rust-function-to-c
 [ex-libc-errno]: ffi/calling-c.html#call-a-c-library-function-and-report-its-error

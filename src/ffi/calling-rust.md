@@ -12,4 +12,6 @@ about FFI.
 
 {{#include calling-rust/opaque-handle.md}}
 
+{{#include calling-rust/catch-panic.md}}
+
 {{#include ../links.md}}
