@@ -11,7 +11,7 @@ publish.workspace = true
 # Playground with that code pre-filled; compiling them here keeps the starters working.
 [dependencies]
 anyhow = "1.0"
-approx = "0.5"
+approx = "0.7"
 argon2 = "0.6"
 base64 = "0.23"
 bitflags = "2"
