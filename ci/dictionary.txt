@@ -22,7 +22,9 @@ Appender
 applicationx
 arcmutext
 arcrwlockt
+argc
 args
+argv
 AsRef
 AsyncRead
 AsyncWrite
