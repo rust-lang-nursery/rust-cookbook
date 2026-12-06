@@ -42,6 +42,7 @@ updates:
       - "/crates/encoding/base64"
       - "/crates/encoding/rkyv"
       - "/crates/encoding/toml"
+      - "/crates/ffi/libc"
       - "/crates/file/memmap"
       - "/crates/file/notify"
       - "/crates/file/which"
