@@ -45,6 +45,7 @@ updates:
       - "/crates/ffi/argv"
       - "/crates/ffi/bindgen"
       - "/crates/ffi/libc"
+      - "/crates/ffi/libz"
       - "/crates/file/memmap"
       - "/crates/file/notify"
       - "/crates/file/which"

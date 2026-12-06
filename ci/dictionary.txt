@@ -222,6 +222,7 @@ Leptos
 LevelFilter
 libc
 libhello
+libz
 Libz
 linux
 LittleEndian

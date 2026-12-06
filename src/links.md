@@ -124,6 +124,8 @@ Keep lines sorted.
 [leptos-router]: https://docs.rs/leptos_router/
 [libc-badge]: https://img.shields.io/crates/v/libc.svg?label=libc
 [libc]: https://docs.rs/libc/
+[libz-sys-badge]: https://img.shields.io/crates/v/libz-sys.svg?label=libz-sys
+[libz-sys]: https://docs.rs/libz-sys/
 [log-badge]: https://img.shields.io/crates/v/log.svg?label=log
 [log4rs-badge]: https://img.shields.io/crates/v/log4rs.svg?label=log4rs
 [log4rs]: https://docs.rs/log4rs/
