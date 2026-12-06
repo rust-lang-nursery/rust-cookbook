@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d464c223.js";
+            window.path_to_searchindex_js = "../searchindex-4971d821.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-41c22941.js"></script>
@@ -211,6 +211,135 @@ additionally exposes the count of <em>physical</em> cores, which the standard li
 does not provide.</p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     println!("Number of logical cores is {}", num_cpus::get());
+}</code></pre>
+<h2 id="detect-simd-support-at-compile-time-and-run-time"><a class="header" href="#detect-simd-support-at-compile-time-and-run-time">Detect SIMD support at compile time and run time</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/hardware-support">Hardware support</a></p>
+<p>Checks which <a href="https://en.wikipedia.org/wiki/Single_instruction,_multiple_data">SIMD</a> instruction sets are available, first at compile time with
+<a href="https://doc.rust-lang.org/std/macro.cfg.html"><code>cfg!</code></a> and then at run time with <a href="https://doc.rust-lang.org/std/arch/macro.is_x86_feature_detected.html"><code>is_x86_feature_detected!</code></a> or
+<a href="https://doc.rust-lang.org/std/arch/macro.is_aarch64_feature_detected.html"><code>is_aarch64_feature_detected!</code></a>. The compile-time check reports what the binary
+was built to assume, while the runtime check asks the CPU it is running on, so a
+generic <code>x86_64</code> build typically prints <code>false</code> for the former and <code>true</code> for
+the latter on a modern machine.</p>
+<pre class="playground"><code class="language-rust edition2018">fn main() {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    {
+        // `cfg!` answers at compile time: was this binary built with AVX2 enabled?
+        println!("built with avx2: {}", cfg!(target_feature = "avx2"));
+
+        // `is_x86_feature_detected!` answers at run time: does this CPU support it?
+        println!("sse4.2:  {}", is_x86_feature_detected!("sse4.2"));
+        println!("avx2:    {}", is_x86_feature_detected!("avx2"));
+        println!("avx512f: {}", is_x86_feature_detected!("avx512f"));
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    {
+        use std::arch::is_aarch64_feature_detected;
+
+        println!("built with neon: {}", cfg!(target_feature = "neon"));
+
+        println!("neon: {}", is_aarch64_feature_detected!("neon"));
+        println!("sve:  {}", is_aarch64_feature_detected!("sve"));
+        println!("sve2: {}", is_aarch64_feature_detected!("sve2"));
+    }
+
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64")))]
+    println!("This example only checks x86, x86_64 and aarch64 features.");
+}</code></pre>
+<h2 id="add-vectors-with-simd-and-a-scalar-fallback"><a class="header" href="#add-vectors-with-simd-and-a-scalar-fallback">Add vectors with SIMD and a scalar fallback</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/hardware-support">Hardware support</a></p>
+<p>Adds two slices element-wise with the intrinsics in <a href="https://doc.rust-lang.org/std/arch/index.html"><code>std::arch</code></a>. On <code>x86_64</code>,
+<code>add_avx2</code> is compiled with <a href="https://doc.rust-lang.org/reference/attributes/codegen.html#the-target_feature-attribute"><code>#[target_feature(enable = "avx2")]</code></a>
+and only called once <a href="https://doc.rust-lang.org/std/arch/macro.is_x86_feature_detected.html"><code>is_x86_feature_detected!</code></a> confirms the CPU supports it,
+which is what makes the <code>unsafe</code> call sound. On <code>aarch64</code>, NEON is always
+present, so <code>add_neon</code> is selected at compile time. Any other CPU falls back to
+<code>add_scalar</code>.</p>
+<p><a href="https://doc.rust-lang.org/std/primitive.slice.html#method.as_chunks"><code>slice::as_chunks</code></a> splits the input into blocks that fill one register, which
+<a href="https://doc.rust-lang.org/core/arch/x86_64/fn._mm256_add_epi64.html"><code>_mm256_add_epi64</code></a> or <a href="https://doc.rust-lang.org/core/arch/aarch64/fn.vaddq_s64.html"><code>vaddq_s64</code></a> add in a single instruction, and the
+leftover elements go through the scalar loop.</p>
+<p><a href="https://rust-lang.github.io/rfcs/2325-stable-simd.html">RFC 2325</a> stabilized <code>std::arch</code> on the premise that running an instruction the
+CPU does not support is undefined behavior. For that reason a
+<code>#[target_feature]</code> function is <code>unsafe</code> to call from code that does not enable
+the same feature, and the intrinsics that read or write through raw pointers
+are <code>unsafe</code> everywhere. The recipe keeps that <code>unsafe</code> code behind a safe
+interface: <code>add</code> is the only function callers need, and it does the feature
+check itself before reaching for SIMD, so the soundness argument lives in one
+place and the rest of the program never writes <code>unsafe</code>.</p>
+<pre class="playground"><code class="language-rust edition2018">/// Portable fallback that works on every CPU.
+fn add_scalar(a: &amp;[i64], b: &amp;[i64], out: &amp;mut [i64]) {
+    for ((o, x), y) in out.iter_mut().zip(a).zip(b) {
+        *o = x.wrapping_add(*y);
+    }
+}
+
+/// Adds four `i64` lanes at a time with 256-bit AVX2 registers.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+fn add_avx2(a: &amp;[i64], b: &amp;[i64], out: &amp;mut [i64]) {
+    use std::arch::x86_64::{__m256i, _mm256_add_epi64, _mm256_loadu_si256, _mm256_storeu_si256};
+
+    let (a_lanes, a_rest) = a.as_chunks::&lt;4&gt;();
+    let (b_lanes, b_rest) = b.as_chunks::&lt;4&gt;();
+    let (out_lanes, out_rest) = out.as_chunks_mut::&lt;4&gt;();
+    for ((o, x), y) in out_lanes.iter_mut().zip(a_lanes).zip(b_lanes) {
+        // SAFETY: each `[i64; 4]` is exactly 256 bits, and the `loadu`/`storeu`
+        // intrinsics accept unaligned pointers.
+        unsafe {
+            let x = _mm256_loadu_si256(x.as_ptr().cast::&lt;__m256i&gt;());
+            let y = _mm256_loadu_si256(y.as_ptr().cast::&lt;__m256i&gt;());
+            _mm256_storeu_si256(o.as_mut_ptr().cast::&lt;__m256i&gt;(), _mm256_add_epi64(x, y));
+        }
+    }
+    add_scalar(a_rest, b_rest, out_rest);
+}
+
+/// Adds two `i64` lanes at a time with 128-bit NEON registers.
+#[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
+fn add_neon(a: &amp;[i64], b: &amp;[i64], out: &amp;mut [i64]) {
+    use std::arch::aarch64::{vaddq_s64, vld1q_s64, vst1q_s64};
+
+    let (a_lanes, a_rest) = a.as_chunks::&lt;2&gt;();
+    let (b_lanes, b_rest) = b.as_chunks::&lt;2&gt;();
+    let (out_lanes, out_rest) = out.as_chunks_mut::&lt;2&gt;();
+    for ((o, x), y) in out_lanes.iter_mut().zip(a_lanes).zip(b_lanes) {
+        // SAFETY: each `[i64; 2]` is exactly 128 bits.
+        unsafe {
+            let sum = vaddq_s64(vld1q_s64(x.as_ptr()), vld1q_s64(y.as_ptr()));
+            vst1q_s64(o.as_mut_ptr(), sum);
+        }
+    }
+    add_scalar(a_rest, b_rest, out_rest);
+}
+
+/// Adds `a` and `b` element-wise using the best instructions available.
+fn add(a: &amp;[i64], b: &amp;[i64]) -&gt; Vec&lt;i64&gt; {
+    let len = a.len().min(b.len());
+    let (a, b) = (&amp;a[..len], &amp;b[..len]);
+    let mut out = vec![0; len];
+
+    // NEON is part of the aarch64 baseline, so it is selected at compile time.
+    #[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
+    add_neon(a, b, &amp;mut out);
+
+    #[cfg(not(all(target_arch = "aarch64", target_feature = "neon")))]
+    {
+        // AVX2 is optional on x86_64, so check the CPU at run time.
+        #[cfg(target_arch = "x86_64")]
+        if is_x86_feature_detected!("avx2") {
+            // SAFETY: the CPU supports AVX2, which `add_avx2` requires.
+            unsafe { add_avx2(a, b, &amp;mut out) };
+            return out;
+        }
+        add_scalar(a, b, &amp;mut out);
+    }
+
+    out
+}
+
+fn main() {
+    let a: Vec&lt;i64&gt; = (1..=10).collect();
+    let b: Vec&lt;i64&gt; = (1..=10).map(|x| x * 100).collect();
+    println!("{:?}", add(&amp;a, &amp;b));
 }</code></pre>
 <!--
 Links, in a few categories. Follow the existing structure.

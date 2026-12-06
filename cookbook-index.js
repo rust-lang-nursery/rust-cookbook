@@ -266,6 +266,8 @@ window.COOKBOOK_INDEX = {
     ["Find a binary on the PATH", "file/which.html#find-a-binary-on-the-path", 14, [80], 33],
     ["Check available parallelism", "hardware/processor.html#check-available-parallelism", 15, [62], -1],
     ["Check number of logical cpu cores", "hardware/processor.html#check-number-of-logical-cpu-cores", 15, [40], -1],
+    ["Detect SIMD support at compile time and run time", "hardware/processor.html#detect-simd-support-at-compile-time-and-run-time", 15, [62], -1],
+    ["Add vectors with SIMD and a scalar fallback", "hardware/processor.html#add-vectors-with-simd-and-a-scalar-fallback", 15, [62], -1],
     ["Declare lazily evaluated constant", "mem/global_static.html#declare-lazily-evaluated-constant", 16, [62], 34],
     ["Std::cell", "mem/global_static.html#stdcell", 16, [62], 34],
     ["`std::cell:LazyCell`", "mem/global_static.html#stdcelllazycell", 16, [62], 34],
