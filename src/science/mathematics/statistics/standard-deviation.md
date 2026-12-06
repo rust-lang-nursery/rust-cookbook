@@ -63,6 +63,6 @@ fn main() {
 }
 ```
 
-[sqrt]: https://doc.rust-lang.org/std/primitive.f32.html#method.sqrt
-[sum]: https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.sum
-[mean]: science/mathematics/statistics/central-tendency.html
+[`mean`]: #measures-of-central-tendency
+[`sqrt`]: https://doc.rust-lang.org/std/primitive.f32.html#method.sqrt
+[`sum`]: https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.sum

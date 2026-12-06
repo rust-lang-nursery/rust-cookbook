@@ -2,7 +2,8 @@
 
 [![semver-badge]][semver] [![cat-config-badge]][cat-config]
 
-Given two versions, [`is_prerelease`] asserts that one is pre-release and the other is not.
+Given two versions, checks [`Version::pre`] to assert that one is pre-release and the other is not.
+A version is a pre-release when it has a tag such as `-alpha`, which makes `pre` non-empty.
 
 ```rust,edition2024
 use semver::{Error, Version};
@@ -17,3 +18,5 @@ fn main() -> Result<(), Error> {
     Ok(())
 }
 ```
+
+[`Version::pre`]: https://docs.rs/semver/*/semver/struct.Version.html#structfield.pre
