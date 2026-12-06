@@ -1,0 +1,684 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Calling Rust - Rust Cookbook</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Collection of useful Rust code examples">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-0392ca55.css">
+        <link rel="stylesheet" href="../css/chrome-fc474251.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom-b9ab04a7.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-9f574699.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-78006ad6.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Rust Cookbook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang-nursery/rust-cookbook" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang-nursery/rust-cookbook/edit/master/src/ffi/calling-rust.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="calling-rust"><a class="header" href="#calling-rust">Calling Rust</a></h1>
+<p>A Rust library can be called from C, or from any language that can call C, by
+exporting functions with C’s calling convention and building the crate as a
+library C can link. The exported functions are the boundary: they check what C
+hands them, convert it to Rust types, and call ordinary Rust that knows nothing
+about FFI.</p>
+<h2 id="export-a-rust-function-to-c"><a class="header" href="#export-a-rust-function-to-c">Export a Rust function to C</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
+<p>Exposes a word counter to C as <code>int count_words(const char *text)</code>.
+<code>extern "C"</code> gives the function C’s calling convention, and
+<a href="https://doc.rust-lang.org/reference/abi.html#the-no_mangle-attribute"><code>#[unsafe(no_mangle)]</code></a> keeps its symbol name exactly
+<code>count_words</code> so the linker can find it; the attribute is <code>unsafe</code> because two
+functions exported under the same name are undefined behavior. The function is
+also <code>unsafe</code> for Rust callers, since it trusts the pointer it is given, and
+its <code># Safety</code> section states what C must guarantee. It rejects a null pointer
+and text that is not UTF-8, then hands a <code>&amp;str</code> to <code>word_count</code>, which is plain
+Rust.</p>
+<p>Setting <code>crate-type = ["staticlib", "lib"]</code> in <code>Cargo.toml</code> makes
+<code>cargo build</code> produce <code>libffi_export.a</code> for C to link, while <code>lib</code> keeps the
+crate usable from Rust and its own tests. The header that tells C the
+function’s signature is written by hand here; the next recipe generates it.</p>
+<p><code>src/lib.rs</code></p>
+<pre><code class="language-rust noplayground">use std::ffi::{CStr, c_char, c_int};
+
+/// Counts the whitespace-separated words in `text`. Ordinary Rust, with no FFI in sight.
+pub fn word_count(text: &amp;str) -&gt; usize {
+    text.split_whitespace().count()
+}
+
+/// The C entry point for [`word_count`]: `int count_words(const char *text);`.
+///
+/// Returns -1 if `text` is null or is not valid UTF-8.
+///
+/// # Safety
+///
+/// `text` must be null or point to a NUL-terminated string that stays valid and unchanged
+/// for the whole call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn count_words(text: *const c_char) -&gt; c_int {
+    if text.is_null() {
+        return -1;
+    }
+    // SAFETY: the caller promises a valid NUL-terminated string, as documented above.
+    let text = unsafe { CStr::from_ptr(text) };
+    match text.to_str() {
+        Ok(text) =&gt; c_int::try_from(word_count(text)).unwrap_or(c_int::MAX),
+        Err(_) =&gt; -1,
+    }
+}</code></pre>
+<p><code>include/words.h</code></p>
+<pre><code class="language-c">#ifndef WORDS_H
+#define WORDS_H
+
+/* Counts the whitespace-separated words in `text`, a NUL-terminated UTF-8
+ * string. Returns -1 if `text` is NULL or is not valid UTF-8. */
+int count_words(const char *text);
+
+#endif
+</code></pre>
+<p><code>c/main.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include "words.h"
+
+int main(void) {
+    const char *text = "the quick brown fox";
+    int words = count_words(text);
+    printf("\"%s\" has %d words\n", text, words);
+    return words == 4 ? 0 : 1;
+}
+</code></pre>
+<p>A static library leaves the standard library’s own system dependencies to the
+final link, so the C build adds the libraries that <code>cargo rustc --lib --crate-type staticlib -- --print native-static-libs</code> lists for the platform.
+On Linux:</p>
+<pre><code class="language-sh">cargo build --release
+cc c/main.c -I include target/release/libffi_export.a \
+    -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
+./words
+</code></pre>
+<h2 id="generate-a-c-header-with-cbindgen"><a class="header" href="#generate-a-c-header-with-cbindgen">Generate a C header with cbindgen</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/cbindgen/" title="Open cbindgen on docs.rs">cbindgen</a><button type="button" class="crate-chip-copy" data-copy="cbindgen = &quot;0.29&quot;" title="Copy cbindgen = &quot;0.29&quot;" aria-label="Copy cbindgen = &quot;0.29&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/mozilla/cbindgen" title="Open cbindgen source repository" aria-label="cbindgen source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
+<p>Writes the C header for a Rust library from its source instead of by hand, so
+the two cannot drift apart. The build script runs <a href="https://docs.rs/cbindgen/*/cbindgen/struct.Builder.html"><code>cbindgen::Builder</code></a> over the
+crate with the settings in <code>cbindgen.toml</code>, and every <code>#[repr(C)]</code> type and
+exported function becomes a C declaration, doc comments included. Because
+<code>Point</code> and <code>Quadrant</code> are passed by value, no pointers cross the boundary and
+the exported functions need no <code>unsafe</code>. The <code>rerun-if-changed</code> lines regenerate
+the header only when the Rust API or the settings change. The header is
+checked in, so C users can find it at a fixed path and changes to it show up in
+review; a C program links it with the static library exactly as in the
+previous recipe.</p>
+<p><code>cbindgen.toml</code></p>
+<pre><code class="language-toml">language = "C"
+include_guard = "GEOMETRY_H"
+
+[enum]
+# C has no namespaces, so name the constants QUADRANT_FIRST and so on.
+rename_variants = "QualifiedScreamingSnakeCase"
+</code></pre>
+<p><code>build.rs</code></p>
+<pre><code class="language-rust noplayground">use std::env;
+
+fn main() {
+    let crate_dir = env::var("CARGO_MANIFEST_DIR").expect("Cargo sets CARGO_MANIFEST_DIR");
+    let config = cbindgen::Config::from_file(format!("{crate_dir}/cbindgen.toml"))
+        .expect("could not read cbindgen.toml");
+    cbindgen::Builder::new()
+        .with_crate(&amp;crate_dir)
+        .with_config(config)
+        .generate()
+        .expect("cbindgen could not read the crate")
+        .write_to_file(format!("{crate_dir}/include/geometry.h"));
+
+    // Regenerate only when the Rust API or the settings change.
+    println!("cargo::rerun-if-changed=src/lib.rs");
+    println!("cargo::rerun-if-changed=cbindgen.toml");
+}</code></pre>
+<p><code>src/lib.rs</code></p>
+<pre><code class="language-rust noplayground">/// A point in the plane.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Point {
+    pub x: f64,
+    pub y: f64,
+}
+
+/// Where a point lies relative to the axes.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Quadrant {
+    OnAxis,
+    First,
+    Second,
+    Third,
+    Fourth,
+}
+
+/// The point halfway between `a` and `b`.
+#[unsafe(no_mangle)]
+pub extern "C" fn point_midpoint(a: Point, b: Point) -&gt; Point {
+    Point {
+        x: (a.x + b.x) / 2.0,
+        y: (a.y + b.y) / 2.0,
+    }
+}
+
+/// Which quadrant `p` is in.
+#[unsafe(no_mangle)]
+pub extern "C" fn point_quadrant(p: Point) -&gt; Quadrant {
+    if p.x == 0.0 || p.y == 0.0 {
+        return Quadrant::OnAxis;
+    }
+    match (p.x &gt; 0.0, p.y &gt; 0.0) {
+        (true, true) =&gt; Quadrant::First,
+        (false, true) =&gt; Quadrant::Second,
+        (false, false) =&gt; Quadrant::Third,
+        (true, false) =&gt; Quadrant::Fourth,
+    }
+}</code></pre>
+<p>The generated <code>include/geometry.h</code>:</p>
+<pre><code class="language-c">#ifndef GEOMETRY_H
+#define GEOMETRY_H
+
+#include &lt;stdarg.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdlib.h&gt;
+
+/**
+ * Where a point lies relative to the axes.
+ */
+typedef enum Quadrant {
+  QUADRANT_ON_AXIS,
+  QUADRANT_FIRST,
+  QUADRANT_SECOND,
+  QUADRANT_THIRD,
+  QUADRANT_FOURTH,
+} Quadrant;
+
+/**
+ * A point in the plane.
+ */
+typedef struct Point {
+  double x;
+  double y;
+} Point;
+
+/**
+ * The point halfway between `a` and `b`.
+ */
+struct Point point_midpoint(struct Point a, struct Point b);
+
+/**
+ * Which quadrant `p` is in.
+ */
+enum Quadrant point_quadrant(struct Point p);
+
+#endif  /* GEOMETRY_H */
+</code></pre>
+<h2 id="give-c-an-opaque-handle"><a class="header" href="#give-c-an-opaque-handle">Give C an opaque handle</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
+<p>Lets C create, use and free a Rust value whose layout C cannot know, here a
+<code>WordCounter</code> built on a <code>HashMap</code>. C only ever holds a pointer to it: the
+header declares <code>struct WordCounter</code> without defining it, so C code cannot
+look inside or allocate one itself. <a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.into_raw"><code>Box::into_raw</code></a> in <code>word_counter_new</code>
+hands the allocation over to C, the other functions borrow it back with
+<a href="https://doc.rust-lang.org/std/primitive.pointer.html#method.as_mut"><code>as_mut</code></a> or <a href="https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref"><code>as_ref</code></a>, which also turn a null
+pointer into <code>None</code>, and <a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.from_raw"><code>Box::from_raw</code></a> in <code>word_counter_free</code> takes
+ownership back so Rust can drop it. Each function’s <code># Safety</code> section states
+the rules C must follow: use the pointer only between <code>new</code> and <code>free</code>, and
+free it once.</p>
+<p><code>src/lib.rs</code></p>
+<pre><code class="language-rust noplayground">use std::collections::HashMap;
+use std::ffi::{CStr, c_char, c_int, c_uint};
+
+/// Counts how often each word appears. C never sees inside it, only a pointer to one.
+#[derive(Default)]
+pub struct WordCounter {
+    counts: HashMap&lt;String, u32&gt;,
+}
+
+impl WordCounter {
+    pub fn add(&amp;mut self, text: &amp;str) {
+        for word in text.split_whitespace() {
+            *self.counts.entry(word.to_lowercase()).or_default() += 1;
+        }
+    }
+
+    pub fn count(&amp;self, word: &amp;str) -&gt; u32 {
+        self.counts.get(&amp;word.to_lowercase()).copied().unwrap_or(0)
+    }
+}
+
+/// Creates a counter that C owns until it passes it to `word_counter_free`.
+#[unsafe(no_mangle)]
+pub extern "C" fn word_counter_new() -&gt; *mut WordCounter {
+    Box::into_raw(Box::default())
+}
+
+/// Adds the words in `text`. Returns 0, or -1 if an argument is null or `text` is not UTF-8.
+///
+/// # Safety
+///
+/// `counter` must be null or come from `word_counter_new` and not have been freed, with no
+/// other call using it at the same time. `text` must be null or a NUL-terminated string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn word_counter_add(counter: *mut WordCounter, text: *const c_char) -&gt; c_int {
+    // SAFETY: the caller guarantees `counter` is null or a live counter used only here.
+    let counter = unsafe { counter.as_mut() };
+    // SAFETY: the caller guarantees `text` is null or a NUL-terminated string.
+    let text = unsafe { str_arg(text) };
+    match (counter, text) {
+        (Some(counter), Some(text)) =&gt; {
+            counter.add(text);
+            0
+        }
+        _ =&gt; -1,
+    }
+}
+
+/// How many times `word` has been added, or 0 if an argument is null or not UTF-8.
+///
+/// # Safety
+///
+/// `counter` must be null or come from `word_counter_new` and not have been freed. `word`
+/// must be null or a NUL-terminated string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn word_counter_get(
+    counter: *const WordCounter,
+    word: *const c_char,
+) -&gt; c_uint {
+    // SAFETY: the caller guarantees `counter` is null or a live counter.
+    let counter = unsafe { counter.as_ref() };
+    // SAFETY: the caller guarantees `word` is null or a NUL-terminated string.
+    let word = unsafe { str_arg(word) };
+    match (counter, word) {
+        (Some(counter), Some(word)) =&gt; counter.count(word),
+        _ =&gt; 0,
+    }
+}
+
+/// Frees a counter. Passing null does nothing, like C's `free`.
+///
+/// # Safety
+///
+/// `counter` must be null or come from `word_counter_new`, and must not be used again.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn word_counter_free(counter: *mut WordCounter) {
+    if !counter.is_null() {
+        // SAFETY: the pointer came from `Box::into_raw` in `word_counter_new` and is freed
+        // only once, so `Box` can take ownership back and drop it.
+        drop(unsafe { Box::from_raw(counter) });
+    }
+}
+
+/// Reads a C string argument as `&amp;str`, or `None` if it is null or not UTF-8.
+///
+/// # Safety
+///
+/// `s` must be null or a NUL-terminated string that outlives `'a`.
+unsafe fn str_arg&lt;'a&gt;(s: *const c_char) -&gt; Option&lt;&amp;'a str&gt; {
+    if s.is_null() {
+        return None;
+    }
+    // SAFETY: not null, and the caller guarantees the rest.
+    unsafe { CStr::from_ptr(s) }.to_str().ok()
+}</code></pre>
+<p><code>include/word_counter.h</code></p>
+<pre><code class="language-c">#ifndef WORD_COUNTER_H
+#define WORD_COUNTER_H
+
+/* Declared but never defined: C can hold a pointer to one, not look inside. */
+typedef struct WordCounter WordCounter;
+
+/* Returns a new counter, which the caller must pass to word_counter_free. */
+WordCounter *word_counter_new(void);
+
+/* Adds the words in `text`. Returns 0, or -1 on a NULL or non-UTF-8 argument. */
+int word_counter_add(WordCounter *counter, const char *text);
+
+/* How many times `word` has been added. */
+unsigned int word_counter_get(const WordCounter *counter, const char *word);
+
+/* Frees the counter. NULL is allowed. */
+void word_counter_free(WordCounter *counter);
+
+#endif
+</code></pre>
+<p><code>c/main.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include "word_counter.h"
+
+int main(void) {
+    WordCounter *counter = word_counter_new();
+    word_counter_add(counter, "The cat and the hat");
+    word_counter_add(counter, "the end");
+    unsigned int the = word_counter_get(counter, "the");
+    printf("\"the\" appears %u times\n", the);
+    word_counter_free(counter);
+    return the == 3 ? 0 : 1;
+}
+</code></pre>
+<h2 id="keep-panics-from-crossing-the-boundary"><a class="header" href="#keep-panics-from-crossing-the-boundary">Keep panics from crossing the boundary</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
+<p>Turns a panic inside an exported function into an error code that C can check.
+C has no idea what a Rust panic is, so a panic that unwinds out of an
+<code>extern "C"</code> function stops the whole process with an abort, and the C caller
+never gets a chance to recover. Here <code>mean</code> has a bug, dividing by zero on an
+empty slice, and <code>mean_i32</code> runs it inside <a href="https://doc.rust-lang.org/std/panic/fn.catch_unwind.html"><code>panic::catch_unwind</code></a>, which
+returns <code>Err</code> if the closure panics. The C program gets <code>MEAN_PANICKED</code> back
+and carries on; the panic message still goes to standard error through the
+usual panic hook.</p>
+<p><code>catch_unwind</code> cannot help when the crate is built with <code>panic = "abort"</code>,
+since there is no unwinding to catch. When a panic is meant to travel through C
+back to Rust code that catches it, as with a Rust callback that C calls on
+Rust’s behalf, declare the function <code>extern "C-unwind"</code> instead; the C code in
+between must then be compiled to allow unwinding.</p>
+<p><code>src/lib.rs</code></p>
+<pre><code class="language-rust noplayground">use std::ffi::c_int;
+use std::panic;
+use std::slice;
+
+/// `mean_i32` succeeded and wrote the result.
+pub const MEAN_OK: c_int = 0;
+/// A pointer argument was null.
+pub const MEAN_NULL_ARGUMENT: c_int = -1;
+/// The Rust code panicked; nothing was written.
+pub const MEAN_PANICKED: c_int = -2;
+
+/// The integer mean of `values`. It has a bug: an empty slice divides by zero and panics.
+pub fn mean(values: &amp;[i32]) -&gt; i32 {
+    let sum: i64 = values.iter().map(|&amp;v| i64::from(v)).sum();
+    (sum / values.len() as i64) as i32
+}
+
+/// The C entry point for [`mean`]: writes the mean of `len` values to `*out` and returns
+/// one of the `MEAN_` codes.
+///
+/// # Safety
+///
+/// `values` must be null or valid for reads of `len` `int`s, and `out` must be null or valid
+/// for a write of one `int`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn mean_i32(values: *const i32, len: usize, out: *mut i32) -&gt; c_int {
+    if values.is_null() || out.is_null() {
+        return MEAN_NULL_ARGUMENT;
+    }
+    // SAFETY: not null, and the caller guarantees `len` readable values.
+    let values = unsafe { slice::from_raw_parts(values, len) };
+    // A panic must not unwind into C. Catch it here and report it as an error code instead.
+    match panic::catch_unwind(|| mean(values)) {
+        Ok(mean) =&gt; {
+            // SAFETY: not null, and the caller guarantees it is writable.
+            unsafe { out.write(mean) };
+            MEAN_OK
+        }
+        Err(_) =&gt; MEAN_PANICKED,
+    }
+}</code></pre>
+<p><code>include/mean.h</code></p>
+<pre><code class="language-c">#ifndef MEAN_H
+#define MEAN_H
+
+#include &lt;stddef.h&gt;
+
+#define MEAN_OK 0
+#define MEAN_NULL_ARGUMENT -1
+#define MEAN_PANICKED -2
+
+/* Writes the integer mean of `len` values to `*out`. Returns MEAN_OK, or an
+ * error code and leaves `*out` unchanged. */
+int mean_i32(const int *values, size_t len, int *out);
+
+#endif
+</code></pre>
+<p><code>c/main.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include "mean.h"
+
+int main(void) {
+    int values[] = {2, 4, 9};
+    int mean = 0;
+    int status = mean_i32(values, 3, &amp;mean);
+    printf("mean of 3 values: status %d, mean %d\n", status, mean);
+
+    /* An empty array makes the Rust code panic. The program keeps running. */
+    int empty_status = mean_i32(values, 0, &amp;mean);
+    printf("mean of 0 values: status %d\n", empty_status);
+
+    return status == MEAN_OK &amp;&amp; mean == 5 &amp;&amp; empty_status == MEAN_PANICKED ? 0 : 1;
+}
+</code></pre>
+<!--
+Links, in a few categories. Follow the existing structure.
+Keep lines sorted.
+-->
+<!-- Categories -->
+<!-- Crates -->
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../ffi/calling-c.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../hardware.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../ffi/calling-c.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../hardware.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/crate-chips-3ad48973.js"></script>
+        <script src="../theme/command-k-d04cf434.js"></script>
+        <script src="../theme/quick-search-27d0fdac.js"></script>
+        <script src="../theme/crate-index-573f4501.js"></script>
+        <script src="../theme/nav-labels-024a746c.js"></script>
+        <script src="../theme/card-tabs-846c0337.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

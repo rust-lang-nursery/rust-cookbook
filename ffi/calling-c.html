@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d3332e58.js";
+            window.path_to_searchindex_js = "../searchindex-9f574699.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-05c18b1e.js"></script>
+        <script src="../toc-78006ad6.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -223,6 +223,266 @@ fn main() -&gt; io::Result&lt;()&gt; {
     println!("This machine is {}", hostname()?);
     Ok(())
 }</code></pre>
+<h2 id="pass-the-programs-arguments-to-c-as-argc-and-argv"><a class="header" href="#pass-the-programs-arguments-to-c-as-argc-and-argv">Pass the program’s arguments to C as <code>argc</code> and <code>argv</code></a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/cc" title="Open cc on docs.rs">cc</a><button type="button" class="crate-chip-copy" data-copy="cc = &quot;1&quot;" title="Copy cc = &quot;1&quot;" aria-label="Copy cc = &quot;1&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=%2F%2F%20%60cc%60%20compiles%20C%20and%20C%2B%2B%20from%20a%20build%20script%20%28build.rs%29%2C%20which%20the%20playground%20cannot%0A%2F%2F%20run.%20This%20shows%20the%20builder%20you%20would%20put%20there%3B%20copy%20it%20into%20your%20own%20build.rs.%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20mut%20build%20%3D%20cc%3A%3ABuild%3A%3Anew%28%29%3B%0A%20%20%20%20build%0A%20%20%20%20%20%20%20%20.file%28%22src%2Fhello.c%22%29%0A%20%20%20%20%20%20%20%20.define%28%22GREETING%22%2C%20%22%5C%22hi%5C%22%22%29%0A%20%20%20%20%20%20%20%20.opt_level%282%29%3B%0A%20%20%20%20%2F%2F%20build.compile%28%22hello%22%29%3B%20%2F%2F%20in%20build.rs%3A%20emits%20the%20cargo%20directives%20to%20link%20libhello.a%0A%20%20%20%20println%21%28%22configured%20a%20cc%3A%3ABuild%2C%20see%20the%20comment%20above%22%29%3B%0A%7D%0A" title="Try cc in the Rust Playground" aria-label="Try cc in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/cc-rs" title="Open cc source repository" aria-label="cc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a></p>
+<p>Hands the program’s arguments to a C function that expects them the way C’s
+<code>main</code> receives them: a count, and an array of pointers to NUL-terminated
+strings that ends in a null pointer. Many C libraries ask for this in their
+setup call so they can read their own command-line options.</p>
+<p>The standard library does not expose the <code>argv</code> the operating system passed in,
+so the recipe builds a new one from <a href="https://doc.rust-lang.org/std/env/fn.args_os.html"><code>env::args_os</code></a>: each argument becomes
+NUL-terminated bytes through <a href="https://doc.rust-lang.org/std/ffi/struct.CString.html#method.new"><code>CString::new</code></a>, which fails if an argument
+contains a NUL byte, and a second <code>Vec</code> holds pointers to them followed by
+<a href="https://doc.rust-lang.org/std/ptr/fn.null_mut.html"><code>ptr::null_mut</code></a>. Both live in <code>CArgs</code>, which must outlive the call because C
+only receives pointers into it. The bytes are kept in <code>Vec&lt;u8&gt;</code> rather than
+<code>CString</code> because C’s <code>char **</code> lets the library write through them, which a
+<code>CString</code>’s pointer does not allow. <a href="https://doc.rust-lang.org/std/os/unix/ffi/trait.OsStringExt.html#tymethod.into_vec"><code>OsStringExt::into_vec</code></a> keeps arguments
+that are not valid UTF-8 intact, and makes this recipe Unix-only. The C file is
+compiled by a one-line <code>build.rs</code>, as in <a href="../development_tools/build_tools.html">Build Time
+Tooling</a>.</p>
+<p><code>src/args.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+/* Stands in for a C library that takes the program's arguments, such as an
+ * `init(argc, argv)` function. Walks `argv` to its NULL terminator, printing
+ * each argument, and returns how many it found. */
+int print_args(int argc, char **argv) {
+    int n = 0;
+    while (argv[n] != NULL) {
+        printf("argv[%d] = %s\n", n, argv[n]);
+        n++;
+    }
+    printf("argc = %d\n", argc);
+    fflush(stdout);
+    return n;
+}
+</code></pre>
+<p><code>src/main.rs</code></p>
+<pre><code class="language-rust noplayground">use anyhow::Result;
+use std::env;
+use std::ffi::{CString, OsString, c_char, c_int};
+use std::os::unix::ffi::OsStringExt;
+use std::ptr;
+
+unsafe extern "C" {
+    fn print_args(argc: c_int, argv: *mut *mut c_char) -&gt; c_int;
+}
+
+/// The program's arguments laid out the way C's `main` receives them.
+struct CArgs {
+    argc: c_int,
+    /// Owns each argument as NUL-terminated bytes, which C may read or write. Only `argv`
+    /// reads it, through the pointers.
+    _strings: Vec&lt;Vec&lt;u8&gt;&gt;,
+    /// Pointers into `strings`, followed by a NULL.
+    argv: Vec&lt;*mut c_char&gt;,
+}
+
+impl CArgs {
+    fn new(args: impl IntoIterator&lt;Item = OsString&gt;) -&gt; Result&lt;CArgs&gt; {
+        let mut strings = args
+            .into_iter()
+            .map(|arg| Ok(CString::new(arg.into_vec())?.into_bytes_with_nul()))
+            .collect::&lt;Result&lt;Vec&lt;_&gt;&gt;&gt;()?;
+        // Moving `strings` into the struct below moves the outer `Vec`, not the bytes these
+        // pointers refer to, so they stay valid for as long as `CArgs` lives.
+        let mut argv: Vec&lt;*mut c_char&gt; =
+            strings.iter_mut().map(|s| s.as_mut_ptr().cast()).collect();
+        argv.push(ptr::null_mut());
+        let argc = c_int::try_from(strings.len())?;
+        Ok(CArgs {
+            argc,
+            _strings: strings,
+            argv,
+        })
+    }
+}
+
+/// Hands the arguments to the C library and returns how many it saw.
+fn c_print_args(args: &amp;mut CArgs) -&gt; c_int {
+    // SAFETY: `argv` holds `argc` pointers to NUL-terminated strings followed by NULL, as C
+    // expects, and `args` keeps them alive and writable for the whole call.
+    unsafe { print_args(args.argc, args.argv.as_mut_ptr()) }
+}
+
+fn main() -&gt; Result&lt;()&gt; {
+    let mut args = CArgs::new(env::args_os())?;
+    let seen = c_print_args(&amp;mut args);
+    println!("C saw {seen} argument(s)");
+    Ok(())
+}</code></pre>
+<h2 id="pass-a-rust-callback-to-c"><a class="header" href="#pass-a-rust-callback-to-c">Pass a Rust callback to C</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/libc/" title="Open libc on docs.rs">libc</a><button type="button" class="crate-chip-copy" data-copy="libc = &quot;0.2&quot;" title="Copy libc = &quot;0.2&quot;" aria-label="Copy libc = &quot;0.2&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-lang/libc" title="Open libc source repository" aria-label="libc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a></p>
+<p>Sorts a slice with the C library’s <a href="https://docs.rs/libc/*/libc/fn.qsort.html"><code>libc::qsort</code></a>, which calls back into Rust to
+compare elements. C knows nothing about the element type, so it passes each one
+as an untyped <a href="https://doc.rust-lang.org/std/ffi/enum.c_void.html"><code>*const c_void</code></a> and expects a function with C’s calling
+convention. An <code>unsafe extern "C" fn</code> is that function: it is <code>unsafe</code> because
+it trusts its pointers, and generic, so <code>compare::&lt;T&gt;</code> is a separate C callback
+for each type <code>c_sort</code> is used with. The result of <a href="https://doc.rust-lang.org/std/cmp/trait.Ord.html#tymethod.cmp"><code>Ord::cmp</code></a> converts
+directly, since <code>qsort</code> wants a negative, zero or positive number. A panic in
+<code>cmp</code> cannot unwind into C; the program aborts instead.</p>
+<pre class="playground"><code class="language-rust edition2018">use libc::{c_int, c_void};
+
+/// The comparison `qsort` calls back into. C passes each element as an untyped pointer, and
+/// `qsort` expects a negative, zero or positive result, which is what `Ordering` holds.
+unsafe extern "C" fn compare&lt;T: Ord&gt;(a: *const c_void, b: *const c_void) -&gt; c_int {
+    // SAFETY: `c_sort` only gives `qsort` a slice of `T`, so every pointer it passes here
+    // points at a valid, aligned `T`.
+    let (a, b) = unsafe { (&amp;*a.cast::&lt;T&gt;(), &amp;*b.cast::&lt;T&gt;()) };
+    a.cmp(b) as c_int
+}
+
+/// Sorts a slice with the C library's `qsort`.
+fn c_sort&lt;T: Ord&gt;(values: &amp;mut [T]) {
+    // Nothing to sort, and an empty slice's pointer is not one C should be handed.
+    if values.len() &lt; 2 {
+        return;
+    }
+    // SAFETY: the pointer, length and element size describe `values` exactly, and
+    // `compare::&lt;T&gt;` reads the elements as the same `T`. `qsort` moves elements by copying
+    // their bytes, which is how Rust moves values too, so any `T` stays valid.
+    unsafe {
+        libc::qsort(
+            values.as_mut_ptr().cast(),
+            values.len(),
+            size_of::&lt;T&gt;(),
+            Some(compare::&lt;T&gt;),
+        );
+    }
+}
+
+fn main() {
+    let mut numbers = [42, -7, 19, 0, 3];
+    c_sort(&amp;mut numbers);
+    println!("{numbers:?}");
+
+    let mut words = ["pear", "apple", "fig"].map(String::from);
+    c_sort(&amp;mut words);
+    println!("{words:?}");
+}</code></pre>
+<h2 id="generate-bindings-from-a-c-header"><a class="header" href="#generate-bindings-from-a-c-header">Generate bindings from a C header</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/bindgen/" title="Open bindgen on docs.rs">bindgen</a><button type="button" class="crate-chip-copy" data-copy="bindgen = &quot;0.73&quot;" title="Copy bindgen = &quot;0.73&quot;" aria-label="Copy bindgen = &quot;0.73&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-lang/rust-bindgen" title="Open bindgen source repository" aria-label="bindgen source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/cc" title="Open cc on docs.rs">cc</a><button type="button" class="crate-chip-copy" data-copy="cc = &quot;1&quot;" title="Copy cc = &quot;1&quot;" aria-label="Copy cc = &quot;1&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=%2F%2F%20%60cc%60%20compiles%20C%20and%20C%2B%2B%20from%20a%20build%20script%20%28build.rs%29%2C%20which%20the%20playground%20cannot%0A%2F%2F%20run.%20This%20shows%20the%20builder%20you%20would%20put%20there%3B%20copy%20it%20into%20your%20own%20build.rs.%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20mut%20build%20%3D%20cc%3A%3ABuild%3A%3Anew%28%29%3B%0A%20%20%20%20build%0A%20%20%20%20%20%20%20%20.file%28%22src%2Fhello.c%22%29%0A%20%20%20%20%20%20%20%20.define%28%22GREETING%22%2C%20%22%5C%22hi%5C%22%22%29%0A%20%20%20%20%20%20%20%20.opt_level%282%29%3B%0A%20%20%20%20%2F%2F%20build.compile%28%22hello%22%29%3B%20%2F%2F%20in%20build.rs%3A%20emits%20the%20cargo%20directives%20to%20link%20libhello.a%0A%20%20%20%20println%21%28%22configured%20a%20cc%3A%3ABuild%2C%20see%20the%20comment%20above%22%29%3B%0A%7D%0A" title="Try cc in the Rust Playground" aria-label="Try cc in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/cc-rs" title="Open cc source repository" aria-label="cc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a></p>
+<p>Writes the <code>extern</code> declarations for a C library from its header instead of by
+hand. The build script compiles the bundled C with <a href="https://docs.rs/cc/*/cc/"><code>cc</code></a>, then <a href="https://docs.rs/bindgen/*/bindgen/"><code>bindgen</code></a>
+reads <code>src/geometry.h</code> and writes the matching Rust into <code>OUT_DIR</code>:
+a <code>#[repr(C)]</code> <code>Point</code> struct, an <code>unsafe extern "C"</code> block for the two
+functions, and compile-time checks that the struct’s size and field offsets
+match what C uses. <a href="https://docs.rs/bindgen/*/bindgen/struct.Builder.html#method.allowlist_file"><code>Builder::allowlist_file</code></a> keeps the output to what this
+header declares, rather than everything it includes, and
+<a href="https://docs.rs/bindgen/*/bindgen/struct.CargoCallbacks.html"><code>CargoCallbacks</code></a> reruns the script when the header changes. <code>main.rs</code> pulls
+the result in with <a href="https://doc.rust-lang.org/std/macro.include.html"><code>include!</code></a> and wraps each function so callers never write
+<code>unsafe</code>. bindgen parses C with libclang, which must be installed to build.</p>
+<p><code>build.rs</code></p>
+<pre><code class="language-rust noplayground">use std::env;
+use std::path::PathBuf;
+
+fn main() {
+    cc::Build::new().file("src/geometry.c").compile("geometry");
+
+    let out = PathBuf::from(env::var("OUT_DIR").expect("Cargo sets OUT_DIR"));
+    bindgen::Builder::default()
+        .header("src/geometry.h")
+        // Only what this header declares, not everything it includes.
+        .allowlist_file("src/geometry.h")
+        .rust_edition(bindgen::RustEdition::Edition2024)
+        // Rerun this script when the header changes.
+        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
+        .generate()
+        .expect("bindgen could not read src/geometry.h")
+        .write_to_file(out.join("bindings.rs"))
+        .expect("could not write the bindings");
+}</code></pre>
+<p><code>src/geometry.h</code></p>
+<pre><code class="language-c">#ifndef GEOMETRY_H
+#define GEOMETRY_H
+
+typedef struct {
+    double x;
+    double y;
+} Point;
+
+/* Distance between two points. */
+double point_distance(const Point *a, const Point *b);
+
+/* Moves `p` by `dx` and `dy` in place. */
+void point_translate(Point *p, double dx, double dy);
+
+#endif
+</code></pre>
+<p><code>src/main.rs</code></p>
+<pre><code class="language-rust noplayground">/// The declarations bindgen generated from `src/geometry.h`.
+mod ffi {
+    include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
+}
+
+use ffi::Point;
+
+/// Distance between two points, computed in C.
+fn distance(a: &amp;Point, b: &amp;Point) -&gt; f64 {
+    // SAFETY: both references are valid `Point`s for the whole call, and the C function only
+    // reads through them.
+    unsafe { ffi::point_distance(a, b) }
+}
+
+/// Moves a point in place, in C.
+fn translate(p: &amp;mut Point, dx: f64, dy: f64) {
+    // SAFETY: `p` is a valid, exclusive `Point` for the whole call, and the C function only
+    // writes its two fields.
+    unsafe { ffi::point_translate(p, dx, dy) }
+}
+
+fn main() {
+    let origin = Point { x: 0.0, y: 0.0 };
+    let mut p = Point { x: 3.0, y: 4.0 };
+    println!(
+        "({}, {}) is {} from the origin",
+        p.x,
+        p.y,
+        distance(&amp;origin, &amp;p)
+    );
+
+    translate(&amp;mut p, 1.0, -1.0);
+    println!("moved to ({}, {})", p.x, p.y);
+}</code></pre>
+<h2 id="use-a--sys-crate-for-a-system-library"><a class="header" href="#use-a--sys-crate-for-a-system-library">Use a <code>-sys</code> crate for a system library</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/libz-sys/" title="Open libz-sys on docs.rs">libz-sys</a><button type="button" class="crate-chip-copy" data-copy="libz-sys = &quot;1&quot;" title="Copy libz-sys = &quot;1&quot;" aria-label="Copy libz-sys = &quot;1&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-lang/libz-sys" title="Open libz-sys source repository" aria-label="libz-sys source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/compression">Compression</a></p>
+<p>Calls zlib through <a href="https://docs.rs/libz-sys/*/libz_sys/"><code>libz-sys</code></a>, which finds the system’s zlib with pkg-config
+or builds the copy it bundles, links it, and declares its functions. A crate
+named <code>-sys</code> by convention does only that: it exposes the C API as it is, with
+nothing made safe. Safe APIs live in a separate crate on top, such as
+<a href="https://docs.rs/flate2/"><code>flate2</code></a> for zlib, so several of them can share one copy of the
+library. This recipe writes two small safe functions itself. <a href="https://docs.rs/libz-sys/*/libz_sys/fn.zlibVersion.html"><code>zlibVersion</code></a>
+returns a C string that zlib owns, which <a href="https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_ptr"><code>CStr::from_ptr</code></a> borrows, and
+<a href="https://docs.rs/libz-sys/*/libz_sys/fn.crc32.html"><code>crc32</code></a> takes its length as a 32-bit <code>uInt</code>, so <code>checksum</code> hands it slices of
+at most that size.</p>
+<pre class="playground"><code class="language-rust edition2018">use libz_sys::{crc32, uInt, zlibVersion};
+use std::ffi::CStr;
+
+/// The version of the zlib this program is linked against.
+fn zlib_version() -&gt; String {
+    // SAFETY: `zlibVersion` returns a pointer to a NUL-terminated string that zlib keeps for
+    // the life of the program.
+    let version = unsafe { CStr::from_ptr(zlibVersion()) };
+    version.to_string_lossy().into_owned()
+}
+
+/// The CRC-32 checksum of `data`, as gzip, zip and PNG use.
+fn checksum(data: &amp;[u8]) -&gt; u32 {
+    let mut crc = 0;
+    // zlib takes the length as a 32-bit `uInt`, so feed it larger inputs in pieces.
+    for chunk in data.chunks(uInt::MAX as usize) {
+        // SAFETY: `chunk` is valid for reads of `chunk.len()` bytes, which fits in a `uInt`.
+        crc = unsafe { crc32(crc, chunk.as_ptr(), chunk.len() as uInt) };
+    }
+    // A CRC-32 always fits in 32 bits, even though zlib returns it in a C `unsigned long`.
+    crc as u32
+}
+
+fn main() {
+    println!("zlib {}", zlib_version());
+    let data = b"The quick brown fox jumps over the lazy dog";
+    println!("crc32 = {:08x}", checksum(data));
+}</code></pre>
 <!--
 Links, in a few categories. Follow the existing structure.
 Keep lines sorted.
@@ -238,7 +498,7 @@ Keep lines sorted.
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../hardware.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../ffi/calling-rust.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -252,7 +512,7 @@ Keep lines sorted.
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../hardware.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../ffi/calling-rust.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
