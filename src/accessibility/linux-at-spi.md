@@ -75,14 +75,6 @@ focus or a mouse, so it works on a window in the background, such as
 {{#include ../../crates/accessibility/src/bin/fill_form.rs:recipe}}
 ```
 
-[`AccessibilityConnection::event_stream`] delivers them; read with
-[`StreamExt::next`], each one that turns `Focused` on is announced with the
-object's name and role. Press <kbd>Tab</kbd> in any application to hear it.
-
-```rust,no_run
-{{#include ../../crates/accessibility/src/bin/track_focus.rs:recipe}}
-```
-
 [`ActionProxy::do_action`]: https://docs.rs/atspi-proxies/*/atspi_proxies/action/struct.ActionProxy.html#method.do_action
 [`AccessibilityConnection`]: https://docs.rs/atspi-connection/*/atspi_connection/struct.AccessibilityConnection.html
 [`AccessibleProxy`]: https://docs.rs/atspi-proxies/*/atspi_proxies/accessible/struct.AccessibleProxy.html
