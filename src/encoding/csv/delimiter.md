@@ -32,3 +32,5 @@ fn main() -> Result<(), Error> {
     Ok(())
 }
 ```
+
+[`delimiter`]: https://docs.rs/csv/*/csv/struct.ReaderBuilder.html#method.delimiter

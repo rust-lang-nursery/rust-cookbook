@@ -1,5 +1,6 @@
 //! Tests on the book's own structure: every recipe is listed in its section's table, in the order
-//! of the sidebar and of the recipe pages, and shows the same chips and feature banners. They read
+//! of the sidebar and of the recipe pages, and shows the same chips and feature banners; every
+//! `{{#include}}` and reference link resolves, which mdBook only logs. They read
 //! `src/` the way mdBook does (expanding `{{#include}}`, numbering headings the same way), so they
 //! need no build. The checks themselves are in `tests/`.
 

@@ -40,19 +40,23 @@ pub fn expand(path: &Path) -> String {
     out
 }
 
-/// mdBook's heading ids: lowercase letters and digits kept, whitespace to `-`, the rest dropped,
-/// and a counter for repeats.
-pub fn headings(markdown: &str) -> Vec<Heading> {
-    let options = Options::ENABLE_TABLES
+/// The markdown extensions mdBook turns on.
+pub fn options() -> Options {
+    Options::ENABLE_TABLES
         | Options::ENABLE_FOOTNOTES
         | Options::ENABLE_STRIKETHROUGH
         | Options::ENABLE_TASKLISTS
         | Options::ENABLE_HEADING_ATTRIBUTES
-        | Options::ENABLE_SMART_PUNCTUATION;
+        | Options::ENABLE_SMART_PUNCTUATION
+}
+
+/// mdBook's heading ids: lowercase letters and digits kept, whitespace to `-`, the rest dropped,
+/// and a counter for repeats.
+pub fn headings(markdown: &str) -> Vec<Heading> {
     let mut out: Vec<Heading> = Vec::new();
     let mut counts: HashMap<String, usize> = HashMap::new();
     let mut open: Option<(usize, String)> = None;
-    for (event, range) in Parser::new_ext(markdown, options).into_offset_iter() {
+    for (event, range) in Parser::new_ext(markdown, options()).into_offset_iter() {
         match event {
             Event::Start(Tag::Heading { level, .. }) => {
                 open = Some((level_number(level), String::new()))
