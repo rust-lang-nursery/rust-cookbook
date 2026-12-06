@@ -82,6 +82,8 @@ Keep lines sorted.
 [bzip2]: https://docs.rs/bzip2/
 [cc-badge]: https://img.shields.io/crates/v/cc.svg?label=cc
 [cc]: https://docs.rs/cc
+[cbindgen-badge]: https://img.shields.io/crates/v/cbindgen.svg?label=cbindgen
+[cbindgen]: https://docs.rs/cbindgen/
 [clap-badge]: https://img.shields.io/crates/v/clap.svg?label=clap
 [clap]: https://docs.rs/clap/
 [config-badge]: https://img.shields.io/crates/v/config.svg?label=config

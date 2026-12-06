@@ -8,4 +8,6 @@ about FFI.
 
 {{#include calling-rust/export.md}}
 
+{{#include calling-rust/cbindgen.md}}
+
 {{#include ../links.md}}

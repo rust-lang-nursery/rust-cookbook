@@ -1,0 +1,6 @@
+language = "C"
+include_guard = "GEOMETRY_H"
+
+[enum]
+# C has no namespaces, so name the constants QUADRANT_FIRST and so on.
+rename_variants = "QualifiedScreamingSnakeCase"

@@ -66,6 +66,7 @@ bytestring
 bzip
 cAFeEDEcafBAd
 CannotBeABase
+cbindgen
 ccccff
 ChainedError
 CHARSET
