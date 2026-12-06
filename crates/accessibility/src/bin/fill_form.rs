@@ -53,7 +53,10 @@ async fn find_control(
     name: &str,
     is_kind: impl Fn(Role, StateSet) -> bool,
 ) -> Result<ObjectRefOwned> {
-    let mut stack = vec![root];
+    // Start below the application itself, which is never `Showing`.
+    let root = root.as_accessible_proxy(a11y.connection()).await?;
+    let mut stack = root.get_children().await?;
+    stack.reverse();
     let mut visited = 0;
     while let Some(object) = stack.pop() {
         visited += 1;
