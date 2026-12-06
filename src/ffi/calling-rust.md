@@ -10,4 +10,6 @@ about FFI.
 
 {{#include calling-rust/cbindgen.md}}
 
+{{#include calling-rust/opaque-handle.md}}
+
 {{#include ../links.md}}

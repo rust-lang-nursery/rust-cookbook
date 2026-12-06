@@ -46,6 +46,7 @@ updates:
       - "/crates/ffi/bindgen"
       - "/crates/ffi/cbindgen"
       - "/crates/ffi/export"
+      - "/crates/ffi/handle"
       - "/crates/ffi/libc"
       - "/crates/ffi/libz"
       - "/crates/file/memmap"
