@@ -44,6 +44,7 @@ updates:
       - "/crates/encoding/toml"
       - "/crates/ffi/argv"
       - "/crates/ffi/bindgen"
+      - "/crates/ffi/export"
       - "/crates/ffi/libc"
       - "/crates/ffi/libz"
       - "/crates/file/memmap"
