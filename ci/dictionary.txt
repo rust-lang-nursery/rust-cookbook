@@ -342,6 +342,8 @@ Serde
 SetLogger
 SetLoggerError
 SigningKey
+simd
+SIMD
 SocketAddrV
 spsc
 sqlite

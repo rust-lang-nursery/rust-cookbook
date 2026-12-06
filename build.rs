@@ -52,6 +52,7 @@ const REMOVED_PREFIXES: &[&str] = &[
     "./src/database/sqlx/",
     "./src/database/sea_orm/",
     "./src/encoding/rkyv",
+    "./src/hardware/processor/simd-",
     "./src/accessibility/",
 ];
 

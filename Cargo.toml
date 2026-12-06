@@ -17,6 +17,7 @@ members = [
   "crates/development_tools/debugging/tracing",
   "crates/encoding/*",
   "crates/file/*",
+  "crates/hardware/*",
   "crates/multimedia/*",
   "crates/parsing/*",
   "crates/playground",

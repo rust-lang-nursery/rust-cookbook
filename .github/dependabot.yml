@@ -45,6 +45,7 @@ updates:
       - "/crates/file/memmap"
       - "/crates/file/notify"
       - "/crates/file/which"
+      - "/crates/hardware/simd"
       - "/crates/multimedia/audio"
       - "/crates/multimedia/image"
       - "/crates/multimedia/playback"
