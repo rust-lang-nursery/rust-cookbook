@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b078a3d3.js";
+            window.path_to_searchindex_js = "searchindex-d3332e58.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-41c22941.js"></script>
+        <script src="toc-05c18b1e.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -201,6 +201,7 @@ New here? See <a href="#how-to-use-the-recipes">how to use the recipes</a>.</p>
 <li><a href="#encoding">Encoding</a></li>
 <li><a href="#error-handling">Error Handling</a></li>
 <li><a href="#file-system">File System</a></li>
+<li><a href="#foreign-function-interface">Foreign Function Interface</a></li>
 <li><a href="#hardware-support">Hardware Support</a></li>
 <li><a href="#memory-management">Memory Management</a></li>
 <li><a href="#multimedia">Multimedia</a></li>
@@ -6687,7 +6688,9 @@ Keep lines sorted.
 <p>This section covers “build-time” tooling, or code that is run prior to compiling a crate’s source code.
 Conventionally, build-time code lives in a <strong>build.rs</strong> file and is commonly referred to as a “build script”.
 Common use cases include rust code generation and compilation of bundled C/C++/asm code.
-See crates.io’s <a href="http://doc.crates.io/build-script.html">documentation on the matter</a> for more information.</p>
+See crates.io’s <a href="http://doc.crates.io/build-script.html">documentation on the matter</a> for more information.
+For calling C libraries that are already installed, through <code>libc</code> or <code>-sys</code> crates, see
+<a href="#foreign-function-interface">Foreign Function Interface</a>.</p>
 <h2 id="c"><a class="header" href="#c">C</a></h2>
 <h3 id="compile-and-link-statically-to-a-bundled-c-library"><a class="header" href="#compile-and-link-statically-to-a-bundled-c-library">Compile and link statically to a bundled C library</a></h3>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/cc" title="Open cc on docs.rs">cc</a><button type="button" class="crate-chip-copy" data-copy="cc = &quot;1&quot;" title="Copy cc = &quot;1&quot;" aria-label="Copy cc = &quot;1&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=%2F%2F%20%60cc%60%20compiles%20C%20and%20C%2B%2B%20from%20a%20build%20script%20%28build.rs%29%2C%20which%20the%20playground%20cannot%0A%2F%2F%20run.%20This%20shows%20the%20builder%20you%20would%20put%20there%3B%20copy%20it%20into%20your%20own%20build.rs.%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20mut%20build%20%3D%20cc%3A%3ABuild%3A%3Anew%28%29%3B%0A%20%20%20%20build%0A%20%20%20%20%20%20%20%20.file%28%22src%2Fhello.c%22%29%0A%20%20%20%20%20%20%20%20.define%28%22GREETING%22%2C%20%22%5C%22hi%5C%22%22%29%0A%20%20%20%20%20%20%20%20.opt_level%282%29%3B%0A%20%20%20%20%2F%2F%20build.compile%28%22hello%22%29%3B%20%2F%2F%20in%20build.rs%3A%20emits%20the%20cargo%20directives%20to%20link%20libhello.a%0A%20%20%20%20println%21%28%22configured%20a%20cc%3A%3ABuild%2C%20see%20the%20comment%20above%22%29%3B%0A%7D%0A" title="Try cc in the Rust Playground" aria-label="Try cc in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/cc-rs" title="Open cc source repository" aria-label="cc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
@@ -8902,6 +8905,73 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
         Err(error) =&gt; println!("not on PATH: {error}"),
     }
 
+    Ok(())
+}</code></pre>
+<!--
+Links, in a few categories. Follow the existing structure.
+Keep lines sorted.
+-->
+<!-- Categories -->
+<!-- Crates -->
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="foreign-function-interface"><a class="header" href="#foreign-function-interface">Foreign Function Interface</a></h1>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Recipe</th><th>Crates</th><th>Categories</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#call-a-c-library-function-and-report-its-error">Call a C library function and report its error</a></td><td><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/libc/" title="Open libc on docs.rs">libc</a><button type="button" class="crate-chip-copy" data-copy="libc = &quot;0.2&quot;" title="Copy libc = &quot;0.2&quot;" aria-label="Copy libc = &quot;0.2&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-lang/libc" title="Open libc source repository" aria-label="libc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span></td><td><a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/os">OS</a></td></tr>
+</tbody>
+</table>
+</div>
+<!--
+Links, in a few categories. Follow the existing structure.
+Keep lines sorted.
+-->
+<!-- Categories -->
+<!-- Crates -->
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="calling-c"><a class="header" href="#calling-c">Calling C</a></h1>
+<p>Rust calls C through declarations in an <code>unsafe extern "C"</code> block, and every call
+is <code>unsafe</code> because the compiler cannot check what the C side does with the
+pointers it is given. The recipes here keep each call behind a safe function
+and say, in a <code>// SAFETY:</code> comment, which of the C function’s rules make the call
+sound. For the full picture of ownership, layout and unwinding across the
+boundary, see the <a href="https://doc.rust-lang.org/nomicon/ffi.html">FFI chapter of the Rustonomicon</a> and the
+<a href="http://jakegoulding.com/rust-ffi-omnibus/">Rust FFI Omnibus</a>. To compile C or C++ that ships with your crate, see
+<a href="#build-time-tooling">Build Time Tooling</a>.</p>
+<h2 id="call-a-c-library-function-and-report-its-error"><a class="header" href="#call-a-c-library-function-and-report-its-error">Call a C library function and report its error</a></h2>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/libc/" title="Open libc on docs.rs">libc</a><button type="button" class="crate-chip-copy" data-copy="libc = &quot;0.2&quot;" title="Copy libc = &quot;0.2&quot;" aria-label="Copy libc = &quot;0.2&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-lang/libc" title="Open libc source repository" aria-label="libc source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/external-ffi-bindings">External ffi bindings</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/os">OS</a></p>
+<p>Reads the machine’s host name with <a href="https://docs.rs/libc/*/libc/fn.gethostname.html"><code>libc::gethostname</code></a> on Unix. The <a href="https://docs.rs/libc/*/libc/"><code>libc</code></a>
+crate declares the C standard library’s functions and types, so there is no
+<code>extern</code> block to write. Like most C functions, <code>gethostname</code> fills a buffer
+the caller provides and returns <code>-1</code> on failure, leaving the reason in <code>errno</code>,
+which <a href="https://doc.rust-lang.org/std/io/struct.Error.html#method.last_os_error"><code>io::Error::last_os_error</code></a> turns into an ordinary Rust error.
+<a href="https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_bytes_until_nul"><code>CStr::from_bytes_until_nul</code></a> then reads the name back without a second
+<code>unsafe</code> block, and fails cleanly if C left the buffer unterminated.</p>
+<pre class="playground"><code class="language-rust edition2018">use std::ffi::CStr;
+use std::io;
+
+/// Returns this machine's host name.
+fn hostname() -&gt; io::Result&lt;String&gt; {
+    // POSIX limits host names to 255 bytes, plus one for the terminating NUL.
+    let mut buf = [0u8; 256];
+    // SAFETY: `buf` is valid for writes of `buf.len()` bytes for the whole call, and
+    // `gethostname` writes no more than the length it is given.
+    let rc = unsafe { libc::gethostname(buf.as_mut_ptr().cast(), buf.len()) };
+    if rc != 0 {
+        // C functions report what went wrong through `errno`, which this reads.
+        return Err(io::Error::last_os_error());
+    }
+    // A name that fills the buffer may not be NUL-terminated, so check rather than assume.
+    let name = CStr::from_bytes_until_nul(&amp;buf)
+        .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "host name is not terminated"))?;
+    Ok(name.to_string_lossy().into_owned())
+}
+
+fn main() -&gt; io::Result&lt;()&gt; {
+    println!("This machine is {}", hostname()?);
     Ok(())
 }</code></pre>
 <!--
