@@ -76,6 +76,7 @@
   - [Find an Executable](file/which.md)
 - [Foreign Function Interface](ffi.md)
   - [Calling C](ffi/calling-c.md)
+  - [Calling Rust](ffi/calling-rust.md)
 - [Hardware Support](hardware.md)
   - [Processor](hardware/processor.md)
 - [Memory Management](mem.md)

@@ -1,0 +1,11 @@
+[package]
+name = "ffi-export"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# `staticlib` is the `.a` a C program links; `lib` lets Rust tests use the crate too.
+crate-type = ["staticlib", "lib"]

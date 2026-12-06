@@ -74,12 +74,16 @@ Keep lines sorted.
 [axum]: https://docs.rs/axum/
 [base64-badge]: https://img.shields.io/crates/v/base64.svg?label=base64
 [base64]: https://docs.rs/base64/
+[bindgen-badge]: https://img.shields.io/crates/v/bindgen.svg?label=bindgen
+[bindgen]: https://docs.rs/bindgen/
 [bitflags-badge]: https://img.shields.io/crates/v/bitflags.svg?label=bitflags
 [bitflags]: https://docs.rs/bitflags/
 [bzip2-badge]: https://img.shields.io/crates/v/bzip2.svg?label=bzip2
 [bzip2]: https://docs.rs/bzip2/
 [cc-badge]: https://img.shields.io/crates/v/cc.svg?label=cc
 [cc]: https://docs.rs/cc
+[cbindgen-badge]: https://img.shields.io/crates/v/cbindgen.svg?label=cbindgen
+[cbindgen]: https://docs.rs/cbindgen/
 [clap-badge]: https://img.shields.io/crates/v/clap.svg?label=clap
 [clap]: https://docs.rs/clap/
 [config-badge]: https://img.shields.io/crates/v/config.svg?label=config
@@ -122,6 +126,8 @@ Keep lines sorted.
 [leptos-router]: https://docs.rs/leptos_router/
 [libc-badge]: https://img.shields.io/crates/v/libc.svg?label=libc
 [libc]: https://docs.rs/libc/
+[libz-sys-badge]: https://img.shields.io/crates/v/libz-sys.svg?label=libz-sys
+[libz-sys]: https://docs.rs/libz-sys/
 [log-badge]: https://img.shields.io/crates/v/log.svg?label=log
 [log4rs-badge]: https://img.shields.io/crates/v/log4rs.svg?label=log4rs
 [log4rs]: https://docs.rs/log4rs/

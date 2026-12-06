@@ -22,7 +22,9 @@ Appender
 applicationx
 arcmutext
 arcrwlockt
+argc
 args
+argv
 AsRef
 AsyncRead
 AsyncWrite
@@ -64,6 +66,7 @@ bytestring
 bzip
 cAFeEDEcafBAd
 CannotBeABase
+cbindgen
 ccccff
 ChainedError
 CHARSET
@@ -220,6 +223,7 @@ Leptos
 LevelFilter
 libc
 libhello
+libz
 Libz
 linux
 LittleEndian
