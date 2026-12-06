@@ -46,6 +46,7 @@ const REMOVED_PREFIXES: &[&str] = &[
     "./src/datetime/timezone/",
     "./src/cryptography/hashing/rustcrypto-",
     "./src/cryptography/rustcrypto/",
+    "./src/cryptography/pqc/",
     "./src/database/sqlite/",
     "./src/database/sqlx/",
     "./src/database/sea_orm/",
