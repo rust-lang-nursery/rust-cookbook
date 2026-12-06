@@ -4,8 +4,10 @@
 |--------|--------|------------|
 | [Call a C library function and report its error][ex-libc-errno] | [![libc-badge]][libc] | [![cat-external-ffi-bindings-badge]][cat-external-ffi-bindings] [![cat-os-badge]][cat-os] |
 | [Pass the program's arguments to C as `argc` and `argv`][ex-argc-argv] | [![std-badge]][std] [![cc-badge]][cc] | [![cat-external-ffi-bindings-badge]][cat-external-ffi-bindings] |
+| [Pass a Rust callback to C][ex-c-callback] | [![libc-badge]][libc] | [![cat-external-ffi-bindings-badge]][cat-external-ffi-bindings] |
 
 [ex-argc-argv]: ffi/calling-c.html#pass-the-programs-arguments-to-c-as-argc-and-argv
+[ex-c-callback]: ffi/calling-c.html#pass-a-rust-callback-to-c
 [ex-libc-errno]: ffi/calling-c.html#call-a-c-library-function-and-report-its-error
 
 {{#include links.md}}
