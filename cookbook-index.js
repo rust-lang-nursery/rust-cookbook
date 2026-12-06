@@ -87,7 +87,7 @@ window.COOKBOOK_INDEX = {
     ["List the applications on the accessibility bus", "accessibility/linux-at-spi.html#list-the-applications-on-the-accessibility-bus", 0, [2,69], 0],
     ["Print the accessibility tree of an application", "accessibility/linux-at-spi.html#print-the-accessibility-tree-of-an-application", 0, [2,69], 0],
     ["Find controls a screen reader cannot name", "accessibility/linux-at-spi.html#find-controls-a-screen-reader-cannot-name", 0, [2,69], 0],
-    ["Announce the focused control like a screen reader", "accessibility/linux-at-spi.html#announce-the-focused-control-like-a-screen-reader", 0, [2,69], 0],
+    ["Fill in a form and press a button", "accessibility/linux-at-spi.html#fill-in-a-form-and-press-a-button", 0, [2,69], 0],
     ["Generate random numbers", "algorithms/randomness.html#generate-random-numbers", 1, [46], 1],
     ["Generate random numbers within a range", "algorithms/randomness.html#generate-random-numbers-within-a-range", 1, [46,47], 1],
     ["Generate random numbers with given distribution", "algorithms/randomness.html#generate-random-numbers-with-given-distribution", 1, [46,47], 1],
