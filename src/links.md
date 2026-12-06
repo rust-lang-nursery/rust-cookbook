@@ -74,6 +74,8 @@ Keep lines sorted.
 [axum]: https://docs.rs/axum/
 [base64-badge]: https://img.shields.io/crates/v/base64.svg?label=base64
 [base64]: https://docs.rs/base64/
+[bindgen-badge]: https://img.shields.io/crates/v/bindgen.svg?label=bindgen
+[bindgen]: https://docs.rs/bindgen/
 [bitflags-badge]: https://img.shields.io/crates/v/bitflags.svg?label=bitflags
 [bitflags]: https://docs.rs/bitflags/
 [bzip2-badge]: https://img.shields.io/crates/v/bzip2.svg?label=bzip2

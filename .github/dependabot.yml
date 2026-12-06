@@ -43,6 +43,7 @@ updates:
       - "/crates/encoding/rkyv"
       - "/crates/encoding/toml"
       - "/crates/ffi/argv"
+      - "/crates/ffi/bindgen"
       - "/crates/ffi/libc"
       - "/crates/file/memmap"
       - "/crates/file/notify"

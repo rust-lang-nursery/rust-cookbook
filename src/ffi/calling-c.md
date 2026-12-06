@@ -15,6 +15,8 @@ boundary, see the [FFI chapter of the Rustonomicon][nomicon-ffi] and the
 
 {{#include calling-c/callback.md}}
 
+{{#include calling-c/bindgen.md}}
+
 [nomicon-ffi]: https://doc.rust-lang.org/nomicon/ffi.html
 [Rust FFI Omnibus]: http://jakegoulding.com/rust-ffi-omnibus/
 
