@@ -9,7 +9,7 @@ the book at `src/accessibility/linux-at-spi.md`.
 | `list_applications` | Lists the applications on the accessibility bus by name |
 | `dump_tree <app>` | Prints an application's accessibility tree: roles, names and states |
 | `audit_labels <app>` | Reports controls with no accessible name; exits with an error if it finds any |
-| `track_focus` | Announces each control that receives keyboard focus, like a screen reader |
+| `fill_form <app> <field> <text> <button>` | Types into a text field and presses a button, both found by accessible name |
 
 These need a Linux desktop session with accessibility enabled, for example:
 

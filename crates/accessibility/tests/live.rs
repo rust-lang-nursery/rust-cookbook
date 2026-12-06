@@ -2,7 +2,7 @@
 //! (Xvfb), D-Bus session and accessibility bus, so nothing touches the desktop of the machine
 //! running the tests.
 //!
-//! Needs `Xvfb`, `dbus-daemon`, `at-spi2-core`, `zenity` and `xdotool`. Without them the tests
+//! Needs `Xvfb`, `dbus-daemon`, `at-spi2-core` and `zenity`. Without them the tests
 //! skip, unless `ACCESSIBILITY_LIVE_TESTS=required` is set (as in CI), which makes them fail.
 
 #![cfg(target_os = "linux")]
@@ -17,7 +17,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 const BUS_LAUNCHER: &str = "/usr/libexec/at-spi-bus-launcher";
-const TOOLS: [&str; 4] = ["Xvfb", "dbus-daemon", "zenity", "xdotool"];
+const TOOLS: [&str; 3] = ["Xvfb", "dbus-daemon", "zenity"];
 
 /// A private display, session bus and accessibility bus, stopped when dropped.
 struct Session {
@@ -66,6 +66,11 @@ impl Session {
         );
         session.env.push(("DBUS_SESSION_BUS_ADDRESS", bus));
         session.spawn(BUS_LAUNCHER, &["--launch-immediately"]);
+        // GTK looks for the accessibility bus once, at startup, so an application started
+        // before the bus and its registry are up never appears on it.
+        session.wait_for("the accessibility registry", || {
+            session.run("list_applications", &[]).1
+        });
         Some(session)
     }
 
@@ -107,17 +112,41 @@ impl Session {
         line.trim().to_string()
     }
 
-    /// Opens a zenity text-entry dialog and waits until it is on the accessibility bus.
-    fn open_dialog(&mut self, title: &str, label: &str) {
-        self.spawn("zenity", &["--entry", "--title", title, "--text", label]);
-        let deadline = Instant::now() + Duration::from_secs(20);
-        while Instant::now() < deadline {
-            if self.run("list_applications", &[]).0.contains("zenity") {
-                return;
+    /// Opens a zenity text-entry dialog and waits until it is on the accessibility bus. Returns
+    /// what zenity prints, which is the entered text once the dialog is accepted.
+    fn open_dialog(&mut self, title: &str, label: &str) -> mpsc::Receiver<String> {
+        let mut child = self
+            .command("zenity")
+            .args(["--entry", "--title", title, "--text", label])
+            .process_group(0)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap();
+        let (lines, output) = mpsc::channel();
+        let stdout = child.stdout.take().unwrap();
+        thread::spawn(move || {
+            for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+                if lines.send(line).is_err() {
+                    break;
+                }
             }
-            thread::sleep(Duration::from_millis(250));
+        });
+        self.children.push(child);
+        self.wait_for("zenity on the accessibility bus", || {
+            self.run("list_applications", &[]).0.contains("zenity")
+        });
+        output
+    }
+
+    /// Polls `ready` until it holds. The limit only bounds a failure; a healthy run passes
+    /// within a few polls.
+    fn wait_for(&self, what: &str, mut ready: impl FnMut() -> bool) {
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while !ready() {
+            assert!(Instant::now() < deadline, "timed out waiting for {what}");
+            thread::sleep(Duration::from_millis(50));
         }
-        panic!("zenity did not appear on the accessibility bus");
     }
 
     /// Runs one of the recipes and returns its standard output and whether it succeeded.
@@ -129,14 +158,14 @@ impl Session {
             .stderr(Stdio::null())
             .spawn()
             .unwrap();
-        let deadline = Instant::now() + Duration::from_secs(30);
+        let deadline = Instant::now() + Duration::from_secs(10);
         let status = loop {
             if let Some(status) = child.try_wait().unwrap() {
                 break status;
             }
             if Instant::now() > deadline {
                 child.kill().ok();
-                panic!("{recipe} did not finish within 30 seconds");
+                panic!("{recipe} did not finish within 10 seconds");
             }
             thread::sleep(Duration::from_millis(50));
         };
@@ -148,35 +177,6 @@ impl Session {
             .read_to_string(&mut stdout)
             .unwrap();
         (stdout, status.success())
-    }
-
-    /// Gives the window keyboard focus (there is no window manager to do it) and presses keys.
-    fn press_keys(&self, window_title: &str, keys: &[&str]) {
-        let search = self
-            .command("xdotool")
-            .args(["search", "--onlyvisible", "--name", window_title])
-            .output()
-            .unwrap();
-        let window = String::from_utf8(search.stdout).unwrap();
-        let window = window
-            .lines()
-            .next()
-            .expect("the dialog window is not on the display");
-        let focus = self
-            .command("xdotool")
-            .args(["windowfocus", "--sync", window])
-            .status();
-        assert!(focus.unwrap().success());
-        for key in keys {
-            thread::sleep(Duration::from_millis(400));
-            assert!(
-                self.command("xdotool")
-                    .args(["key", key])
-                    .status()
-                    .unwrap()
-                    .success()
-            );
-        }
     }
 }
 
@@ -205,7 +205,7 @@ fn recipe_path(recipe: &str) -> String {
         "list_applications" => env!("CARGO_BIN_EXE_list_applications"),
         "dump_tree" => env!("CARGO_BIN_EXE_dump_tree"),
         "audit_labels" => env!("CARGO_BIN_EXE_audit_labels"),
-        "track_focus" => env!("CARGO_BIN_EXE_track_focus"),
+        "fill_form" => env!("CARGO_BIN_EXE_fill_form"),
         _ => panic!("no recipe named {recipe}"),
     }
     .to_string()
@@ -261,44 +261,15 @@ fn audit_reports_an_unlabeled_field() {
 }
 
 #[test]
-fn focus_tracker_announces_each_control() {
+fn fill_form_types_into_a_field_and_presses_ok() {
     let Some(mut session) = Session::start() else {
         return;
     };
-    session.open_dialog("Focus", "Your name:");
+    let answer = session.open_dialog("Form", "Your name:");
 
-    let mut tracker = session
-        .command(&recipe_path("track_focus"))
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .unwrap();
-    let (lines, announcements) = mpsc::channel();
-    let stdout = tracker.stdout.take().unwrap();
-    thread::spawn(move || {
-        for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-            if lines.send(line).is_err() {
-                break;
-            }
-        }
-    });
-    let ready = announcements.recv_timeout(Duration::from_secs(10));
-    assert!(ready.is_ok_and(|line| line.starts_with("Move the keyboard focus")));
-
-    session.press_keys("Focus", &["Tab", "Tab", "Tab"]);
-    let mut heard = Vec::new();
-    let deadline = Instant::now() + Duration::from_secs(10);
-    while !heard.iter().any(|line| line == "OK, button") {
-        let left = deadline.saturating_duration_since(Instant::now());
-        match announcements.recv_timeout(left) {
-            Ok(line) => heard.push(line),
-            Err(_) => break,
-        }
-    }
-    tracker.kill().ok();
-    tracker.wait().ok();
-    assert!(
-        heard.iter().any(|line| line == "OK, button"),
-        "track_focus announced {heard:?}"
-    );
+    let (out, ok) = session.run("fill_form", &["zenity", "Your name:", "Ada", "OK"]);
+    assert!(ok, "fill_form failed:\n{out}");
+    // zenity prints the entry's text when OK is pressed, so this sees both steps take effect.
+    let typed = answer.recv_timeout(Duration::from_secs(5));
+    assert_eq!(typed.as_deref(), Ok("Ada"), "fill_form printed:\n{out}");
 }

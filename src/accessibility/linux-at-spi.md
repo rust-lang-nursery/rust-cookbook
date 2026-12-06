@@ -57,13 +57,25 @@ exits with an error when it finds any, so it can run as a check in CI, such as
 {{#include ../../crates/accessibility/src/bin/audit_labels.rs:recipe}}
 ```
 
-## Announce the focused control like a screen reader
+## Fill in a form and press a button
 
 [![atspi-badge]][atspi] [![tokio-badge]][tokio] [![cat-accessibility-badge]][cat-accessibility]
 
-A screen reader speaks whatever receives keyboard focus. Registering for
-[`StateChangedEvent`] asks applications to report state changes, and the event
-stream from [`AccessibilityConnection::event_stream`] delivers them; read with
+Assistive technology does more than read the screen: voice control and switch
+access operate applications through the same tree, and so do UI test tools.
+This recipe finds a text field and a button by their accessible names, types
+into the field with [`EditableTextProxy::set_text_contents`] and presses the
+button with [`ActionProxy::do_action`]. [`ProxyExt::proxies`] reaches those
+interfaces from an object's [`AccessibleProxy`]. Neither step needs keyboard
+focus or a mouse, so it works on a window in the background, such as
+`cargo run --bin fill_form zenity "Your name:" Ada OK` against
+`zenity --entry --text "Your name:"`.
+
+```rust,no_run
+{{#include ../../crates/accessibility/src/bin/fill_form.rs:recipe}}
+```
+
+[`AccessibilityConnection::event_stream`] delivers them; read with
 [`StreamExt::next`], each one that turns `Focused` on is announced with the
 object's name and role. Press <kbd>Tab</kbd> in any application to hear it.
 
@@ -71,15 +83,15 @@ object's name and role. Press <kbd>Tab</kbd> in any application to hear it.
 {{#include ../../crates/accessibility/src/bin/track_focus.rs:recipe}}
 ```
 
-[`AccessibilityConnection::event_stream`]: https://docs.rs/atspi-connection/*/atspi_connection/struct.AccessibilityConnection.html#method.event_stream
+[`ActionProxy::do_action`]: https://docs.rs/atspi-proxies/*/atspi_proxies/action/struct.ActionProxy.html#method.do_action
 [`AccessibilityConnection`]: https://docs.rs/atspi-connection/*/atspi_connection/struct.AccessibilityConnection.html
 [`AccessibleProxy`]: https://docs.rs/atspi-proxies/*/atspi_proxies/accessible/struct.AccessibleProxy.html
+[`EditableTextProxy::set_text_contents`]: https://docs.rs/atspi-proxies/*/atspi_proxies/editable_text/struct.EditableTextProxy.html#method.set_text_contents
 [`ObjectRefExt::as_accessible_proxy`]: https://docs.rs/atspi-proxies/*/atspi_proxies/accessible/trait.ObjectRefExt.html#tymethod.as_accessible_proxy
+[`ProxyExt::proxies`]: https://docs.rs/atspi-proxies/*/atspi_proxies/proxy_ext/trait.ProxyExt.html#tymethod.proxies
 [`RelationType::LabelledBy`]: https://docs.rs/atspi-common/*/atspi_common/relation_type/enum.RelationType.html#variant.LabelledBy
 [`Role`]: https://docs.rs/atspi-common/*/atspi_common/role/enum.Role.html
 [`State`]: https://docs.rs/atspi-common/*/atspi_common/state/enum.State.html
-[`StateChangedEvent`]: https://docs.rs/atspi-common/*/atspi_common/events/object/struct.StateChangedEvent.html
-[`StreamExt::next`]: https://docs.rs/futures-util/*/futures_util/stream/trait.StreamExt.html#method.next
 [`atspi`]: https://docs.rs/atspi/*/atspi/
 [`macros`]: https://docs.rs/crate/tokio/*/features#macros
 [`rt-multi-thread`]: https://docs.rs/crate/tokio/*/features#rt-multi-thread
