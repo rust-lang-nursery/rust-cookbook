@@ -23,6 +23,7 @@
   - [Argument Validation](cli/clap-validation.md)
   - [ANSI Terminal](cli/ansi_terminal.md)
   - [Environment Variables](cli/env.md)
+  - [Word Guessing Game](cli/word-guess.md)
 - [Compression](compression.md)
   - [Working with Tarballs](compression/tar.md)
   - [Working with Gzip](compression/gzip.md)

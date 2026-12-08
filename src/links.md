@@ -11,6 +11,8 @@ Keep lines sorted.
 [cat-asynchronous]: https://crates.io/categories/asynchronous
 [cat-caching-badge]: https://img.shields.io/badge/caching--x.svg?style=social
 [cat-caching]: https://crates.io/categories/caching
+[cat-games-badge]: https://img.shields.io/badge/games--x.svg?style=social
+[cat-games]: https://crates.io/categories/games
 [cat-command-line-badge]: https://img.shields.io/badge/command_line--x.svg?style=social
 [cat-command-line]: https://crates.io/categories/command-line-interface
 [cat-compression-badge]: https://img.shields.io/badge/compression--x.svg?style=social

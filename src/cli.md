@@ -18,7 +18,9 @@
 | [ANSI Terminal][ex-ansi-term-basic] | [![nu-ansi-term-badge]][nu-ansi-term]| [![cat-command-line-badge]][cat-command-line] |
 | [Environment Variables][ex-env] | [![std-badge]][std]| [![cat-command-line-badge]][cat-command-line] |
 | [Load Config][ex-load-config] | [![std-badge]][std]| [![cat-command-line-badge]][cat-command-line] |
+| [Play a word guessing game][ex-word-guess] | [![std-badge]][std] | [![cat-command-line-badge]][cat-command-line] [![cat-games-badge]][cat-games] |
 
+[ex-word-guess]: cli/word-guess.html
 [ex-ansi-term-basic]: cli/ansi_terminal.html#ansi-terminal
 [ex-argument-basic]: cli/arguments.html#basic-argument-parsing
 [ex-argument-file-stats]: cli/arguments.html#calculate-file-stats
