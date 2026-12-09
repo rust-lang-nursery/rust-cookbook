@@ -1,13 +1,18 @@
 # Calling C
 
-Rust calls C through declarations in an `unsafe extern "C"` block, and every call
-is `unsafe` because the compiler cannot check what the C side does with the
-pointers it is given. The recipes here keep each call behind a safe function
-and say, in a `// SAFETY:` comment, which of the C function's rules make the call
-sound. For the full picture of ownership, layout and unwinding across the
-boundary, see the [FFI chapter of the Rustonomicon][nomicon-ffi] and the
-[Rust FFI Omnibus]. To compile C or C++ that ships with your crate, see
-[Build Time Tooling](../development_tools/build_tools.md).
+A huge amount of useful code is written in C, and Rust can call it directly.
+You declare the C functions you need, then call them like any other function.
+The compiler can't see inside C code, though, so it can't promise those calls
+are safe, and each one has to sit in an `unsafe` block.
+
+The recipes in this chapter keep that unsafety small. Each C call lives inside
+an ordinary safe Rust function, next to a comment explaining why the call is
+sound.
+
+For a deeper look at ownership and memory across the language boundary, read
+the [FFI chapter of the Rustonomicon][nomicon-ffi]. If your crate ships its own
+C or C++ source, [Build Time Tooling](../development_tools/build_tools.md)
+shows how to compile it.
 
 {{#include calling-c/libc-errno.md}}
 
@@ -20,6 +25,5 @@ boundary, see the [FFI chapter of the Rustonomicon][nomicon-ffi] and the
 {{#include calling-c/sys-crate.md}}
 
 [nomicon-ffi]: https://doc.rust-lang.org/nomicon/ffi.html
-[Rust FFI Omnibus]: http://jakegoulding.com/rust-ffi-omnibus/
 
 {{#include ../links.md}}

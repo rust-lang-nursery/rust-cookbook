@@ -2,16 +2,17 @@
 
 [![std-badge]][std] [![cat-development-tools-badge]][cat-development-tools]
 
-Lets C create, use and free a Rust value whose layout C cannot know, here a
-`WordCounter` built on a `HashMap`. C only ever holds a pointer to it: the
-header declares `struct WordCounter` without defining it, so C code cannot
-look inside or allocate one itself. [`Box::into_raw`] in `word_counter_new`
-hands the allocation over to C, the other functions borrow it back with
-[`as_mut`][pointer-as_mut] or [`as_ref`][pointer-as_ref], which also turn a null
-pointer into `None`, and [`Box::from_raw`] in `word_counter_free` takes
-ownership back so Rust can drop it. Each function's `# Safety` section states
-the rules C must follow: use the pointer only between `new` and `free`, and
-free it once.
+Sometimes C needs to hold on to a Rust value whose layout it can't know. This
+recipe lets C create, use and free a `WordCounter` built on a `HashMap`. C only
+ever sees a pointer. The header declares `struct WordCounter` without defining
+it, so C code can't look inside one or allocate one itself.
+
+`word_counter_new` calls [`Box::into_raw`] to hand the allocation over to C. The
+other functions borrow it back with the pointer's `as_mut` or `as_ref` methods,
+which also turn a null pointer into `None`. Finally, `word_counter_free` calls
+[`Box::from_raw`] to take ownership back so Rust can drop the value. Each
+function's `# Safety` section spells out the rules C has to follow. The pointer
+may only be used between `new` and `free`, and it must be freed exactly once.
 
 `src/lib.rs`
 
@@ -33,5 +34,3 @@ free it once.
 
 [`Box::from_raw`]: https://doc.rust-lang.org/std/boxed/struct.Box.html#method.from_raw
 [`Box::into_raw`]: https://doc.rust-lang.org/std/boxed/struct.Box.html#method.into_raw
-[pointer-as_mut]: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_mut
-[pointer-as_ref]: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
