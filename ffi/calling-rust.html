@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f574699.js";
+            window.path_to_searchindex_js = "../searchindex-b2573db3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-78006ad6.js"></script>
@@ -182,26 +182,27 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="calling-rust"><a class="header" href="#calling-rust">Calling Rust</a></h1>
-<p>A Rust library can be called from C, or from any language that can call C, by
-exporting functions with C’s calling convention and building the crate as a
-library C can link. The exported functions are the boundary: they check what C
-hands them, convert it to Rust types, and call ordinary Rust that knows nothing
+<p>Any language that can call C can also call a Rust library. The library exports
+functions with C’s calling convention and is built as something C can link.
+Those exported functions form the boundary. They check what C hands them,
+convert it to Rust types, and then call ordinary Rust code that knows nothing
 about FFI.</p>
 <h2 id="export-a-rust-function-to-c"><a class="header" href="#export-a-rust-function-to-c">Export a Rust function to C</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
-<p>Exposes a word counter to C as <code>int count_words(const char *text)</code>.
-<code>extern "C"</code> gives the function C’s calling convention, and
-<a href="https://doc.rust-lang.org/reference/abi.html#the-no_mangle-attribute"><code>#[unsafe(no_mangle)]</code></a> keeps its symbol name exactly
-<code>count_words</code> so the linker can find it; the attribute is <code>unsafe</code> because two
-functions exported under the same name are undefined behavior. The function is
-also <code>unsafe</code> for Rust callers, since it trusts the pointer it is given, and
-its <code># Safety</code> section states what C must guarantee. It rejects a null pointer
-and text that is not UTF-8, then hands a <code>&amp;str</code> to <code>word_count</code>, which is plain
-Rust.</p>
-<p>Setting <code>crate-type = ["staticlib", "lib"]</code> in <code>Cargo.toml</code> makes
-<code>cargo build</code> produce <code>libffi_export.a</code> for C to link, while <code>lib</code> keeps the
-crate usable from Rust and its own tests. The header that tells C the
-function’s signature is written by hand here; the next recipe generates it.</p>
+<p>This recipe exposes a Rust word counter to C as
+<code>int count_words(const char *text)</code>.</p>
+<p>Declaring the function <code>extern "C"</code> gives it C’s calling convention. The
+<a href="https://doc.rust-lang.org/reference/abi.html#the-no_mangle-attribute"><code>#[unsafe(no_mangle)]</code></a> attribute keeps its symbol name exactly
+<code>count_words</code>, so the linker can find it. The attribute is marked unsafe because
+exporting two functions under the same name is undefined behavior. The function
+is also unsafe to call from Rust, since it trusts the pointer it receives, and
+its <code># Safety</code> section spells out what C must guarantee. It rejects a null
+pointer and any text that isn’t UTF-8, then passes a <code>&amp;str</code> to <code>word_count</code>,
+which is plain Rust.</p>
+<p>With <code>crate-type = ["staticlib", "lib"]</code> in <code>Cargo.toml</code>, <code>cargo build</code> produces
+<code>libffi_export.a</code> for C to link. The <code>lib</code> entry keeps the crate usable from
+Rust and from its own tests. The header that gives C the function’s signature
+is written by hand here. The next recipe shows how to generate it.</p>
 <p><code>src/lib.rs</code></p>
 <pre><code class="language-rust noplayground">use std::ffi::{CStr, c_char, c_int};
 
@@ -251,9 +252,10 @@ int main(void) {
     return words == 4 ? 0 : 1;
 }
 </code></pre>
-<p>A static library leaves the standard library’s own system dependencies to the
-final link, so the C build adds the libraries that <code>cargo rustc --lib --crate-type staticlib -- --print native-static-libs</code> lists for the platform.
-On Linux:</p>
+<p>A static library doesn’t carry the system libraries that Rust’s standard
+library depends on, so the C build has to link them itself. Running
+<code>cargo rustc --lib --crate-type staticlib -- --print native-static-libs</code> lists
+the ones your platform needs. On Linux the build looks like this.</p>
 <pre><code class="language-sh">cargo build --release
 cc c/main.c -I include target/release/libffi_export.a \
     -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
@@ -261,16 +263,18 @@ cc c/main.c -I include target/release/libffi_export.a \
 </code></pre>
 <h2 id="generate-a-c-header-with-cbindgen"><a class="header" href="#generate-a-c-header-with-cbindgen">Generate a C header with cbindgen</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/cbindgen/" title="Open cbindgen on docs.rs">cbindgen</a><button type="button" class="crate-chip-copy" data-copy="cbindgen = &quot;0.29&quot;" title="Copy cbindgen = &quot;0.29&quot;" aria-label="Copy cbindgen = &quot;0.29&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/mozilla/cbindgen" title="Open cbindgen source repository" aria-label="cbindgen source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
-<p>Writes the C header for a Rust library from its source instead of by hand, so
-the two cannot drift apart. The build script runs <a href="https://docs.rs/cbindgen/*/cbindgen/struct.Builder.html"><code>cbindgen::Builder</code></a> over the
-crate with the settings in <code>cbindgen.toml</code>, and every <code>#[repr(C)]</code> type and
-exported function becomes a C declaration, doc comments included. Because
-<code>Point</code> and <code>Quadrant</code> are passed by value, no pointers cross the boundary and
-the exported functions need no <code>unsafe</code>. The <code>rerun-if-changed</code> lines regenerate
-the header only when the Rust API or the settings change. The header is
-checked in, so C users can find it at a fixed path and changes to it show up in
-review; a C program links it with the static library exactly as in the
-previous recipe.</p>
+<p>A hand-written C header has to be kept in sync with the Rust code forever. This
+recipe generates the header from the Rust source instead, so the two can’t
+drift apart.</p>
+<p>The build script runs <a href="https://docs.rs/cbindgen/*/cbindgen/struct.Builder.html"><code>cbindgen::Builder</code></a> over the crate with the settings in
+<code>cbindgen.toml</code>. Every <code>#[repr(C)]</code> type and exported function becomes a C
+declaration, and its doc comments come along with it. <code>Point</code> and <code>Quadrant</code> are
+passed by value, so no pointers cross the boundary and the exported functions
+don’t need <code>unsafe</code>. The <code>rerun-if-changed</code> lines regenerate the header only
+when the Rust API or the settings change.</p>
+<p>The generated header is checked in. C users can find it at a fixed path, and
+any change to it shows up in code review. A C program links against the static
+library exactly as in the previous recipe.</p>
 <p><code>cbindgen.toml</code></p>
 <pre><code class="language-toml">language = "C"
 include_guard = "GEOMETRY_H"
@@ -381,16 +385,16 @@ enum Quadrant point_quadrant(struct Point p);
 </code></pre>
 <h2 id="give-c-an-opaque-handle"><a class="header" href="#give-c-an-opaque-handle">Give C an opaque handle</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
-<p>Lets C create, use and free a Rust value whose layout C cannot know, here a
-<code>WordCounter</code> built on a <code>HashMap</code>. C only ever holds a pointer to it: the
-header declares <code>struct WordCounter</code> without defining it, so C code cannot
-look inside or allocate one itself. <a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.into_raw"><code>Box::into_raw</code></a> in <code>word_counter_new</code>
-hands the allocation over to C, the other functions borrow it back with
-<a href="https://doc.rust-lang.org/std/primitive.pointer.html#method.as_mut"><code>as_mut</code></a> or <a href="https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref"><code>as_ref</code></a>, which also turn a null
-pointer into <code>None</code>, and <a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.from_raw"><code>Box::from_raw</code></a> in <code>word_counter_free</code> takes
-ownership back so Rust can drop it. Each function’s <code># Safety</code> section states
-the rules C must follow: use the pointer only between <code>new</code> and <code>free</code>, and
-free it once.</p>
+<p>Sometimes C needs to hold on to a Rust value whose layout it can’t know. This
+recipe lets C create, use and free a <code>WordCounter</code> built on a <code>HashMap</code>. C only
+ever sees a pointer. The header declares <code>struct WordCounter</code> without defining
+it, so C code can’t look inside one or allocate one itself.</p>
+<p><code>word_counter_new</code> calls <a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.into_raw"><code>Box::into_raw</code></a> to hand the allocation over to C. The
+other functions borrow it back with the pointer’s <code>as_mut</code> or <code>as_ref</code> methods,
+which also turn a null pointer into <code>None</code>. Finally, <code>word_counter_free</code> calls
+<a href="https://doc.rust-lang.org/std/boxed/struct.Box.html#method.from_raw"><code>Box::from_raw</code></a> to take ownership back so Rust can drop the value. Each
+function’s <code># Safety</code> section spells out the rules C has to follow. The pointer
+may only be used between <code>new</code> and <code>free</code>, and it must be freed exactly once.</p>
 <p><code>src/lib.rs</code></p>
 <pre><code class="language-rust noplayground">use std::collections::HashMap;
 use std::ffi::{CStr, c_char, c_int, c_uint};
@@ -524,19 +528,19 @@ int main(void) {
 </code></pre>
 <h2 id="keep-panics-from-crossing-the-boundary"><a class="header" href="#keep-panics-from-crossing-the-boundary">Keep panics from crossing the boundary</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools">Development tools</a></p>
-<p>Turns a panic inside an exported function into an error code that C can check.
-C has no idea what a Rust panic is, so a panic that unwinds out of an
-<code>extern "C"</code> function stops the whole process with an abort, and the C caller
-never gets a chance to recover. Here <code>mean</code> has a bug, dividing by zero on an
-empty slice, and <code>mean_i32</code> runs it inside <a href="https://doc.rust-lang.org/std/panic/fn.catch_unwind.html"><code>panic::catch_unwind</code></a>, which
-returns <code>Err</code> if the closure panics. The C program gets <code>MEAN_PANICKED</code> back
-and carries on; the panic message still goes to standard error through the
-usual panic hook.</p>
-<p><code>catch_unwind</code> cannot help when the crate is built with <code>panic = "abort"</code>,
-since there is no unwinding to catch. When a panic is meant to travel through C
-back to Rust code that catches it, as with a Rust callback that C calls on
-Rust’s behalf, declare the function <code>extern "C-unwind"</code> instead; the C code in
-between must then be compiled to allow unwinding.</p>
+<p>This recipe turns a panic inside an exported function into an error code that C
+can check. C has no idea what a Rust panic is. If a panic unwinds out of an
+<code>extern "C"</code> function, the whole process aborts and the C caller never gets a
+chance to recover.</p>
+<p>In this example <code>mean</code> has a bug. It divides by zero when given an empty slice.
+<code>mean_i32</code> runs it inside <a href="https://doc.rust-lang.org/std/panic/fn.catch_unwind.html"><code>panic::catch_unwind</code></a>, which returns <code>Err</code> if the
+closure panics. The C program gets <code>MEAN_PANICKED</code> back and carries on, and the
+panic message still reaches standard error through the usual panic hook.</p>
+<p><code>catch_unwind</code> can’t help if the crate is built with <code>panic = "abort"</code>, because
+then there is no unwinding to catch. Sometimes a panic is meant to pass through
+C and be caught by Rust further up the stack, as with a Rust callback that C
+calls on Rust’s behalf. In that case, declare the function <code>extern "C-unwind"</code>
+instead, and compile the C code in between with unwinding enabled.</p>
 <p><code>src/lib.rs</code></p>
 <pre><code class="language-rust noplayground">use std::ffi::c_int;
 use std::panic;
