@@ -2,20 +2,22 @@
 
 [![std-badge]][std] [![cat-development-tools-badge]][cat-development-tools]
 
-Exposes a word counter to C as `int count_words(const char *text)`.
-`extern "C"` gives the function C's calling convention, and
-[`#[unsafe(no_mangle)]`][no_mangle] keeps its symbol name exactly
-`count_words` so the linker can find it; the attribute is `unsafe` because two
-functions exported under the same name are undefined behavior. The function is
-also `unsafe` for Rust callers, since it trusts the pointer it is given, and
-its `# Safety` section states what C must guarantee. It rejects a null pointer
-and text that is not UTF-8, then hands a `&str` to `word_count`, which is plain
-Rust.
+This recipe exposes a Rust word counter to C as
+`int count_words(const char *text)`.
 
-Setting `crate-type = ["staticlib", "lib"]` in `Cargo.toml` makes
-`cargo build` produce `libffi_export.a` for C to link, while `lib` keeps the
-crate usable from Rust and its own tests. The header that tells C the
-function's signature is written by hand here; the next recipe generates it.
+Declaring the function `extern "C"` gives it C's calling convention. The
+[`#[unsafe(no_mangle)]`][no_mangle] attribute keeps its symbol name exactly
+`count_words`, so the linker can find it. The attribute is marked unsafe because
+exporting two functions under the same name is undefined behavior. The function
+is also unsafe to call from Rust, since it trusts the pointer it receives, and
+its `# Safety` section spells out what C must guarantee. It rejects a null
+pointer and any text that isn't UTF-8, then passes a `&str` to `word_count`,
+which is plain Rust.
+
+With `crate-type = ["staticlib", "lib"]` in `Cargo.toml`, `cargo build` produces
+`libffi_export.a` for C to link. The `lib` entry keeps the crate usable from
+Rust and from its own tests. The header that gives C the function's signature
+is written by hand here. The next recipe shows how to generate it.
 
 `src/lib.rs`
 
@@ -35,10 +37,10 @@ function's signature is written by hand here; the next recipe generates it.
 {{#include ../../../crates/ffi/export/c/main.c}}
 ```
 
-A static library leaves the standard library's own system dependencies to the
-final link, so the C build adds the libraries that `cargo rustc --lib
---crate-type staticlib -- --print native-static-libs` lists for the platform.
-On Linux:
+A static library doesn't carry the system libraries that Rust's standard
+library depends on, so the C build has to link them itself. Running
+`cargo rustc --lib --crate-type staticlib -- --print native-static-libs` lists
+the ones your platform needs. On Linux the build looks like this.
 
 ```sh
 cargo build --release

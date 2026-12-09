@@ -2,21 +2,23 @@
 
 [![std-badge]][std] [![cc-badge]][cc] [![cat-external-ffi-bindings-badge]][cat-external-ffi-bindings]
 
-Hands the program's arguments to a C function that expects them the way C's
-`main` receives them: a count, and an array of pointers to NUL-terminated
-strings that ends in a null pointer. Many C libraries ask for this in their
-setup call so they can read their own command-line options.
+Many C libraries ask for the program's command-line arguments in their setup
+call, in the same shape that C's `main` receives them. That shape is a count
+plus an array of pointers to NUL-terminated strings, with a null pointer at the
+end.
 
-The standard library does not expose the `argv` the operating system passed in,
-so the recipe builds a new one from [`env::args_os`]: each argument becomes
-NUL-terminated bytes through [`CString::new`], which fails if an argument
-contains a NUL byte, and a second `Vec` holds pointers to them followed by
-[`ptr::null_mut`]. Both live in `CArgs`, which must outlive the call because C
-only receives pointers into it. The bytes are kept in `Vec<u8>` rather than
-`CString` because C's `char **` lets the library write through them, which a
-`CString`'s pointer does not allow. [`OsStringExt::into_vec`] keeps arguments
-that are not valid UTF-8 intact, and makes this recipe Unix-only. The C file is
-compiled by a one-line `build.rs`, as in [Build Time
+The standard library doesn't expose the `argv` that the operating system passed
+in, so this recipe builds a fresh one from [`env::args_os`]. Each argument is
+turned into NUL-terminated bytes with [`CString::new`], which fails if an
+argument already contains a NUL byte. A second vector holds a pointer to each
+argument, followed by a null pointer. Both vectors live in `CArgs`, and it has
+to outlive the call because C only receives pointers into it.
+
+The bytes are stored as `Vec<u8>` rather than `CString`. C's `char **` lets the
+library write through the pointers, and a `CString` doesn't allow that.
+Converting with [`OsStringExt::into_vec`] keeps arguments that aren't valid UTF-8
+intact, but it also makes the recipe Unix-only. The C file is compiled by a
+one-line build script, as shown in [Build Time
 Tooling](../development_tools/build_tools.md).
 
 `src/args.c`
@@ -34,4 +36,3 @@ Tooling](../development_tools/build_tools.md).
 [`CString::new`]: https://doc.rust-lang.org/std/ffi/struct.CString.html#method.new
 [`OsStringExt::into_vec`]: https://doc.rust-lang.org/std/os/unix/ffi/trait.OsStringExt.html#tymethod.into_vec
 [`env::args_os`]: https://doc.rust-lang.org/std/env/fn.args_os.html
-[`ptr::null_mut`]: https://doc.rust-lang.org/std/ptr/fn.null_mut.html

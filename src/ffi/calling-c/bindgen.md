@@ -2,16 +2,20 @@
 
 [![bindgen-badge]][bindgen] [![cc-badge]][cc] [![cat-external-ffi-bindings-badge]][cat-external-ffi-bindings]
 
-Writes the `extern` declarations for a C library from its header instead of by
-hand. The build script compiles the bundled C with [`cc`], then [`bindgen`]
-reads `src/geometry.h` and writes the matching Rust into `OUT_DIR`:
-a `#[repr(C)]` `Point` struct, an `unsafe extern "C"` block for the two
-functions, and compile-time checks that the struct's size and field offsets
-match what C uses. [`Builder::allowlist_file`] keeps the output to what this
-header declares, rather than everything it includes, and
-[`CargoCallbacks`] reruns the script when the header changes. `main.rs` pulls
-the result in with [`include!`] and wraps each function so callers never write
-`unsafe`. bindgen parses C with libclang, which must be installed to build.
+Instead of writing the `extern` declarations for a C library by hand, this
+recipe generates them from the library's header.
+
+The build script first compiles the bundled C code with `cc`. Then `bindgen`
+reads `src/geometry.h` and writes the matching Rust into `OUT_DIR`. The output
+includes a `#[repr(C)]` `Point` struct, an `extern` block for the two functions,
+and compile-time checks that the struct's size and field offsets match C's.
+[`Builder::allowlist_file`] limits the output to what this header declares and
+leaves out everything it includes. `CargoCallbacks` makes the script rerun
+whenever the header changes.
+
+`main.rs` pulls the generated code in with [`include!`] and wraps each function,
+so callers never have to write `unsafe`. bindgen parses C with libclang, which
+must be installed to build this recipe.
 
 `build.rs`
 
@@ -32,7 +36,4 @@ the result in with [`include!`] and wraps each function so callers never write
 ```
 
 [`Builder::allowlist_file`]: https://docs.rs/bindgen/*/bindgen/struct.Builder.html#method.allowlist_file
-[`CargoCallbacks`]: https://docs.rs/bindgen/*/bindgen/struct.CargoCallbacks.html
-[`bindgen`]: https://docs.rs/bindgen/*/bindgen/
-[`cc`]: https://docs.rs/cc/*/cc/
 [`include!`]: https://doc.rust-lang.org/std/macro.include.html

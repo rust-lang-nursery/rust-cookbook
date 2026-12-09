@@ -2,16 +2,20 @@
 
 [![cbindgen-badge]][cbindgen] [![cat-development-tools-badge]][cat-development-tools]
 
-Writes the C header for a Rust library from its source instead of by hand, so
-the two cannot drift apart. The build script runs [`cbindgen::Builder`] over the
-crate with the settings in `cbindgen.toml`, and every `#[repr(C)]` type and
-exported function becomes a C declaration, doc comments included. Because
-`Point` and `Quadrant` are passed by value, no pointers cross the boundary and
-the exported functions need no `unsafe`. The `rerun-if-changed` lines regenerate
-the header only when the Rust API or the settings change. The header is
-checked in, so C users can find it at a fixed path and changes to it show up in
-review; a C program links it with the static library exactly as in the
-previous recipe.
+A hand-written C header has to be kept in sync with the Rust code forever. This
+recipe generates the header from the Rust source instead, so the two can't
+drift apart.
+
+The build script runs [`cbindgen::Builder`] over the crate with the settings in
+`cbindgen.toml`. Every `#[repr(C)]` type and exported function becomes a C
+declaration, and its doc comments come along with it. `Point` and `Quadrant` are
+passed by value, so no pointers cross the boundary and the exported functions
+don't need `unsafe`. The `rerun-if-changed` lines regenerate the header only
+when the Rust API or the settings change.
+
+The generated header is checked in. C users can find it at a fixed path, and
+any change to it shows up in code review. A C program links against the static
+library exactly as in the previous recipe.
 
 `cbindgen.toml`
 

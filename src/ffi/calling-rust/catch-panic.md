@@ -2,20 +2,21 @@
 
 [![std-badge]][std] [![cat-development-tools-badge]][cat-development-tools]
 
-Turns a panic inside an exported function into an error code that C can check.
-C has no idea what a Rust panic is, so a panic that unwinds out of an
-`extern "C"` function stops the whole process with an abort, and the C caller
-never gets a chance to recover. Here `mean` has a bug, dividing by zero on an
-empty slice, and `mean_i32` runs it inside [`panic::catch_unwind`], which
-returns `Err` if the closure panics. The C program gets `MEAN_PANICKED` back
-and carries on; the panic message still goes to standard error through the
-usual panic hook.
+This recipe turns a panic inside an exported function into an error code that C
+can check. C has no idea what a Rust panic is. If a panic unwinds out of an
+`extern "C"` function, the whole process aborts and the C caller never gets a
+chance to recover.
 
-`catch_unwind` cannot help when the crate is built with `panic = "abort"`,
-since there is no unwinding to catch. When a panic is meant to travel through C
-back to Rust code that catches it, as with a Rust callback that C calls on
-Rust's behalf, declare the function `extern "C-unwind"` instead; the C code in
-between must then be compiled to allow unwinding.
+In this example `mean` has a bug. It divides by zero when given an empty slice.
+`mean_i32` runs it inside [`panic::catch_unwind`], which returns `Err` if the
+closure panics. The C program gets `MEAN_PANICKED` back and carries on, and the
+panic message still reaches standard error through the usual panic hook.
+
+`catch_unwind` can't help if the crate is built with `panic = "abort"`, because
+then there is no unwinding to catch. Sometimes a panic is meant to pass through
+C and be caught by Rust further up the stack, as with a Rust callback that C
+calls on Rust's behalf. In that case, declare the function `extern "C-unwind"`
+instead, and compile the C code in between with unwinding enabled.
 
 `src/lib.rs`
 
