@@ -69,7 +69,7 @@ fn spellcheck() -> Result<(), Box<dyn Error>> {
 fn link_checker() -> Result<(), Box<dyn Error>> {
     if Command::new("lychee").arg("--version").status().is_err() {
         return Err(
-            "The `lychee` tool is not installed. Please install it using:\n    cargo install lychee@0.17.0".into(),
+            "The `lychee` tool is not installed. Please install it using:\n    cargo install lychee@0.24.2".into(),
         );
     }
 
@@ -85,7 +85,14 @@ fn link_checker() -> Result<(), Box<dyn Error>> {
 
     let status = Command::new("lychee")
         .current_dir(project_root())
-        .args(["./book", "--config", "./ci/lychee.toml"])
+        .args([
+            "./book",
+            "README.md",
+            "CONTRIBUTING.md",
+            "AGENTS.md",
+            "--config",
+            "./ci/lychee.toml",
+        ])
         .status()?;
 
     if !status.success() {

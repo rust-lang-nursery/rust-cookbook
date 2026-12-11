@@ -40,13 +40,13 @@ cargo xtask book              # build book
 cargo xtask book serve        # serve book
 
 # Link checking
-cargo xtask test link         # or: lychee --base . --config ./ci/lychee.toml .
+cargo xtask test link         # or: lychee --config ./ci/lychee.toml ./book
 
 # Spellcheck
 ./ci/spellcheck.sh            # interactive; add words to ci/dictionary.txt
 ```
 
-Required tools: `cargo install mdbook@$(cat .mdbook-version) lychee@0.17.0` (the mdBook version lives in `.mdbook-version`; `make` targets, `scripts/*.sh`, `xtask` and the deploy workflow all read it, and `MDBOOK_VERSION` overrides it)
+Required tools: `cargo install mdbook@$(cat .mdbook-version) lychee@0.24.2` (the mdBook version lives in `.mdbook-version`; `make` targets, `scripts/*.sh`, `xtask` and the deploy workflow all read it, and `MDBOOK_VERSION` overrides it)
 
 ## Architecture
 

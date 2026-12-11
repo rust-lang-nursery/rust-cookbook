@@ -22,11 +22,13 @@ accept = ["200", "429"] # 429 for ratelimits
 # Request method
 method = "get"
 
-# Custom request headers
-headers = []
 
 # Exclude loopback IP address range and localhost from checking.
 exclude_loopback = false
+
+# mdBook writes `<base href="/">` into 404.html, so root-relative links need a
+# directory to resolve against. Paths are relative to the repository root.
+root_dir = "book"
 
 # Check mail addresses
 include_mail = true
@@ -37,5 +39,9 @@ exclude = [
     "https://creativecommons.org/publicdomain/zero/1.0/",
     "https://creativecommons.org/",
     # crates.io returns 403 for automated requests
-    "^https://crates\\.io/"
+    "^https://crates\\.io/",
+    # mdBook's "edit this page" links and the Playground run links are
+    # generated from templates, one per page or code block
+    "^https://github\\.com/rust-lang-nursery/rust-cookbook/edit/",
+    "^https://play\\.rust-lang\\.org/"
 ]
