@@ -17,14 +17,62 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The version is in .mdbook-version; set the MDBOOK_VERSION repository variable to override.
+      - name: Read the mdBook version
+        id: mdbook-version
+        env:
+          OVERRIDE: ${{ vars.MDBOOK_VERSION }}
+        run: echo "version=${OVERRIDE:-$(cat .mdbook-version)}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up cache for mdbook
+        id: cache-mdbook
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/mdbook
+          key: mdbook-v${{ steps.mdbook-version.outputs.version }}
+
+      - name: Install mdBook (if not cached)
+        if: steps.cache-mdbook.outputs.cache-hit != 'true'
+        env:
+          MDBOOK_VERSION: ${{ steps.mdbook-version.outputs.version }}
+        run: |
+          mkdir -p ~/.cargo/bin
+          curl -sSL "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar -xz -C ~/.cargo/bin
+          chmod +x ~/.cargo/bin/mdbook
+
+      # The mdbook-chips preprocessor is built by `mdbook build`.
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          cache: "true"
+          toolchain: stable
+
+      # Links are checked in the rendered book, where `.md` links have become
+      # `.html` and heading anchors exist.
+      - name: Build the book
+        run: |
+          mdbook build
+          cp -r assets/ book/
+
+      # Reuse the newest cache from any earlier run; lychee drops entries older
+      # than max_cache_age (ci/lychee.toml).
+      - name: Restore lychee cache
+        id: restore-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lycheecache
+          key: ${{ env.CACHE_KEY }}
+          restore-keys: cache-lychee-
+
       - name: Link Checker
         id: lychee
-        uses: lycheeverse/lychee-action@v2.4.1
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
+          lycheeVersion: v0.24.2
           fail: false
           checkbox: false
           output: ./lychee/out.md
-          args: "--base . --config ./ci/lychee.toml ."
+          args: "--config ./ci/lychee.toml ./book README.md CONTRIBUTING.md AGENTS.md"
 
       - name: Save lychee cache
         uses: actions/cache/save@v4

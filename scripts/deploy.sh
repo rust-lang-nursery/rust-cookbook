@@ -56,7 +56,7 @@ if command -v lychee &> /dev/null; then
     lychee --config ./ci/lychee-categories.toml - < src/links.md
 else
     echo "Warning: lychee is not installed, skipping the crates.io category link check."
-    echo "Install it with: cargo install lychee@0.17.0"
+    echo "Install it with: cargo install lychee@0.24.2"
 fi
 
 # Check if we're on master branch

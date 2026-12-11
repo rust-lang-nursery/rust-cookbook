@@ -62,7 +62,7 @@ To simplify common tasks like testing, building the book, and running linters.
 First, ensure you have the required tools installed:
 
 ```bash
-cargo install mdbook@$(cat .mdbook-version) lychee@0.17.0
+cargo install mdbook@$(cat .mdbook-version) lychee@0.24.2
 ```
 
 Then, install aspell through your package manager for spell checking. On Debian:
@@ -107,7 +107,7 @@ errors made.
 To install the link checker, use Cargo:
 
 ```bash
-cargo install lychee@0.17.0
+cargo install lychee@0.24.2
 ```
 
 Checking the links of the book locally can be done with the xtask tool.
@@ -121,7 +121,7 @@ cargo xtask test link
 Alternatively, you can run lychee directly to check all files in the repository:
 
 ```bash
-lychee --base . --config ./ci/lychee.toml .
+lychee --config ./ci/lychee.toml ./book
 ```
 
 To check the spelling of the Rust Cookbook locally, run the following command
