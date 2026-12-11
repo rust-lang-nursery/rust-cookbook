@@ -65,6 +65,18 @@ First, ensure you have the required tools installed:
 cargo install mdbook@$(cat .mdbook-version) lychee@0.17.0
 ```
 
+Then, install aspell through your package manager for spell checking. On Debian:
+
+```bash
+[sudo] apt install aspell -y
+```
+
+on Mac:
+
+```sh
+brew install aspell
+```
+
 - To run all tests:
 
   ```bash
@@ -112,25 +124,10 @@ Alternatively, you can run lychee directly to check all files in the repository:
 lychee --base . --config ./ci/lychee.toml .
 ```
 
-The aspell binary provides spell checking.  Apt packages provide installation
-on Debian based operating systems.
-
-```
-[sudo] apt install aspell -y
-```
-
-on Mac:
-```
-brew install aspell 
-```
-
-On other Linux distributions you might also need to install the `aspell-en`
-package, or similar.
-
 To check the spelling of the Rust Cookbook locally, run the following command
 from the root of the Cookbook.
 
-```
+```sh
 ./ci/spellcheck.sh
 
 # or, if you're using a different locale
