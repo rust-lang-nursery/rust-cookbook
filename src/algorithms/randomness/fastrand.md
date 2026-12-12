@@ -12,7 +12,7 @@ Compared to [`rand`], [`fastrand`] trades cryptographical security for speed.
 {{#include ../../../crates/algorithms/randomness/src/bin/fastrand.rs}}
 ```
 
-[`Rng`]: https://docs.rs/fastrand/latest/fastrand/struct.Rng.html
+[`Rng`]: https://docs.rs/fastrand/*/fastrand/struct.Rng.html
 [thread-local]: https://en.wikipedia.org/wiki/Thread-local_storage
 [`rand`]: https://docs.rs/rand/
 [`fastrand`]: https://docs.rs/fastrand/
