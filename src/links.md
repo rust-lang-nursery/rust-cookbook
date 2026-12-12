@@ -37,6 +37,8 @@ Keep lines sorted.
 [cat-external-ffi-bindings]: https://crates.io/categories/external-ffi-bindings
 [cat-filesystem-badge]: https://img.shields.io/badge/filesystem--x.svg?style=social
 [cat-filesystem]: https://crates.io/categories/filesystem
+[cat-games-badge]: https://img.shields.io/badge/games--x.svg?style=social
+[cat-games]: https://crates.io/categories/games
 [cat-hardware-support-badge]: https://img.shields.io/badge/hardware_support--x.svg?style=social
 [cat-hardware-support]: https://crates.io/categories/hardware-support
 [cat-mathematics-badge]: https://img.shields.io/badge/mathematics--x.svg?style=social
