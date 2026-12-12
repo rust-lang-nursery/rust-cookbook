@@ -54,6 +54,12 @@ make serve
 make clean
 ```
 
+To run a comprehensive check, which runs all tests, lints, formatting checks, spelling, and links checking, run:
+
+```bash
+cargo xtask check-all
+```
+
 ### Deployment
 
 As a maintainer, you can deploy the site locally using:
