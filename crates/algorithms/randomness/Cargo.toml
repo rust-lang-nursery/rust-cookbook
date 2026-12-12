@@ -7,5 +7,6 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+fastrand = "2.5.0"
 rand = "0.10"
 rand_distr = "0.6"

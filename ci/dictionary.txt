@@ -88,6 +88,7 @@ ContentRangeSpec
 ContentType
 Cookin
 cpus
+cryptographically
 CString
 CsvError
 CSVError
@@ -133,6 +134,7 @@ exif
 EXIF
 extern
 fallbacks
+fastrand
 ferris
 FileAppender
 filename
