@@ -9,3 +9,4 @@ lines.txt
 .lycheecache
 .deploy.sh
 src/cookbook-index.js
+.DS_store
