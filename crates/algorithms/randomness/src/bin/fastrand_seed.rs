@@ -5,5 +5,5 @@ fn main() {
 
     let mut rng = fastrand::Rng::with_seed(42);
     let random_vector = Vec::from_fn(1000, |_| rng.i32(-5..5));
-    assert!(random_vector.iter().all(|&value| -5 <= value && value < 5));
+    assert!(random_vector.iter().all(|value| (-5..5).contains(value)));
 }
