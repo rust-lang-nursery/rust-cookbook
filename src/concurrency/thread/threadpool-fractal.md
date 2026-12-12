@@ -16,7 +16,7 @@ directly into the buffer, so no channel is needed.
 [`ImageBuffer::save`] writes the image to `output.png`.
 
 ```rust,no_run
-{{#rustdoc_include ../../../crates/concurrency/parallel/src/bin/fractal.rs:1:20 }}
+{{#include ../../../crates/concurrency/parallel/src/bin/fractal.rs:1:20 }}
 ```
 
 [`ImageBuffer::new`]: https://docs.rs/image/*/image/struct.ImageBuffer.html#method.new
