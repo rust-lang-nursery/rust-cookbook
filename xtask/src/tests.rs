@@ -5,7 +5,8 @@ use std::process::Command;
 pub fn run_test(task: &str) -> Result<(), Box<dyn Error>> {
     match task {
         "all" => run_all_tests()?,
-        "cargo" => cargo_test()?,
+        "cargo" => cargo_test_cookbook()?,
+        "workspace" => cargo_test_workspace()?,
         "spellcheck" => spellcheck()?,
         "link" => link_checker()?,
         _ => run_all_tests()?,
@@ -16,7 +17,7 @@ pub fn run_test(task: &str) -> Result<(), Box<dyn Error>> {
 fn run_all_tests() -> Result<(), Box<dyn Error>> {
     let mut failures = Vec::new();
 
-    if cargo_test().is_err() {
+    if cargo_test_workspace().is_err() {
         failures.push("cargo_test".to_string());
     }
 
@@ -41,10 +42,23 @@ fn run_all_tests() -> Result<(), Box<dyn Error>> {
     }
 }
 
-fn cargo_test() -> Result<(), Box<dyn Error>> {
+fn cargo_test_cookbook() -> Result<(), Box<dyn Error>> {
     let status = Command::new("cargo")
         .current_dir(project_root())
         .args(["test", "--package", "rust-cookbook"])
+        .status()?;
+
+    if !status.success() {
+        return Err("failed to run cargo test!".into());
+    }
+
+    Ok(())
+}
+
+fn cargo_test_workspace() -> Result<(), Box<dyn Error>> {
+    let status = Command::new("cargo")
+        .current_dir(project_root())
+        .args(["test", "--workspace"])
         .status()?;
 
     if !status.success() {
