@@ -6,13 +6,13 @@ Generates random numbers in a range, which can be undefined at either or both en
 Free functions use the [thread-local] generator.
 If generating many numbers, creating a local [`Rng`] instance speeds up the generation.
 
-Compared to [`rand`], [`fastrand`] trades cryptographical security for speed.
+Compared to [`rand`], [`fastrand`] trades cryptographic security for speed.
 
 ```rust
-{{#include ../../../crates/algorithms/randomness/src/bin/fastrand.rs}}
+{{#include ../../../crates/algorithms/randomness/src/bin/fastrand.rs:0:11}}
 ```
 
+[`fastrand`]: https://docs.rs/fastrand/
+[`rand`]: https://docs.rs/rand/
 [`Rng`]: https://docs.rs/fastrand/*/fastrand/struct.Rng.html
 [thread-local]: https://en.wikipedia.org/wiki/Thread-local_storage
-[`rand`]: https://docs.rs/rand/
-[`fastrand`]: https://docs.rs/fastrand/
