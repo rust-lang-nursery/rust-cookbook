@@ -1,3 +1,5 @@
+mod clippy;
+mod fmt;
 mod fmt_md;
 mod mdbook;
 mod tests;
@@ -15,6 +17,15 @@ fn main() {
 fn try_main() -> Result<(), Box<dyn Error>> {
     let task = env::args().nth(1);
     match task.as_deref() {
+        Some("check-all") => run_all_checks()?,
+        Some("clippy") => {
+            let check = env::args().any(|a| a == "--check");
+            clippy::run_clippy(check)?
+        }
+        Some("fmt") => {
+            let check = env::args().any(|a| a == "--check");
+            fmt::run_fmt(check)?
+        }
         Some("test") => {
             let sub_task = env::args().nth(2).unwrap_or_else(|| "all".to_string());
             tests::run_test(&sub_task)?
@@ -40,17 +51,56 @@ fn project_root() -> PathBuf {
         .to_path_buf()
 }
 
+fn run_all_checks() -> Result<(), Box<dyn Error>> {
+    let mut failures = Vec::new();
+
+    if tests::run_test("all").is_err() {
+        failures.push("test");
+    }
+
+    if fmt_md::run_fmt_md(true).is_err() {
+        failures.push("fmt-md");
+    }
+
+    if clippy::run_clippy(true).is_err() {
+        failures.push("clippy --check");
+    }
+
+    if fmt::run_fmt(true).is_err() {
+        failures.push("fmt --check");
+    }
+
+    if !failures.is_empty() {
+        println!("\n--- Check Summary ---");
+        for name in failures {
+            eprintln!("❌ {name} failed! Re-run with the command:");
+            eprintln!("   cargo xtask {name}");
+        }
+        Err(Box::new(std::io::Error::other("check failed")))
+    } else {
+        println!("\n🎉 All checks passed!");
+        Ok(())
+    }
+}
+
 fn print_help() {
     eprintln!("Available tasks:");
     eprintln!(
-        "  test [all|cargo|spellcheck|link]    - Run the tests. Use 'all' to run all tests (default), or specify individual tests."
+        "  check-all                    - Run all the checks, as close as possible to how CI does it."
+);
+    eprintln!(
+        "  fmt [--check]                - Format the Rust code in the crate. See [fmt-md] for further formatting."
+);
+    eprintln!("  clippy [--check]             - Lint the Rust code in the crate.");
+    eprintln!(
+        "  test [all|cargo|spellcheck|link|workspace]    - Run the tests. Use 'all' to run all tests (default), or specify individual tests."
     );
     eprintln!(
         "  book [build]  - Build the book using mdbook. Default if no subcommand is specified."
     );
     eprintln!("  book serve    - Serve the book using mdbook and open it in a browser.");
     eprintln!(
-        "  fmt-md [--check]                    - Format the Rust code blocks written inline in the book's markdown."
+        "  fmt-md [--check]             - Format the Rust code blocks written inline in the book's markdown."
     );
     eprintln!();
     eprintln!("Usage:");
