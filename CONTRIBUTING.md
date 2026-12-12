@@ -12,20 +12,20 @@ contribute to. Help is welcome.
 
 To start, clone the cookbook from git and navigate to that directory:
 
-```
+```sh
 git clone https://github.com/rust-lang-nursery/rust-cookbook.git
 cd rust-cookbook
 ```
 
 Cookbook is built with [mdBook], so install that first with Cargo:
 
-```
+```sh
 cargo install --version "=$(cat .mdbook-version)" --locked mdbook
 ```
 
 To build and view the cookbook locally, run:
 
-```
+```sh
 mdbook serve
 ```
 
@@ -40,13 +40,13 @@ rustdoc.
 
 To run the cookbook test suite:
 
-```
+```sh
 cargo test
 ```
 
 To run only the skeptic tests (useful when working on examples):
 
-```
+```sh
 cargo test --test skeptic
 ```
 
@@ -79,21 +79,29 @@ brew install aspell
 
 - To run all tests:
 
-  ```bash
+  ```sh
   cargo xtask test all
   ```
 
 - To run only the skeptic tests:
 
-  ```bash
+  ```sh
   cargo test --test skeptic
   ```
 
 - To build the book locally:
 
-  ```bash
+  ```sh
   cargo xtask book
   ```
+
+- Before making a PR, consider running:
+
+```sh
+cargo xtask check-all
+```
+
+Which runs as many of the checks CI runs as possible, but it can take more than a minute to run.
 
 For more details on available tasks, please check the full [xtask README](./xtask/README.md).
 
