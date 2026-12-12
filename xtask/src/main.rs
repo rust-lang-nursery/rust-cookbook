@@ -1,6 +1,5 @@
-mod clippy;
-mod fmt;
 mod fmt_md;
+mod lint;
 mod mdbook;
 mod tests;
 
@@ -18,13 +17,10 @@ fn try_main() -> Result<(), Box<dyn Error>> {
     let task = env::args().nth(1);
     match task.as_deref() {
         Some("check-all") => run_all_checks()?,
-        Some("clippy") => {
-            let check = env::args().any(|a| a == "--check");
-            clippy::run_clippy(check)?
-        }
+        Some("clippy") => lint::run_clippy()?,
         Some("fmt") => {
             let check = env::args().any(|a| a == "--check");
-            fmt::run_fmt(check)?
+            lint::run_fmt(check)?
         }
         Some("test") => {
             let sub_task = env::args().nth(2).unwrap_or_else(|| "all".to_string());
@@ -54,6 +50,8 @@ fn project_root() -> PathBuf {
 fn run_all_checks() -> Result<(), Box<dyn Error>> {
     let mut failures = Vec::new();
 
+    mdbook::run_book("build")?;
+
     if tests::run_test("all").is_err() {
         failures.push("test");
     }
@@ -62,11 +60,11 @@ fn run_all_checks() -> Result<(), Box<dyn Error>> {
         failures.push("fmt-md");
     }
 
-    if clippy::run_clippy(true).is_err() {
+    if lint::run_clippy().is_err() {
         failures.push("clippy --check");
     }
 
-    if fmt::run_fmt(true).is_err() {
+    if lint::run_fmt(true).is_err() {
         failures.push("fmt --check");
     }
 
