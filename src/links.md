@@ -11,8 +11,6 @@ Keep lines sorted.
 [cat-asynchronous]: https://crates.io/categories/asynchronous
 [cat-caching-badge]: https://img.shields.io/badge/caching--x.svg?style=social
 [cat-caching]: https://crates.io/categories/caching
-[cat-games-badge]: https://img.shields.io/badge/games--x.svg?style=social
-[cat-games]: https://crates.io/categories/games
 [cat-command-line-badge]: https://img.shields.io/badge/command_line--x.svg?style=social
 [cat-command-line]: https://crates.io/categories/command-line-interface
 [cat-compression-badge]: https://img.shields.io/badge/compression--x.svg?style=social
@@ -39,6 +37,8 @@ Keep lines sorted.
 [cat-external-ffi-bindings]: https://crates.io/categories/external-ffi-bindings
 [cat-filesystem-badge]: https://img.shields.io/badge/filesystem--x.svg?style=social
 [cat-filesystem]: https://crates.io/categories/filesystem
+[cat-games-badge]: https://img.shields.io/badge/games--x.svg?style=social
+[cat-games]: https://crates.io/categories/games
 [cat-hardware-support-badge]: https://img.shields.io/badge/hardware_support--x.svg?style=social
 [cat-hardware-support]: https://crates.io/categories/hardware-support
 [cat-mathematics-badge]: https://img.shields.io/badge/mathematics--x.svg?style=social
