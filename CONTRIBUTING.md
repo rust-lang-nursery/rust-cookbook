@@ -17,10 +17,30 @@ git clone https://github.com/rust-lang-nursery/rust-cookbook.git
 cd rust-cookbook
 ```
 
-Cookbook is built with [mdBook], so install that first with Cargo:
+Cookbooks is built with [mdBook], spell checked with aspell, and link checked
+with lychee. To install these automatically, run:
+
+```sh
+cargo xtask install-tools
+```
+
+Alternatively, you can manually install with:
 
 ```sh
 cargo install --version "=$(cat .mdbook-version)" --locked mdbook
+cargo install --version "=$(cat .lychee-version)" --locked lychee
+```
+
+Then install aspell with your package manager. On Debian:
+
+```bash
+[sudo] apt install aspell -y
+```
+
+on Mac:
+
+```sh
+brew install aspell
 ```
 
 To build and view the cookbook locally, run:
@@ -38,7 +58,7 @@ All examples in the cookbook are tested with [skeptic], a tool for
 testing arbitrary markdown documentation in a style similar to
 rustdoc.
 
-To run the cookbook test suite:
+To run the cookbook test suite (must have built the book before):
 
 ```sh
 cargo test
@@ -62,19 +82,7 @@ To simplify common tasks like testing, building the book, and running linters.
 First, ensure you have the required tools installed:
 
 ```bash
-cargo install mdbook@$(cat .mdbook-version) lychee@0.24.2
-```
-
-Then, install aspell through your package manager for spell checking. On Debian:
-
-```bash
-[sudo] apt install aspell -y
-```
-
-on Mac:
-
-```sh
-brew install aspell
+cargo xtask install-tools
 ```
 
 - To run all tests:

@@ -1,12 +1,11 @@
 # xtask - (Rust Cookbook)
 
-**Rust Dependencies**:
-   - Make sure you have the required tools installed:
-     ```bash
-     cargo install mdbook@$(cat .mdbook-version) lychee@0.24.2
-     ```
-
 ## Available Tasks
+
+### install_tools
+
+`xtask` can install the tools the project needs, which it also uses on other
+tasks, ensure you already [have them installed](./../CONTRIBUTING.md#building-and-testing).
 
 ### `test`
 Run various tests for the project. You can specify individual tests or run them all.
@@ -17,17 +16,30 @@ Run various tests for the project. You can specify individual tests or run them 
 - `all`: Run all the tests (default).
 
 **Usage:**
+
 ```bash
 cargo xtask test [all|cargo|spellcheck|link]
 ```
 
 ### `book`
+
 Build or serve the project's documentation using `mdbook`.
 
 - `build`: Build the book (default).
 - `serve`: Serve the book locally and open it in a browser.
 
 **Usage:**
+
 ```bash
 cargo xtask book [build|serve]
+```
+
+### CI checks
+
+Most CI checks can be run locally, useful before making a PR.
+
+**Usage:**
+
+```sh
+cargo xtask check-all
 ```
