@@ -21,7 +21,7 @@ fn play(word: &str, input: impl BufRead, mut output: impl Write) -> io::Result<(
         if misses == 6 {
             return writeln!(output, "Out of guesses! The word was {word}.");
         }
-        write!(output, "Guess a letter: ")?;
+        write!(output, "Guess a letter (a-z): ")?;
         output.flush()?;
         let Some(line) = lines.next().transpose()? else {
             return Ok(());
@@ -90,6 +90,6 @@ mod tests {
     fn ignores_invalid_guesses_and_stops_on_eof() {
         let output = session("\npe\n1\np\n");
         assert_eq!(output.matches("Enter one ASCII letter.\n").count(), 3);
-        assert!(output.ends_with("p_p (0/6 misses)\nGuess a letter: "));
+        assert!(output.ends_with("p_p (0/6 misses)\nGuess a letter (a-z): "));
     }
 }

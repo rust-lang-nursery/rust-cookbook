@@ -11,9 +11,9 @@ The first player runs the command with a secret word of ASCII letters. When stan
 ```text
 $ cargo run --quiet -p word-guess -- pep
 ___ (0/6 misses)
-Guess a letter: p
+Guess a letter (a-z): p
 p_p (0/6 misses)
-Guess a letter: e
+Guess a letter (a-z): e
 pep (0/6 misses)
 You win!
 ```
