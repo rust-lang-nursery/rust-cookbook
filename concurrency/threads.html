@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b2573db3.js";
+            window.path_to_searchindex_js = "../searchindex-6746f49b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-78006ad6.js"></script>
@@ -483,79 +483,7 @@ fn main() -&gt; Result&lt;()&gt; {
 
     img.save("output.png")?;
     Ok(())
-}
-<span class="boring">
-</span><span class="boring">// Function converting intensity values to RGB
-</span><span class="boring">// Based on http://www.efg2.com/Lab/ScienceAndEngineering/Spectra.htm
-</span><span class="boring">fn wavelength_to_rgb(wavelength: u32) -&gt; Rgb&lt;u8&gt; {
-</span><span class="boring">    let wave = wavelength as f32;
-</span><span class="boring">
-</span><span class="boring">    let (r, g, b) = match wavelength {
-</span><span class="boring">        380..=439 =&gt; ((440. - wave) / (440. - 380.), 0.0, 1.0),
-</span><span class="boring">        440..=489 =&gt; (0.0, (wave - 440.) / (490. - 440.), 1.0),
-</span><span class="boring">        490..=509 =&gt; (0.0, 1.0, (510. - wave) / (510. - 490.)),
-</span><span class="boring">        510..=579 =&gt; ((wave - 510.) / (580. - 510.), 1.0, 0.0),
-</span><span class="boring">        580..=644 =&gt; (1.0, (645. - wave) / (645. - 580.), 0.0),
-</span><span class="boring">        645..=780 =&gt; (1.0, 0.0, 0.0),
-</span><span class="boring">        _ =&gt; (0.0, 0.0, 0.0),
-</span><span class="boring">    };
-</span><span class="boring">
-</span><span class="boring">    let factor = match wavelength {
-</span><span class="boring">        380..=419 =&gt; 0.3 + 0.7 * (wave - 380.) / (420. - 380.),
-</span><span class="boring">        701..=780 =&gt; 0.3 + 0.7 * (780. - wave) / (780. - 700.),
-</span><span class="boring">        _ =&gt; 1.0,
-</span><span class="boring">    };
-</span><span class="boring">
-</span><span class="boring">    let (r, g, b) = (
-</span><span class="boring">        normalize(r, factor),
-</span><span class="boring">        normalize(g, factor),
-</span><span class="boring">        normalize(b, factor),
-</span><span class="boring">    );
-</span><span class="boring">    Rgb([r, g, b])
-</span><span class="boring">}
-</span><span class="boring">
-</span><span class="boring">// Maps Julia set distance estimation to intensity values
-</span><span class="boring">fn julia(c: Complex&lt;f32&gt;, x: u32, y: u32, width: u32, height: u32, max_iter: u32) -&gt; u32 {
-</span><span class="boring">    let width = width as f32;
-</span><span class="boring">    let height = height as f32;
-</span><span class="boring">
-</span><span class="boring">    let mut z = Complex {
-</span><span class="boring">        // scale and translate the point to image coordinates
-</span><span class="boring">        re: 3.0 * (x as f32 - 0.5 * width) / width,
-</span><span class="boring">        im: 2.0 * (y as f32 - 0.5 * height) / height,
-</span><span class="boring">    };
-</span><span class="boring">
-</span><span class="boring">    let mut i = 0;
-</span><span class="boring">    for t in 0..max_iter {
-</span><span class="boring">        if z.norm() &gt;= 2.0 {
-</span><span class="boring">            break;
-</span><span class="boring">        }
-</span><span class="boring">        z = z * z + c;
-</span><span class="boring">        i = t;
-</span><span class="boring">    }
-</span><span class="boring">    i
-</span><span class="boring">}
-</span><span class="boring">
-</span><span class="boring">// Normalizes color intensity values within RGB range
-</span><span class="boring">fn normalize(color: f32, factor: f32) -&gt; u8 {
-</span><span class="boring">    ((color * factor).powf(0.8) * 255.) as u8
-</span><span class="boring">}
-</span><span class="boring">
-</span><span class="boring">#[cfg(test)]
-</span><span class="boring">mod tests {
-</span><span class="boring">    use super::*;
-</span><span class="boring">
-</span><span class="boring">    #[test]
-</span><span class="boring">    fn out_of_visible_range_is_black() {
-</span><span class="boring">        assert_eq!(wavelength_to_rgb(100), Rgb([0, 0, 0]));
-</span><span class="boring">    }
-</span><span class="boring">
-</span><span class="boring">    #[test]
-</span><span class="boring">    fn julia_iteration_is_bounded() {
-</span><span class="boring">        let c = Complex::new(-0.8, 0.156);
-</span><span class="boring">        assert!(julia(c, 960, 540, 1920, 1080, 300) &lt; 300);
-</span><span class="boring">    }
-</span><span class="boring">}</span></code></pre>
+}</code></pre>
 <!--
 Links, in a few categories. Follow the existing structure.
 Keep lines sorted.
