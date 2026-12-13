@@ -1,7 +1,8 @@
 // ANCHOR: game
+use anyhow::{Context, Result, bail, ensure};
 use std::collections::HashSet;
 use std::env;
-use std::io::{self, BufRead, Write};
+use std::io::{self, BufRead, IsTerminal, Write};
 
 fn play(word: &str, input: impl BufRead, mut output: impl Write) -> io::Result<()> {
     let word = word.to_ascii_lowercase();
@@ -39,19 +40,25 @@ fn play(word: &str, input: impl BufRead, mut output: impl Write) -> io::Result<(
     }
 }
 
-fn main() -> io::Result<()> {
+fn main() -> Result<()> {
     let mut args = env::args_os().skip(1);
-    let secret = args.next();
-    let word = secret.as_deref().and_then(|s| s.to_str()).filter(|s| {
-        !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphabetic()) && args.next().is_none()
-    });
-    let word = word.ok_or_else(|| {
-        io::Error::new(
-            io::ErrorKind::InvalidInput,
-            "Supply one word of ASCII letters.",
-        )
-    })?;
-    play(word, io::stdin().lock(), io::stdout().lock())
+    let (Some(secret), None) = (args.next(), args.next()) else {
+        bail!("Supply exactly one secret word.");
+    };
+    let word = secret
+        .to_str()
+        .context("Secret word must be valid UTF-8.")?;
+    ensure!(
+        !word.is_empty() && word.bytes().all(|b| b.is_ascii_alphabetic()),
+        "Secret word must be a non-empty word of ASCII letters.",
+    );
+    let mut stdout = io::stdout().lock();
+    if stdout.is_terminal() {
+        write!(stdout, "\x1b[2J\x1b[3J\x1b[H")?;
+        stdout.flush()?;
+    }
+    play(word, io::stdin().lock(), stdout)?;
+    Ok(())
 }
 // ANCHOR_END: game
 
@@ -77,5 +84,12 @@ mod tests {
         let output = session("a\nA\nb\nc\nd\nf\ng\n");
         assert!(output.contains("Already guessed.\n___ (1/6 misses)"));
         assert!(output.ends_with("___ (6/6 misses)\nOut of guesses! The word was pep.\n"));
+    }
+
+    #[test]
+    fn ignores_invalid_guesses_and_stops_on_eof() {
+        let output = session("\npe\n1\np\n");
+        assert_eq!(output.matches("Enter one ASCII letter.\n").count(), 3);
+        assert!(output.ends_with("p_p (0/6 misses)\nGuess a letter: "));
     }
 }
