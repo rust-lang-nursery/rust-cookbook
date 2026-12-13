@@ -1,6 +1,6 @@
 ## Create random passwords from a set of user-defined characters
 
-[![rand-badge]][rand] [![cat-os-badge]][cat-os]
+[![rand-badge]][rand] [![cat-os-badge]][cat-os] [![cat-algorithms-badge]][cat-algorithms]
 
 Randomly generates a string of given length ASCII characters with custom user-defined bytestring,
 with [`random_range`].

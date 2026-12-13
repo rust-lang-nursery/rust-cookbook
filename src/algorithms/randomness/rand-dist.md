@@ -1,6 +1,6 @@
 ## Generate random numbers with given distribution
 
-[![rand-badge]][rand] [![rand_distr-badge]][rand_distr] [![cat-science-badge]][cat-science]
+[![rand-badge]][rand] [![rand_distr-badge]][rand_distr] [![cat-algorithms-badge]][cat-algorithms]
 
 By default, random numbers in the `rand` crate have [uniform distribution]. The [`rand_distr`] crate
 provides other kinds of distributions. To use them, you instantiate a distribution, then sample from
@@ -19,5 +19,4 @@ below uses the [`Normal`] distribution.
 [`rand::Rng`]: https://docs.rs/rand/*/rand/trait.Rng.html
 [`rand_distr`]: https://docs.rs/rand_distr/*/rand_distr/index.html
 [rand-distributions]: https://docs.rs/rand_distr/*/rand_distr/index.html
-
 [uniform distribution]: https://en.wikipedia.org/wiki/Uniform_distribution_(continuous)

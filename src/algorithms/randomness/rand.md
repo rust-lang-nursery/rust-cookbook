@@ -1,6 +1,6 @@
 ## Generate random numbers
 
-[![rand-badge]][rand] [![cat-science-badge]][cat-science]
+[![rand-badge]][rand] [![cat-algorithms-badge]][cat-algorithms]
 
 Generates random numbers with help of random-number generator [`rand::Rng`] obtained via
 [`rand::rng()`]. Each thread has an initialized generator. Integers are uniformly distributed over the

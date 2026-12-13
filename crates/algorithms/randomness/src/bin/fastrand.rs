@@ -1,0 +1,21 @@
+use std::iter;
+
+fn main() {
+    let random_number = fastrand::u32(..);
+    println!("Random number: {random_number}");
+
+    let mut rng = fastrand::Rng::new();
+    let random_vector: Vec<i32> = iter::repeat_with(|| rng.i32(-5..5)).take(1000).collect();
+    assert!(random_vector.iter().all(|value| (-5..5).contains(value)));
+    println!("First 10 random numbers: {:?}", &random_vector[0..10]);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn main_runs() {
+        main();
+    }
+}

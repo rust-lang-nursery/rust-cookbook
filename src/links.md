@@ -7,6 +7,8 @@ Keep lines sorted.
 
 [cat-accessibility-badge]: https://img.shields.io/badge/accessibility--x.svg?style=social
 [cat-accessibility]: https://crates.io/categories/accessibility
+[cat-algorithms-badge]: https://img.shields.io/badge/algorithms--x.svg?style=social
+[cat-algorithms]: https://crates.io/categories/algorithms
 [cat-asynchronous-badge]: https://img.shields.io/badge/asynchronous--x.svg?style=social
 [cat-asynchronous]: https://crates.io/categories/asynchronous
 [cat-caching-badge]: https://img.shields.io/badge/caching--x.svg?style=social
@@ -100,11 +102,13 @@ Keep lines sorted.
 [data-encoding]: https://docs.rs/data-encoding/
 [env_logger-badge]: https://img.shields.io/crates/v/env_logger.svg?label=env_logger
 [env_logger]: https://docs.rs/env_logger/
+[fastrand-badge]: https://img.shields.io/crates/v/fastrand.svg?label=fastrand
+[fastrand]: https://docs.rs/fastrand/
 [figment-badge]: https://img.shields.io/crates/v/figment.svg?label=figment
 [figment]: https://docs.rs/figment/
 [flate2-badge]: https://img.shields.io/crates/v/flate2.svg?label=flate2
 [flate2]: https://docs.rs/flate2/
-[glob-badge]:https://img.shields.io/crates/v/glob.svg?label=glob
+[glob-badge]: https://img.shields.io/crates/v/glob.svg?label=glob
 [glob]: https://docs.rs/glob/
 [heapless-badge]: https://img.shields.io/crates/v/heapless.svg?label=heapless
 [heapless]: https://docs.rs/heapless/
