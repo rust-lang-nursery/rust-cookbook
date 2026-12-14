@@ -1,6 +1,7 @@
 use walkdir::WalkDir;
 
 const REMOVED_TESTS: &[&str] = &[
+    "./src/cli/word-guess.md",
     "./src/about.md",
     "./src/file/watch.md",
     "./src/file/watch/recursive.md",

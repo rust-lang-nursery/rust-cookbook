@@ -14,6 +14,7 @@ updates:
       - "/crates/accessibility"
       - "/crates/algorithms/randomness"
       - "/crates/cli/ansi_terminal"
+      - "/crates/cli/word-guess"
       - "/crates/compression/bzip2"
       - "/crates/concurrency/actor"
       - "/crates/concurrency/custom_future"
