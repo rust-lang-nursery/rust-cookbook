@@ -2,31 +2,31 @@
 
 **Duration and Calculation**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Measure elapsed time][ex-measure-elapsed-time] | [![std-badge]][std] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Deadline arithmetic with Duration][ex-deadline-arithmetic-std] | [![std-badge]][std] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Convert SystemTime to UNIX timestamp][ex-convert-to-unix-timestamp-std] | [![std-badge]][std] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Benchmark a closure with Instant][ex-benchmark-closure] | [![std-badge]][std] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| Recipe                                                                          | Crates                | Categories                                      |
+| ------------------------------------------------------------------------------- | --------------------- | ----------------------------------------------- |
+| [Measure elapsed time][ex-measure-elapsed-time]                                 | [![std-badge]][std]   | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Deadline arithmetic with Duration][ex-deadline-arithmetic-std]                 | [![std-badge]][std]   | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Convert SystemTime to UNIX timestamp][ex-convert-to-unix-timestamp-std]        | [![std-badge]][std]   | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Benchmark a closure with Instant][ex-benchmark-closure]                        | [![std-badge]][std]   | [![cat-date-and-time-badge]][cat-date-and-time] |
 | [Perform checked date and time calculations with Duration][ex-checked-duration] | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Perform calendar arithmetic with Span][ex-calendar-span] | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Perform calendar arithmetic with Span][ex-calendar-span]                       | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
 
 **Parsing and Displaying**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
+| Recipe                                                                         | Crates                | Categories                                      |
+| ------------------------------------------------------------------------------ | --------------------- | ----------------------------------------------- |
 | [Convert date to UNIX timestamp and vice versa][ex-convert-datetime-timestamp] | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Display formatted date and time][ex-format-datetime] | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Parse a string into a date and time][ex-parse-datetime] | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Parse and format a datetime with format descriptions][ex-format-description] | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Parse and format a datetime with a time zone][ex-parse-format-timezone] | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Display formatted date and time][ex-format-datetime]                          | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Parse a string into a date and time][ex-parse-datetime]                       | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Parse and format a datetime with format descriptions][ex-format-description]  | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Parse and format a datetime with a time zone][ex-parse-format-timezone]       | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
 
 **Time Zones**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
+| Recipe                                                       | Crates                | Categories                                      |
+| ------------------------------------------------------------ | --------------------- | ----------------------------------------------- |
 | [Examine the current time with a time zone][ex-now-timezone] | [![jiff-badge]][jiff] | [![cat-date-and-time-badge]][cat-date-and-time] |
-| [Examine the current time with a UTC offset][ex-now-offset] | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
+| [Examine the current time with a UTC offset][ex-now-offset]  | [![time-badge]][time] | [![cat-date-and-time-badge]][cat-date-and-time] |
 
 [ex-measure-elapsed-time]: datetime/duration.html#measure-the-elapsed-time-between-two-code-sections
 [ex-deadline-arithmetic-std]: datetime/duration.html#deadline-arithmetic-with-instant

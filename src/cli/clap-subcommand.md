@@ -1,4 +1,5 @@
 # Clap Subcommands
+
 [![clap-badge]][clap] [![cat-command-line-badge]][cat-command-line]
 
 Many command line tools split their functionality into subcommands. Familiar tool commands include
@@ -13,7 +14,7 @@ Doc comments written above each variant and field are also used by Clap to autom
 the help text shown when running the program with `--help`.
 
 Some arguments are not specific to a single subcommand. The `color` field on NotesArgs is marked
-with ``#[arg(global = true)]``, which makes it available before or after any subcommand, such as
+with `#[arg(global = true)]`, which makes it available before or after any subcommand, such as
 `notes --color new` or `notes new --color`. This is a convenient way to define flags or options that
 should apply across the entire application rather than to one action.
 

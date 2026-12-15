@@ -4,7 +4,7 @@
 
 When a value may be absent, the right way to supply a default depends on how
 expensive that default is to produce. [`Option::unwrap_or`] takes a value that
-is *always* evaluated, so it suits cheap constants. [`Option::unwrap_or_else`]
+is _always_ evaluated, so it suits cheap constants. [`Option::unwrap_or_else`]
 defers to a closure, computing the fallback only when the value is `None` —
 prefer it when the default is costly or has side effects.
 [`Option::unwrap_or_default`] returns the type's [`Default`] value.

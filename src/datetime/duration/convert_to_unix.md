@@ -19,5 +19,6 @@ fn main() -> Result<(), SystemTimeError> {
     Ok(())
 }
 ```
+
 [`SystemTime`]: https://doc.rust-lang.org/std/time/struct.SystemTime.html
 [`SystemTime::UNIX_EPOCH`]: https://doc.rust-lang.org/std/time/struct.SystemTime.html#associatedconstant.UNIX_EPOCH

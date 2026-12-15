@@ -2,7 +2,7 @@
 
 [![figment-badge]][figment] [![serde-badge]][serde] [![cat-config-badge]][cat-config]
 
-[`figment`][figment] assembles configuration from independent *providers*. A
+[`figment`][figment] assembles configuration from independent _providers_. A
 provider can be a TOML, JSON, or YAML file, or a set of environment variables.
 Figment merges them into a typed value.
 It is the configuration library behind [Rocket], and its [`Jail`] makes

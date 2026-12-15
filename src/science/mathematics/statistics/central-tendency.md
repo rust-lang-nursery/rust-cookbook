@@ -98,7 +98,7 @@ fn main() {
 }
 ```
 
-The final function calculates the  mode using a mutable [`HashMap`] to collect counts of each distinct integer from the set, using a [`fold`] and the [`entry`] API. The most frequent value in the [`HashMap`] surfaces with [`max_by_key`].
+The final function calculates the mode using a mutable [`HashMap`] to collect counts of each distinct integer from the set, using a [`fold`] and the [`entry`] API. The most frequent value in the [`HashMap`] surfaces with [`max_by_key`].
 
 ```rust,edition2024
 use std::collections::HashMap;

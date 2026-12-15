@@ -25,7 +25,7 @@ retry_wait_time = 5
 accept = ["200"]
 
 remap = [
-    "^https://crates\\.io/categories/(.+)$ https://crates.io/api/v1/categories/$1",
+  "^https://crates\\.io/categories/(.+)$ https://crates.io/api/v1/categories/$1",
 ]
 
 # Only category links are checked: `include` takes precedence over `exclude`.

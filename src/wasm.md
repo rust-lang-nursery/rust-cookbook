@@ -11,12 +11,12 @@ dependency not used elsewhere. Run them with
 
 **Embedding wasmtime**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Call an exported WebAssembly function][ex-wasm-call-export] | [![wasmtime-badge]][wasmtime] | [![cat-wasm-badge]][cat-wasm] |
-| [Exchange data via WebAssembly linear memory][ex-wasm-linear-memory] | [![wasmtime-badge]][wasmtime] | [![cat-wasm-badge]][cat-wasm] |
-| [Define host functions for WebAssembly][ex-wasm-host-fn] | [![wasmtime-badge]][wasmtime] | [![cat-wasm-badge]][cat-wasm] |
-| [Component Model — typed strings and structs][ex-wasm-component] | [![wasmtime-badge]][wasmtime] [![wasmtime-wasi-badge]][wasmtime-wasi] [![wit-bindgen-badge]][wit-bindgen] | [![cat-wasm-badge]][cat-wasm] |
+| Recipe                                                               | Crates                                                                                                    | Categories                    |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| [Call an exported WebAssembly function][ex-wasm-call-export]         | [![wasmtime-badge]][wasmtime]                                                                             | [![cat-wasm-badge]][cat-wasm] |
+| [Exchange data via WebAssembly linear memory][ex-wasm-linear-memory] | [![wasmtime-badge]][wasmtime]                                                                             | [![cat-wasm-badge]][cat-wasm] |
+| [Define host functions for WebAssembly][ex-wasm-host-fn]             | [![wasmtime-badge]][wasmtime]                                                                             | [![cat-wasm-badge]][cat-wasm] |
+| [Component Model — typed strings and structs][ex-wasm-component]     | [![wasmtime-badge]][wasmtime] [![wasmtime-wasi-badge]][wasmtime-wasi] [![wit-bindgen-badge]][wit-bindgen] | [![cat-wasm-badge]][cat-wasm] |
 
 [ex-wasm-call-export]: wasm/call_export.html#call-an-exported-webassembly-function
 [ex-wasm-linear-memory]: wasm/linear_memory.html#exchange-data-via-webassembly-linear-memory

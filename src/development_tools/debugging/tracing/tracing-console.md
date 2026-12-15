@@ -15,7 +15,7 @@ subscriber, call [`tracing_subscriber::fmt::init()`].
 The default log level is `INFO`. Tracing will drop events logged at lower levels. Running this code
 prints the following to the console:
 
-<!-- 
+<!--
     Generated using https://crates.io/crates/to-html, running:
     RUST_LOG=trace to-html --no-prompt  "cargo run --quiet --example=tracing-console
 -->

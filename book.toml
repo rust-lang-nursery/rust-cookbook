@@ -1,4 +1,3 @@
-
 [book]
 title = "Rust Cookbook"
 description = "Collection of useful Rust code examples"
@@ -17,7 +16,14 @@ after = ["links"]
 mathjax-support = false
 # theme = "theme"
 additional-css = ["theme/custom.css"]
-additional-js = ["theme/crate-chips.js", "theme/command-k.js", "theme/quick-search.js", "theme/crate-index.js", "theme/nav-labels.js", "theme/card-tabs.js"]
+additional-js = [
+  "theme/crate-chips.js",
+  "theme/command-k.js",
+  "theme/quick-search.js",
+  "theme/crate-index.js",
+  "theme/nav-labels.js",
+  "theme/card-tabs.js",
+]
 git-repository-url = "https://github.com/rust-lang-nursery/rust-cookbook"
 edit-url-template = "https://github.com/rust-lang-nursery/rust-cookbook/edit/master/{path}"
 

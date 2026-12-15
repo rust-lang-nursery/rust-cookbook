@@ -6,7 +6,7 @@ Pull the source of a MediaWiki page using [`reqwest::get`] and then
 look for all entries of internal and external links with
 [`Regex::captures_iter`]. Using [`Cow`] avoids excessive [`String`] allocations.
 
-MediaWiki link syntax is described [here][MediaWiki link syntax].  The calling
+MediaWiki link syntax is described [here][MediaWiki link syntax]. The calling
 function will retain the whole document, and links will be returned as slice
 references to the original document. The request sets a user agent, since
 Wikipedia rejects requests without one.
@@ -30,4 +30,5 @@ Wikipedia rejects requests without one.
 [MediaWiki link syntax]: https://www.mediawiki.org/wiki/Help:Links
 [`macros`]: https://docs.rs/crate/tokio/*/features#macros
 [`rt-multi-thread`]: https://docs.rs/crate/tokio/*/features#rt-multi-thread
+
 <!-- needs-no-features: reqwest -->

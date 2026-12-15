@@ -1,8 +1,9 @@
 ## Return borrowed or owned text with `Cow`
+
 [![std-badge]][std] [![cat-rust-patterns-badge]][cat-rust-patterns]
 
 Uses [`borrow::Cow`] to avoid allocating when the input string already has the desired form. The function returns [`Cow::Borrowed`] for unchanged input and [`Cow::Owned`]
-only when normalization requires a new [`String`], such as converting uppercase text with [`str::to_lowercase`]. 
+only when normalization requires a new [`String`], such as converting uppercase text with [`str::to_lowercase`].
 This keeps the fast path allocation-free while still allowing transformed output.
 
 ```rust,edition2024
@@ -27,6 +28,7 @@ fn main() {
     println!("{}", borrowed);
 }
 ```
+
 [`str::to_lowercase`]: https://doc.rust-lang.org/std/primitive.str.html#method.to_lowercase
 [`borrow::Cow`]: https://doc.rust-lang.org/std/borrow/enum.Cow.html
 [`Cow::Borrowed`]: https://doc.rust-lang.org/std/borrow/enum.Cow.html#variant.Borrowed

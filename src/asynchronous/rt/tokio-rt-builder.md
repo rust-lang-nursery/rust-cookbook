@@ -1,11 +1,12 @@
 ## Builder Approach
+
 [![tokio-badge]][tokio] [![cat-asynchronous-badge]][cat-asynchronous]
 
 [`tokio::main`] works well for most programs, but it makes all the decisions for you.
 If you need control over how the runtime is set up, use the [`Builder`] instead.
 
 Think of Builder as a recipe. Each method you call adds an instruction, how many threads to
-use, what to call them, how much memory to give each one. Nothing actually happens until 
+use, what to call them, how much memory to give each one. Nothing actually happens until
 you call [`.build()`] at the end, which is when the runtime is created and ready to run.
 
 This recipe sets up 4 worker threads, gives them the name "thread-one",

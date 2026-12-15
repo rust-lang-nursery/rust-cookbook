@@ -2,18 +2,18 @@
 
 **Debugging**
 
-| Recipe                                                                     | Crates                                                                          | Categories                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------- |
-| [Log a debug message to the console][ex-log-debug]                         | [![log-badge]][log] [![env_logger-badge]][env_logger]                           | [![cat-debugging-badge]][cat-debugging] |
-| [Log an error message to the console][ex-log-error]                        | [![log-badge]][log] [![env_logger-badge]][env_logger]                           | [![cat-debugging-badge]][cat-debugging] |
-| [Log to stdout instead of stderr][ex-log-stdout]                           | [![log-badge]][log] [![env_logger-badge]][env_logger]                           | [![cat-debugging-badge]][cat-debugging] |
-| [Log messages with a custom logger][ex-log-custom-logger]                  | [![log-badge]][log]                                                             | [![cat-debugging-badge]][cat-debugging] |
-| [Log to the Unix syslog][ex-log-syslog]                                    | [![log-badge]][log] [![syslog-badge]][syslog]                                   | [![cat-debugging-badge]][cat-debugging] |
-| [Enable log levels per module][ex-log-mod]                                 | [![log-badge]][log] [![env_logger-badge]][env_logger]                           | [![cat-debugging-badge]][cat-debugging] |
-| [Use a custom environment variable to set up logging][ex-log-env-variable] | [![log-badge]][log] [![env_logger-badge]][env_logger]                           | [![cat-debugging-badge]][cat-debugging] |
-| [Include timestamp in log messages][ex-log-timestamp]                      | [![log-badge]][log] [![env_logger-badge]][env_logger] [![jiff-badge]][jiff]     | [![cat-debugging-badge]][cat-debugging] |
-| [Log messages to a custom location][ex-log-custom]                         | [![log-badge]][log] [![log4rs-badge]][log4rs]                                   | [![cat-debugging-badge]][cat-debugging] |
-| [Log messages to the console][ex-log-messages-to-the-console] | [![tracing-badge]][tracing] [![tracing-subscriber-badge]][tracing-subscriber] | [![cat-debugging-badge]][cat-debugging] |
+| Recipe                                                                     | Crates                                                                        | Categories                              |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------- |
+| [Log a debug message to the console][ex-log-debug]                         | [![log-badge]][log] [![env_logger-badge]][env_logger]                         | [![cat-debugging-badge]][cat-debugging] |
+| [Log an error message to the console][ex-log-error]                        | [![log-badge]][log] [![env_logger-badge]][env_logger]                         | [![cat-debugging-badge]][cat-debugging] |
+| [Log to stdout instead of stderr][ex-log-stdout]                           | [![log-badge]][log] [![env_logger-badge]][env_logger]                         | [![cat-debugging-badge]][cat-debugging] |
+| [Log messages with a custom logger][ex-log-custom-logger]                  | [![log-badge]][log]                                                           | [![cat-debugging-badge]][cat-debugging] |
+| [Log to the Unix syslog][ex-log-syslog]                                    | [![log-badge]][log] [![syslog-badge]][syslog]                                 | [![cat-debugging-badge]][cat-debugging] |
+| [Enable log levels per module][ex-log-mod]                                 | [![log-badge]][log] [![env_logger-badge]][env_logger]                         | [![cat-debugging-badge]][cat-debugging] |
+| [Use a custom environment variable to set up logging][ex-log-env-variable] | [![log-badge]][log] [![env_logger-badge]][env_logger]                         | [![cat-debugging-badge]][cat-debugging] |
+| [Include timestamp in log messages][ex-log-timestamp]                      | [![log-badge]][log] [![env_logger-badge]][env_logger] [![jiff-badge]][jiff]   | [![cat-debugging-badge]][cat-debugging] |
+| [Log messages to a custom location][ex-log-custom]                         | [![log-badge]][log] [![log4rs-badge]][log4rs]                                 | [![cat-debugging-badge]][cat-debugging] |
+| [Log messages to the console][ex-log-messages-to-the-console]              | [![tracing-badge]][tracing] [![tracing-subscriber-badge]][tracing-subscriber] | [![cat-debugging-badge]][cat-debugging] |
 
 [ex-log-debug]: development_tools/debugging/log.html#log-a-debug-message-to-the-console
 [ex-log-error]: development_tools/debugging/log.html#log-an-error-message-to-the-console
@@ -37,13 +37,13 @@
 
 **Build Time**
 
-| Recipe                                                                           | Crates            | Categories                                              |
-| -------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------- |
-| [Compile and link statically to a bundled C library][ex-cc-static-bundled]       | [![cc-badge]][cc] | [![cat-development-tools-badge]][cat-development-tools] |
-| [Compile a C library while setting custom defines][ex-cc-custom-defines]         | [![cc-badge]][cc] | [![cat-development-tools-badge]][cat-development-tools] |
-| [Compile and link statically to an external C library][ex-compile-and-link-statically-to-an-extern] | [![cc-badge]][cc] | [![cat-development-tools-badge]][cat-development-tools] |
-| [Compile and link statically to a bundled C++ library][ex-cc-static-bundled-cpp] | [![cc-badge]][cc] | [![cat-development-tools-badge]][cat-development-tools] |
-| [Compile and link dynamically to a C++ shared library][ex-cc-shared-library]     | [![std-badge]][std] | [![cat-development-tools-badge]][cat-development-tools] |
+| Recipe                                                                                              | Crates              | Categories                                              |
+| --------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- |
+| [Compile and link statically to a bundled C library][ex-cc-static-bundled]                          | [![cc-badge]][cc]   | [![cat-development-tools-badge]][cat-development-tools] |
+| [Compile a C library while setting custom defines][ex-cc-custom-defines]                            | [![cc-badge]][cc]   | [![cat-development-tools-badge]][cat-development-tools] |
+| [Compile and link statically to an external C library][ex-compile-and-link-statically-to-an-extern] | [![cc-badge]][cc]   | [![cat-development-tools-badge]][cat-development-tools] |
+| [Compile and link statically to a bundled C++ library][ex-cc-static-bundled-cpp]                    | [![cc-badge]][cc]   | [![cat-development-tools-badge]][cat-development-tools] |
+| [Compile and link dynamically to a C++ shared library][ex-cc-shared-library]                        | [![std-badge]][std] | [![cat-development-tools-badge]][cat-development-tools] |
 
 [ex-semver-increment]: development_tools/versioning.html#parse-and-increment-a-version-string
 [ex-semver-complex]: development_tools/versioning.html#parse-a-complex-version-string

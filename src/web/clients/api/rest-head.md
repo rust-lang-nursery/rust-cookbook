@@ -10,7 +10,7 @@ timeout. The client also sets a [`ClientBuilder::user_agent`], which the GitHub 
 requires on every request.
 
 Due to both [`ClientBuilder::build`] and [`RequestBuilder::send`] returning [`reqwest::Error`]
-types, the shortcut [`reqwest::Result`] is used for the main function return type. 
+types, the shortcut [`reqwest::Result`] is used for the main function return type.
 
 > This recipe requires the [`blocking`] feature flag of `reqwest` to be enabled in `Cargo.toml`.
 
@@ -24,6 +24,6 @@ types, the shortcut [`reqwest::Result`] is used for the main function return typ
 [`RequestBuilder::send`]: https://docs.rs/reqwest/*/reqwest/struct.RequestBuilder.html#method.send
 [`reqwest::Client`]: https://docs.rs/reqwest/*/reqwest/struct.Client.html
 [`reqwest::Error`]: https://docs.rs/reqwest/*/reqwest/struct.Error.html
-[`reqwest::Result`]:https://docs.rs/reqwest/*/reqwest/type.Result.html
+[`reqwest::Result`]: https://docs.rs/reqwest/*/reqwest/type.Result.html
 [`ClientBuilder::user_agent`]: https://docs.rs/reqwest/*/reqwest/struct.ClientBuilder.html#method.user_agent
 [`blocking`]: https://docs.rs/crate/reqwest/*/features#blocking

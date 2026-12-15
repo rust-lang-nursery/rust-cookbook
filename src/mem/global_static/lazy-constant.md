@@ -35,6 +35,7 @@ fn main() {
 [`LazyLock`]: https://doc.rust-lang.org/std/sync/struct.LazyLock.html
 
 ## Std:cell
+
 [![std-badge]][std] [![cat-caching-badge]][cat-caching] [![cat-rust-patterns-badge]][cat-rust-patterns]
 
 [`OnceCell`] is included in the standard library as an alternative.
@@ -102,7 +103,7 @@ fn main() {
 The [`LazyLock`] type is a thread-safe version of [`LazyCell`] that can be used in `static` contexts.
 It is the standard library replacement for the `lazy_static` crate for global, lazily initialized data.
 
-This recipe shows how to use [`LazyLock`] to create a global configuration that is loaded once from 
+This recipe shows how to use [`LazyLock`] to create a global configuration that is loaded once from
 the environment upon first access.
 
 ```rust,edition2024

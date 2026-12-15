@@ -10,7 +10,7 @@ In this recipe, the program tries to fetch some data. If the user presses Ctrl-C
 is done, the program shuts down cleanly instead of waiting.
 
 Both branches start at the same time. Whichever one finishes first wins and the other is cancelled.
-If fetch_data completes first, the result is printed and the loop runs again. 
+If fetch_data completes first, the result is printed and the loop runs again.
 If Ctrl-C comes in first, the program exits.
 
 > This recipe requires the [`macros`] and [`signal`] feature flags of `tokio` to be enabled in `Cargo.toml`.

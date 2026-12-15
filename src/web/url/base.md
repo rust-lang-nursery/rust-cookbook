@@ -2,9 +2,9 @@
 
 [![url-badge]][url] [![cat-net-badge]][cat-net]
 
-A base URL includes a protocol and a domain.  Base URLs have no folders,
-files or query strings.  Each of those items are stripped out of the given
-URL.  [`PathSegmentsMut::clear`] removes paths and [`Url::set_query`] removes
+A base URL includes a protocol and a domain. Base URLs have no folders,
+files or query strings. Each of those items are stripped out of the given
+URL. [`PathSegmentsMut::clear`] removes paths and [`Url::set_query`] removes
 query string.
 
 ```rust,edition2024

@@ -2,26 +2,26 @@
 
 **TCP**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Listen on unused port TCP/IP][ex-random-port-tcp] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [TCP echo server][ex-tcp-echo-server] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [TCP client][ex-tcp-client] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [TCP connect with a timeout][ex-tcp-connect-timeout] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| Recipe                                                    | Crates              | Categories                  |
+| --------------------------------------------------------- | ------------------- | --------------------------- |
+| [Listen on unused port TCP/IP][ex-random-port-tcp]        | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [TCP echo server][ex-tcp-echo-server]                     | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [TCP client][ex-tcp-client]                               | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [TCP connect with a timeout][ex-tcp-connect-timeout]      | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 | [Set a read timeout on a TCP stream][ex-tcp-read-timeout] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Disable Nagle's algorithm][ex-tcp-nodelay] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Half-close a TCP connection][ex-tcp-half-close] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Non-blocking TCP accept][ex-tcp-non-blocking] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Disable Nagle's algorithm][ex-tcp-nodelay]               | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Half-close a TCP connection][ex-tcp-half-close]          | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Non-blocking TCP accept][ex-tcp-non-blocking]            | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 
 **UDP and Addresses**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Send and receive a UDP datagram][ex-udp-datagram] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Join a UDP multicast group][ex-udp-multicast] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| Recipe                                                     | Crates              | Categories                  |
+| ---------------------------------------------------------- | ------------------- | --------------------------- |
+| [Send and receive a UDP datagram][ex-udp-datagram]         | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Join a UDP multicast group][ex-udp-multicast]             | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 | [Resolve a hostname to socket addresses][ex-addr-hostname] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Classify an IP address][ex-addr-classify] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
-| [Bind for both IPv4 and IPv6][ex-addr-dual-stack] | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Classify an IP address][ex-addr-classify]                 | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
+| [Bind for both IPv4 and IPv6][ex-addr-dual-stack]          | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 
 [ex-addr-classify]: net/addresses.html#classify-an-ip-address
 [ex-addr-dual-stack]: net/addresses.html#bind-for-both-ipv4-and-ipv6

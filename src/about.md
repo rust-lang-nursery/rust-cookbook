@@ -20,7 +20,7 @@ common tasks.
 ## How to read this book
 
 The cookbook [index] contains the full list of recipes, organized into
-a number of sections: "basics", "encoding", "concurrency", etc.  The
+a number of sections: "basics", "encoding", "concurrency", etc. The
 sections themselves are more or less ordered in progression, with
 later sections being more advanced, and occasionally building on
 concepts from earlier sections.
@@ -64,7 +64,6 @@ Consider this recipe for "generate random numbers within a range":
 To work with it locally we can run the following commands to create
 a new cargo project, and change to that directory:
 
-
 ```sh
 cargo new my-example --bin
 cd my-example
@@ -90,6 +89,7 @@ documentation on [docs.rs], and is often the next documentation you
 should read after deciding which crate suites your purpose.
 
 ## A note about error handling
+
 Rust has [`std::error::Trait`] which is implemented to handle exceptions.
 This cookbook uses [`anyhow`] for simplified error handling in recipes,
 which provides easy error propagation and context. For library authors,
@@ -98,7 +98,7 @@ to create custom error types.
 
 This cookbook previously used the `error-chain` crate, but has been updated
 to use `anyhow` as it's now the preferred approach for application-level
-error handling. For more background on error handling in Rust, read 
+error handling. For more background on error handling in Rust, read
 [this page of the Rust book][error-docs] and [this blog post][error-blog].
 
 ## A note about crate representation

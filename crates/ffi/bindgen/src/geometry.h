@@ -2,8 +2,8 @@
 #define GEOMETRY_H
 
 typedef struct {
-    double x;
-    double y;
+  double x;
+  double y;
 } Point;
 
 /* Distance between two points. */

@@ -5,7 +5,7 @@
 Spawns a child process and redirects `stdout` and `stderr` to the same
 file. It follows the same idea as [run piped external
 commands](#run-piped-external-commands), however [`process::Stdio`]
-writes to a specified file.  [`File::try_clone`] references the same file handle
+writes to a specified file. [`File::try_clone`] references the same file handle
 for `stdout` and `stderr`. It will ensure that both handles write with the same
 cursor position.
 

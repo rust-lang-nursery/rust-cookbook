@@ -1,7 +1,7 @@
 // Enhances the book's search box with crate and topic matches from
 // window.COOKBOOK_INDEX (written by `mdbook-chips`, loaded when the search box is first
 // used), from the first character typed. mdBook's own full-text results are left untouched below it.
-(function () {
+(function() {
   var index = null;
   var input = document.getElementById("mdbook-searchbar");
   var anchor = document.getElementById("mdbook-searchresults-outer");
@@ -29,9 +29,13 @@
   var crateRecipes = null;
   function recipesByCrate() {
     if (!crateRecipes) {
-      crateRecipes = index.crates.map(function () { return []; });
-      index.recipes.forEach(function (r, i) {
-        r[3].forEach(function (c) { crateRecipes[c].push(i); });
+      crateRecipes = index.crates.map(function() {
+        return [];
+      });
+      index.recipes.forEach(function(r, i) {
+        r[3].forEach(function(c) {
+          crateRecipes[c].push(i);
+        });
       });
     }
     return crateRecipes;
@@ -75,7 +79,7 @@
     // A "show 1 more" button costs as much space as the recipe itself, so just show it.
     var shown = recipes.length - RECIPES_SHOWN === 1 ? recipes.length : RECIPES_SHOWN;
     var list = el("ul");
-    recipes.forEach(function (r, n) {
+    recipes.forEach(function(r, n) {
       var li = recipeItem(r);
       if (n >= shown) li.hidden = true;
       list.appendChild(li);
@@ -84,8 +88,10 @@
     if (recipes.length > shown) {
       var more = el("button", "qs-more", "Show " + (recipes.length - shown) + " more");
       more.type = "button";
-      more.addEventListener("click", function () {
-        Array.prototype.forEach.call(list.children, function (li) { li.hidden = false; });
+      more.addEventListener("click", function() {
+        Array.prototype.forEach.call(list.children, function(li) {
+          li.hidden = false;
+        });
         more.remove();
       });
       box.appendChild(more);
@@ -95,7 +101,9 @@
 
   function topicEntry(s) {
     var section = index.sections[s];
-    var count = index.recipes.filter(function (r) { return r[2] === s; }).length;
+    var count = index.recipes.filter(function(r) {
+      return r[2] === s;
+    }).length;
     var div = el("div", "qs-topic");
     div.appendChild(chips.category(section[0], root + section[1]));
     div.appendChild(el("span", "qs-muted", plural(count)));
@@ -106,7 +114,9 @@
     if (!nodes.length) return null;
     var wrap = el("div", "qs-group");
     wrap.appendChild(el("div", "qs-title", title));
-    nodes.forEach(function (n) { wrap.appendChild(n); });
+    nodes.forEach(function(n) {
+      wrap.appendChild(n);
+    });
     return wrap;
   }
 
@@ -125,13 +135,15 @@
     var crates = [], topics = [], recipes = [], sectionTopics = 0, groupTopics = 0;
     // Recipes already listed under a matching crate are not repeated below.
     var covered = {};
-    entries.forEach(function (e) {
+    entries.forEach(function(e) {
       if (e[0] === "c" && crates.length < LIMITS.c) {
         crates.push(crateEntry(+e.slice(1)));
-        recipesByCrate()[+e.slice(1)].forEach(function (r) { covered[r] = true; });
+        recipesByCrate()[+e.slice(1)].forEach(function(r) {
+          covered[r] = true;
+        });
       }
     });
-    entries.forEach(function (e) {
+    entries.forEach(function(e) {
       var id = +e.slice(1);
       if (e[0] === "s" && sectionTopics < LIMITS.s) {
         sectionTopics++;
@@ -147,7 +159,9 @@
     });
     panel.textContent = "";
     [group("Crates", crates), group("Topics", topics), group("Recipes", recipes)].forEach(
-      function (g) { if (g) panel.appendChild(g); }
+      function(g) {
+        if (g) panel.appendChild(g);
+      },
     );
     panel.hidden = !panel.firstChild;
     var parts = [
@@ -155,8 +169,12 @@
       [topics.length, "topic"],
       [recipes.length, "other recipe"],
     ]
-      .filter(function (p) { return p[0]; })
-      .map(function (p) { return p[0] + " " + p[1] + (p[0] === 1 ? "" : "s"); });
+      .filter(function(p) {
+        return p[0];
+      })
+      .map(function(p) {
+        return p[0] + " " + p[1] + (p[0] === 1 ? "" : "s");
+      });
     status.textContent = parts.length ? parts.join(", ") + " found" : "";
   }
 
@@ -171,7 +189,7 @@
       return short ? wordStart.test(t) : t.indexOf(q) !== -1;
     }
     return {
-      score: function (text) {
+      score: function(text) {
         var t = text.toLowerCase();
         if (t === q) return 3;
         if (t.indexOf(q) === 0) return 2;
@@ -187,26 +205,34 @@
     var m = matcher(q);
     var tokenMatchers = tokens.map(matcher);
     var hits = [];
-    index.crates.forEach(function (name, c) {
+    index.crates.forEach(function(name, c) {
       var s = m.score(name);
       if (s) hits.push([0, -s, -recipesByCrate()[c].length, "c" + c]);
     });
-    index.sections.forEach(function (section, i) {
+    index.sections.forEach(function(section, i) {
       var s = Math.max.apply(null, [m.score(section[0])].concat(section[2].map(m.score)));
       if (s) hits.push([1, -s, i, "s" + i]);
     });
-    (index.groups || []).forEach(function (g, i) {
+    (index.groups || []).forEach(function(g, i) {
       var s = m.score(g[1]);
       if (s) hits.push([1, -s, 1000 + i, "g" + i]);
     });
-    index.recipes.forEach(function (r, i) {
+    index.recipes.forEach(function(r, i) {
       var label = r[4] >= 0 ? index.groups[r[4]][1] : "";
-      var hay = (r[0] + " " + label + " " + r[3].map(function (c) { return index.crates[c]; }).join(" ")).toLowerCase();
-      var ok = tokenMatchers.every(function (t) { return t.contains(hay); });
+      var hay = (r[0] + " " + label + " " + r[3].map(function(c) {
+        return index.crates[c];
+      }).join(" ")).toLowerCase();
+      var ok = tokenMatchers.every(function(t) {
+        return t.contains(hay);
+      });
       if (ok) hits.push([2, -m.score(r[0]), i, "r" + i]);
     });
-    hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    return hits.map(function (h) { return h[3]; });
+    hits.sort(function(a, b) {
+      return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+    });
+    return hits.map(function(h) {
+      return h[3];
+    });
   }
 
   function onInput() {
@@ -217,18 +243,18 @@
       return;
     }
     if (!index) {
-      window.CookbookIndex.load().then(function (loaded) {
+      window.CookbookIndex.load().then(function(loaded) {
         index = loaded;
         onInput();
-      }, function () {});
+      }, function() {});
       return;
     }
     render(search(q));
   }
 
   // Start fetching the index as soon as the box is focused.
-  input.addEventListener("focus", function () {
-    window.CookbookIndex.load().catch(function () {});
+  input.addEventListener("focus", function() {
+    window.CookbookIndex.load().catch(function() {});
   });
   input.addEventListener("input", onInput);
   if (input.value) onInput();

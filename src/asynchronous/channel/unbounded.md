@@ -5,12 +5,12 @@
 An [`unbounded channel`] has no limit on how many messages it can hold. The sender never has to wait,
 it can always drop a message in, no matter how many are already sitting there.
 
-Think of it like a digital inbox. It just keeps growing as new messages arrive. There's no cap, 
+Think of it like a digital inbox. It just keeps growing as new messages arrive. There's no cap,
 but if messages pile up faster than they're being read, your program will use more and more memory.
 Sending on an unbounded channel will always succeed as long as the receiving end is still open.
 If the receiver is slow, messages simply queue up and wait.
 
-In this recipe, two people send messages through a channel. An inbox collects whatever comes 
+In this recipe, two people send messages through a channel. An inbox collects whatever comes
 through.
 
 > This recipe requires the [`macros`] and [`sync`] feature flags of `tokio` to be enabled in `Cargo.toml`.

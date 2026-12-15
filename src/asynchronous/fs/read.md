@@ -7,7 +7,7 @@ program can keep doing other work while waiting for the data to come back.
 
 - [`read`] loads the file into raw bytes. Useful when you need to process the data directly.
 - [`read_to_string`] loads the file into plain text. Useful when you know the file contains readable
-characters.
+  characters.
 
 > This recipe requires the [`macros`] and [`fs`] feature flags of `tokio` to be enabled in `Cargo.toml`.
 

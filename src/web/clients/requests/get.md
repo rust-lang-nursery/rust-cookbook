@@ -7,7 +7,6 @@ with [`reqwest::blocking::get`]. Prints obtained [`reqwest::blocking::Response`]
 status and headers. Reads HTTP response body into an allocated [`String`]
 using [`read_to_string`].
 
-
 > This recipe requires the [`blocking`] feature flag of `reqwest` and the [`macros`] and [`rt-multi-thread`] feature flags of `tokio` to be enabled in `Cargo.toml`.
 
 ```rust,no_run

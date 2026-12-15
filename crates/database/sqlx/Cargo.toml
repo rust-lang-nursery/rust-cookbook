@@ -3,7 +3,7 @@ name = "sqlx-recipes"
 version = "1.1.0"
 authors = ["Brian Anderson <banderson@mozilla.com>", "Andrew Gauger <andygauge@gmail.com>"]
 edition = "2024"
-license= "MIT OR Apache-2.0"
+license = "MIT OR Apache-2.0"
 publish = false
 
 [features]
@@ -11,8 +11,8 @@ default = []
 macros = ["sqlx/macros"]
 
 [dependencies]
-tokio = { version = "1", features = ["full"]}
 sqlx = { version = "0.9", features = ["sqlite", "postgres", "runtime-tokio"] }
+tokio = { version = "1", features = ["full"] }
 
 [[bin]]
 name = "query_macros"

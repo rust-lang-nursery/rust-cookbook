@@ -1,4 +1,5 @@
 ## Adding matrices
+
 [![ndarray-badge]][ndarray] [![cat-science-badge]][cat-science]
 
 Creates two 2-D matrices with [`ndarray::arr2`] and sums them element-wise.
@@ -10,4 +11,5 @@ Note the sum is computed as `let sum = &a + &b`. The `&` operator is used to avo
 ```
 
 [`ndarray::arr2`]: https://docs.rs/ndarray/*/ndarray/fn.arr2.html
+
 <!-- needs-no-features: ndarray -->

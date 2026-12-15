@@ -6,7 +6,7 @@
 external YAML file or a builder configuration.
 
 Create the log configuration with [`log4rs::append::file::FileAppender`]. An
-appender defines the logging destination.  The configuration continues with
+appender defines the logging destination. The configuration continues with
 encoding using a custom pattern from [`log4rs::encode::pattern`].
 Assigns the configuration to [`log4rs::config::Config`] and sets the default
 [`log::LevelFilter`].

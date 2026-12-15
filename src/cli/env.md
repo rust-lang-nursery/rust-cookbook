@@ -1,9 +1,11 @@
 # Environment Variables
+
 [![std-badge]][std] [![cat-command-line-badge]][cat-command-line]
 The [`env`] module lets you inspect and manipulate the process environment, including env vars, CLI
 args, and working directories.
 
 ## Get Environment Variables
+
 [`var`] fetches an env var from the current process. It returns `Result<String, VarError>`, so you
 decide how to handle missing values:
 
@@ -48,6 +50,7 @@ fn main() {
 ```
 
 ## Loading Config from the Environment
+
 [![std-badge]][std] [![cat-command-line-badge]][cat-command-line]
 
 A common pattern is loading config at startup from env vars, falling back to sensible defaults when
@@ -55,6 +58,7 @@ vars are missing or invalid. This approach keeps the program runnable without re
 be set, which is useful during development.
 
 The chain `.ok().and_then(|v| ...)` is used here intentionally:
+
 - `.ok()` converts Result to Option, discarding the error
 - `.and_then()` applies a fallible transform, like parsing, flattening the result
 - `.unwrap_or_else(|_| DEFAULT)` then supplies the fallback. [`unwrap_or_else`] only allocates

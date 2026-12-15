@@ -2,7 +2,7 @@
 
 void print_app_info() {
 #ifdef WELCOME
-    printf("Welcome to ");
+  printf("Welcome to ");
 #endif
-    printf("%s - version %s\n", APP_NAME, VERSION);
+  printf("%s - version %s\n", APP_NAME, VERSION);
 }

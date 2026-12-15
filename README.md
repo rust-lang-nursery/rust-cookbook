@@ -73,6 +73,7 @@ make deploy
 ```
 
 The deployment script will:
+
 1. Build and test the book
 2. Push the built site to the `gh-pages` branch
 3. GitHub Pages will automatically serve the updated site

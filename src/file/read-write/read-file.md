@@ -5,7 +5,7 @@
 Writes a three-line message to a file, then reads it back a line at a
 time with the [`Lines`] iterator created by
 [`BufRead::lines`]. [`File`] implements [`Read`] which provides [`BufReader`]
-trait.  [`File::create`] opens a [`File`] for writing, [`File::open`] for
+trait. [`File::create`] opens a [`File`] for writing, [`File::open`] for
 reading.
 
 ```rust,edition2024

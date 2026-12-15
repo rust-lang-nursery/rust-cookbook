@@ -2,10 +2,10 @@
 name = "ffi-cbindgen"
 version.workspace = true
 authors.workspace = true
+build = "build.rs"
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
-build = "build.rs"
 
 [lib]
 crate-type = ["staticlib", "lib"]

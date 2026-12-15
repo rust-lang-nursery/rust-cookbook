@@ -7,7 +7,8 @@ typedef struct WordCounter WordCounter;
 /* Returns a new counter, which the caller must pass to word_counter_free. */
 WordCounter *word_counter_new(void);
 
-/* Adds the words in `text`. Returns 0, or -1 on a NULL or non-UTF-8 argument. */
+/* Adds the words in `text`. Returns 0, or -1 on a NULL or non-UTF-8 argument.
+ */
 int word_counter_add(WordCounter *counter, const char *text);
 
 /* How many times `word` has been added. */

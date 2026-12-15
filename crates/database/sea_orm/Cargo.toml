@@ -7,5 +7,5 @@ license = "MIT Or Apache-2.0"
 publish = false
 
 [dependencies]
+sea-orm = { version = "2", features = ["sqlx-sqlite", "runtime-tokio-native-tls", "macros"] }
 tokio = { version = "1", features = ["full"] }
-sea-orm = { version = "2", features = ["sqlx-sqlite", "runtime-tokio-native-tls", "macros"]}

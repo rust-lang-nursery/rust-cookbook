@@ -1,6 +1,6 @@
 // Adds the destination chapter's title to the previous/next page links, using
 // the sidebar table of contents as the source of titles.
-(function () {
+(function() {
   function titles() {
     var map = {};
     var links = document.querySelectorAll("mdbook-sidebar-scrollbox a[href]");
@@ -34,7 +34,9 @@
   function init(retry) {
     var map = titles();
     if (!Object.keys(map).length && retry) {
-      setTimeout(function () { init(false); }, 300);
+      setTimeout(function() {
+        init(false);
+      }, 300);
       return;
     }
     var links = document.querySelectorAll("a.nav-chapters, a.mobile-nav-chapters");
@@ -45,5 +47,9 @@
   }
 
   if (document.readyState === "complete") init(true);
-  else window.addEventListener("load", function () { init(true); });
+  else {
+    window.addEventListener("load", function() {
+      init(true);
+    });
+  }
 })();

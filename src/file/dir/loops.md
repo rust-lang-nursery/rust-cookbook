@@ -7,7 +7,7 @@ For example, a loop is created on a Unix system via symlinks:
 
 ```bash
 mkdir -p /tmp/foo/bar/baz
-ln -s /tmp/foo/  /tmp/foo/bar/baz/qux
+ln -s /tmp/foo/ /tmp/foo/bar/baz/qux
 ```
 
 The following would assert that a loop exists.

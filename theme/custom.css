@@ -23,7 +23,8 @@ table:has(.crate-chip) tr:nth-child(2n) {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 0;
-  margin: 0 0 24px; /* the extra space under each card leaves room for the next card's tab */
+  margin: 0 0
+    24px; /* the extra space under each card leaves room for the next card's tab */
   padding: 12px 14px;
   border: 1px solid var(--table-border-color, var(--quote-border, #ccc));
   border-radius: 10px;
@@ -50,7 +51,7 @@ table:has(.crate-chip) td .crate-chip {
 }
 
 table:has(.crate-chip) td,
-table:has(.crate-chip) td:nth-child(n + 2) {
+table:has(.crate-chip) td:nth-child(n+2) {
   display: flex;
   flex-wrap: wrap;
   width: auto;

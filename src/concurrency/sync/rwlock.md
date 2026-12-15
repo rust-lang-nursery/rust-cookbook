@@ -3,14 +3,14 @@
 [![std-badge]][std] [![cat-concurrency-badge]][cat-concurrency]
 
 When data is read often and written rarely, [`RwLock`] is a better fit than
-[`Mutex`]. It allows any number of concurrent readers *or* a single exclusive
+[`Mutex`]. It allows any number of concurrent readers _or_ a single exclusive
 writer. Readers acquire a shared lock with [`RwLock::read`]; a writer acquires an
 exclusive lock with [`RwLock::write`] that blocks until every reader has released
 its lock.
 
 [`RwLock`] gives no fairness or priority guarantee, and the policy is
 platform-dependent. On some targets a steady stream of readers can keep the lock
-held continuously and *starve* a waiting writer, so reach for `RwLock` only when
+held continuously and _starve_ a waiting writer, so reach for `RwLock` only when
 reads genuinely dominate; under heavy contention a plain [`Mutex`] (or a
 dedicated fair lock) can be the safer choice.
 

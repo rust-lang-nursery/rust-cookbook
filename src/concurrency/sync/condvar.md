@@ -12,7 +12,7 @@ locks the same mutex, updates the state, drops the guard, and calls
 [`Condvar::notify_one`] to wake the waiter. The `while` loop guards against
 spurious wakeups: the waiter re-checks the condition every time it wakes.
 
-Dropping the guard *before* notifying is a small but worthwhile habit: if the
+Dropping the guard _before_ notifying is a small but worthwhile habit: if the
 lock is still held when [`Condvar::notify_one`] fires, the woken thread wakes
 only to block again immediately on re-acquiring the mutex. Releasing first lets
 it proceed straight away. The result is correct either way — only the hand-off is

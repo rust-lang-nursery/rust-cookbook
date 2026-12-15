@@ -2,7 +2,7 @@
 
 [![unicode-segmentation-badge]][`unicode-segmentation`] [![cat-text-processing-badge]][cat-text-processing]
 
-Collect individual Unicode graphemes from UTF-8 string using the 
+Collect individual Unicode graphemes from UTF-8 string using the
 [`UnicodeSegmentation::graphemes`] function from the [`unicode-segmentation`] crate.
 
 ```rust,edition2024

@@ -58,7 +58,7 @@ fn main() -> Result<()> {
 
 For the common "block, but wake up periodically to do maintenance" case, reach
 for [`Receiver::recv_timeout`] rather than polling. Save [`Receiver::try_recv`]
-for the situation it is actually built for: a consumer that runs its *own* loop
+for the situation it is actually built for: a consumer that runs its _own_ loop
 and only wants to fold in whatever has arrived, without ever stalling on the
 channel. The loop below models that — each iteration does a unit of its own work
 and then drains any messages that happen to be ready. [`TryRecvError::Empty`]

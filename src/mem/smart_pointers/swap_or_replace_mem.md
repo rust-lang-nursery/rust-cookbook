@@ -52,4 +52,3 @@ fn main() {
 [`mem::swap`]: https://doc.rust-lang.org/std/mem/fn.swap.html
 [`mem::replace`]: https://doc.rust-lang.org/std/mem/fn.replace.html
 [`mem::take`]: https://doc.rust-lang.org/std/mem/fn.take.html
-

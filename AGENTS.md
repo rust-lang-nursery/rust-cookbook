@@ -87,16 +87,16 @@ each failure and let them fix it. CI uses the latest stable Rust, so suggest
 `rustup update` first. An older local toolchain can reject newer std APIs that
 CI accepts.
 
-| CI job (workflow) | Run locally | Notes |
-|---|---|---|
-| `lint` (`ci.yml`) | `cargo fmt --all -- --check` | Reports formatting differences. `cargo fmt --all` fixes them. That's a trivial change the contributor can run. |
-| | `cargo clippy --workspace --all-targets -- -D warnings` | Lints the workspace crates. Code written inline in the markdown isn't linted. |
-| | `cargo xtask fmt-md --check` | Formatting of code blocks written inline in `src/**/*.md`. |
-| `test` (`mdbook-test.yml`) | `cargo test --test skeptic` | Compiles and runs the code written inline in the markdown (the legacy pattern). |
-| `check-workspace` (`mdbook-test.yml`) | `cargo check --workspace` then `cargo test --workspace --exclude rust-cookbook` | Includes `book-check` and `mdbook-chips`, which check the section tables, chips and banners. |
-| `spellcheck` (`spellcheck.yml`) | `./ci/spellcheck.sh list` | Always pass `list`. Without it the script is interactive, and outside a terminal it leaves `src/*.md.new` files behind. Real words go in `ci/dictionary.txt`, in sorted order. |
-| `linkChecker` (`check-links.yml`) | `mdbook build` then `lychee --config ./ci/lychee.toml ./book README.md CONTRIBUTING.md AGENTS.md` | Needs network access, and lychee at the version in CONTRIBUTING.md. Run it against a fresh build, not a stale `./book`. |
-| `a11y` (`a11y.yml`) | `make a11y` | Builds the book and runs axe in every theme. Needs Node and Chrome. |
+| CI job (workflow)                     | Run locally                                                                                       | Notes                                                                                                                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lint` (`ci.yml`)                     | `cargo fmt --all -- --check`                                                                      | Reports formatting differences. `cargo fmt --all` fixes them. That's a trivial change the contributor can run.                                                                 |
+|                                       | `cargo clippy --workspace --all-targets -- -D warnings`                                           | Lints the workspace crates. Code written inline in the markdown isn't linted.                                                                                                  |
+|                                       | `cargo xtask fmt-md --check`                                                                      | Formatting of code blocks written inline in `src/**/*.md`.                                                                                                                     |
+| `test` (`mdbook-test.yml`)            | `cargo test --test skeptic`                                                                       | Compiles and runs the code written inline in the markdown (the legacy pattern).                                                                                                |
+| `check-workspace` (`mdbook-test.yml`) | `cargo check --workspace` then `cargo test --workspace --exclude rust-cookbook`                   | Includes `book-check` and `mdbook-chips`, which check the section tables, chips and banners.                                                                                   |
+| `spellcheck` (`spellcheck.yml`)       | `./ci/spellcheck.sh list`                                                                         | Always pass `list`. Without it the script is interactive, and outside a terminal it leaves `src/*.md.new` files behind. Real words go in `ci/dictionary.txt`, in sorted order. |
+| `linkChecker` (`check-links.yml`)     | `mdbook build` then `lychee --config ./ci/lychee.toml ./book README.md CONTRIBUTING.md AGENTS.md` | Needs network access, and lychee at the version in CONTRIBUTING.md. Run it against a fresh build, not a stale `./book`.                                                        |
+| `a11y` (`a11y.yml`)                   | `make a11y`                                                                                       | Builds the book and runs axe in every theme. Needs Node and Chrome.                                                                                                            |
 
 Shortcuts: `make lint` runs the `lint` job, and `cargo xtask test all` runs the
 tests, spellcheck and links. Running the steps separately makes each failure
@@ -143,12 +143,12 @@ The `make` targets, `scripts/*.sh`, `xtask` and the deploy workflow all read it,
 and `MDBOOK_VERSION` overrides it.
 
 ```bash
-make serve                  # or: mdbook serve --open
-make build                  # or: mdbook build
-make test                   # cargo test && ./ci/spellcheck.sh list
-make lint                   # fmt checks + clippy
-cargo xtask test all        # cargo tests, spellcheck, links
-cargo xtask book [serve]    # build or serve the book
+make serve               # or: mdbook serve --open
+make build               # or: mdbook build
+make test                # cargo test && ./ci/spellcheck.sh list
+make lint                # fmt checks + clippy
+cargo xtask test all     # cargo tests, spellcheck, links
+cargo xtask book [serve] # build or serve the book
 ```
 
 ### Two example patterns
@@ -172,11 +172,11 @@ Code lives in `crates/<category>/<name>/` with its own `Cargo.toml`, is listed
 in the root `[workspace] members`, and is pulled into the markdown with
 `{{#include}}`:
 
-~~~markdown
+````markdown
 ```rust
 {{#include ../../../crates/algorithms/randomness/src/bin/rand.rs }}
 ```
-~~~
+````
 
 Line ranges hide test code from the book, for example
 `{{#include .../passwd.rs::15 }}`. The path is excluded from skeptic in

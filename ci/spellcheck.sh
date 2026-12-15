@@ -51,52 +51,52 @@ mkdir -p "/tmp/ci"
 dict_path="/tmp/$dict_filename"
 
 if [[ "$1" == "list" ]]; then
-    mode="list"
+	mode="list"
 fi
 
 if [[ ! -f "$dict_filename" ]]; then
-    # Pre-check mode: generates dictionary of words aspell consider typos.
-    # After user validates that this file contains only valid words, we can
-    # look for typos using this dictionary and some default aspell dictionary.
-    echo "Scanning files to generate dictionary file '$dict_filename'."
-    echo "Please check that it doesn't contain any misspellings."
+	# Pre-check mode: generates dictionary of words aspell consider typos.
+	# After user validates that this file contains only valid words, we can
+	# look for typos using this dictionary and some default aspell dictionary.
+	echo "Scanning files to generate dictionary file '$dict_filename'."
+	echo "Please check that it doesn't contain any misspellings."
 
-    echo "personal_ws-1.1 en 0 utf-8" > "$dict_filename"
-    cat "${markdown_sources[@]}" | aspell --ignore 3 list | sort -u >> "$dict_filename"
+	echo "personal_ws-1.1 en 0 utf-8" >"$dict_filename"
+	cat "${markdown_sources[@]}" | aspell --ignore 3 list | sort -u >>"$dict_filename"
 elif [[ "$mode" == "list" ]]; then
-    # List (default) mode: scan all files, report errors
-    declare -i retval=0
+	# List (default) mode: scan all files, report errors
+	declare -i retval=0
 
-    cp "$dict_filename" "$dict_path"
+	cp "$dict_filename" "$dict_path"
 
-    if [ ! -f $dict_path ]; then
-        retval=1
-        exit "$retval"
-    fi
+	if [ ! -f $dict_path ]; then
+		retval=1
+		exit "$retval"
+	fi
 
-    for fname in "${markdown_sources[@]}"; do
-        command=$(aspell --ignore 3 --personal="$dict_path" "$mode" < "$fname")
-        if [[ -n "$command" ]]; then
-            for error in $command; do
-                # FIXME: Find more correct way to get line number
-                # (ideally from aspell). Now it can make some false positives,
-                # because it is just a grep
-                grep --with-filename --line-number --color=always "$error" "$fname"
-            done
-            retval=1
-        fi
-    done
-    exit "$retval"
+	for fname in "${markdown_sources[@]}"; do
+		command=$(aspell --ignore 3 --personal="$dict_path" "$mode" <"$fname")
+		if [[ -n "$command" ]]; then
+			for error in $command; do
+				# FIXME: Find more correct way to get line number
+				# (ideally from aspell). Now it can make some false positives,
+				# because it is just a grep
+				grep --with-filename --line-number --color=always "$error" "$fname"
+			done
+			retval=1
+		fi
+	done
+	exit "$retval"
 elif [[ "$mode" == "check" ]]; then
-    # Interactive mode: fix typos
-    cp "$dict_filename" "$dict_path"
+	# Interactive mode: fix typos
+	cp "$dict_filename" "$dict_path"
 
-    if [ ! -f $dict_path ]; then
-        retval=1
-        exit "$retval"
-    fi
+	if [ ! -f $dict_path ]; then
+		retval=1
+		exit "$retval"
+	fi
 
-    for fname in "${markdown_sources[@]}"; do
-        aspell --ignore 3 --dont-backup --personal="$dict_path" "$mode" "$fname"
-    done
+	for fname in "${markdown_sources[@]}"; do
+		aspell --ignore 3 --dont-backup --personal="$dict_path" "$mode" "$fname"
+	done
 fi
