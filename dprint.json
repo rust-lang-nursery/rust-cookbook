@@ -1,0 +1,23 @@
+{
+  "typescript": {},
+  "json": {},
+  "markdown": {},
+  "toml": {},
+  "malva": {},
+  "yaml": {},
+  "shuck": {},
+  "excludes": [
+    "**/node_modules",
+    "**/*-lock.json"
+  ],
+  "plugins": [
+    "npm:@dprint/typescript@0.104.2",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
+    "npm:dprint-plugin-malva@0.16.2",
+    "npm:dprint-plugin-yaml@0.6.0",
+    "npm:@dprint/shuck@0.4.0",
+    "npm:@dprint/clang-format@0.4.0"
+  ]
+}

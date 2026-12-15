@@ -5,6 +5,7 @@ pub fn install_tools() -> Result<(), Box<dyn Error>> {
     install_mdbook()?;
     install_lychee()?;
     install_aspell()?;
+    install_dprint()?;
 
     Ok(())
 }
@@ -23,6 +24,24 @@ fn install_mdbook() -> Result<(), Box<dyn Error>> {
     if !status.success() {
         return Err("failed to run mdbook install".into());
     }
+    Ok(())
+}
+
+fn install_dprint() -> Result<(), Box<dyn Error>> {
+    let status_dprint = Command::new("cargo")
+        .args(["install", "--locked", "dprint"])
+        .status()?;
+
+    if !status_dprint.success() {
+        return Err("failed to run dprint install".into());
+    }
+
+    let status_plugins = Command::new("dprint").args(["install"]).status()?;
+
+    if !status_plugins.success() {
+        return Err("failed to install dprint plugins".into());
+    }
+
     Ok(())
 }
 

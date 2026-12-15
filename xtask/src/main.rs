@@ -1,4 +1,3 @@
-mod fmt_md;
 mod lint;
 mod mdbook;
 mod tests;
@@ -28,10 +27,6 @@ fn try_main() -> Result<(), Box<dyn Error>> {
             let sub_task = env::args().nth(2).unwrap_or_else(|| "all".to_string());
             tests::run_test(&sub_task)?
         }
-        Some("fmt-md") => {
-            let check = env::args().any(|a| a == "--check");
-            fmt_md::run_fmt_md(check)?
-        }
         Some("book") => {
             let sub_task = env::args().nth(2).unwrap_or_else(|| "build".to_string());
             mdbook::run_book(&sub_task)?
@@ -56,10 +51,6 @@ fn run_all_checks() -> Result<(), Box<dyn Error>> {
 
     if tests::run_test("all").is_err() {
         failures.push("test");
-    }
-
-    if fmt_md::run_fmt_md(true).is_err() {
-        failures.push("fmt-md");
     }
 
     if lint::run_clippy().is_err() {
@@ -88,9 +79,7 @@ fn print_help() {
     eprintln!(
         "  check-all                    - Run all the checks, as close as possible to how CI does it."
 );
-    eprintln!(
-        "  fmt [--check]                - Format the Rust code in the crate. See [fmt-md] for further formatting."
-);
+    eprintln!("  fmt [--check]                - Format the code and prose in the crate.");
     eprintln!("  clippy [--check]             - Lint the Rust code in the crate.");
     eprintln!(
         "  test [all|cargo|spellcheck|link|workspace]    - Run the tests. Use 'all' to run all tests (default), or specify individual tests."
@@ -99,9 +88,6 @@ fn print_help() {
         "  book [build]  - Build the book using mdbook. Default if no subcommand is specified."
     );
     eprintln!("  book serve    - Serve the book using mdbook and open it in a browser.");
-    eprintln!(
-        "  fmt-md [--check]             - Format the Rust code blocks written inline in the book's markdown."
-    );
     eprintln!();
     eprintln!("Usage:");
     eprintln!("  cargo xtask <task> [subcommand]");
