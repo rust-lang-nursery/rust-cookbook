@@ -58,7 +58,7 @@ All examples in the cookbook are tested with [skeptic], a tool for
 testing arbitrary markdown documentation in a style similar to
 rustdoc.
 
-To run the cookbook test suite (must have built the book before):
+To run the cookbook test suite (build the book first):
 
 ```sh
 cargo test
