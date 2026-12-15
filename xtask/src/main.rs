@@ -2,6 +2,7 @@ mod fmt_md;
 mod lint;
 mod mdbook;
 mod tests;
+mod tools;
 
 use std::path::{Path, PathBuf};
 use std::{env, error::Error};
@@ -16,6 +17,7 @@ fn main() {
 fn try_main() -> Result<(), Box<dyn Error>> {
     let task = env::args().nth(1);
     match task.as_deref() {
+        Some("install-tools") => tools::install_tools()?,
         Some("check-all") => run_all_checks()?,
         Some("clippy") => lint::run_clippy()?,
         Some("fmt") => {
