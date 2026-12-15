@@ -17,7 +17,7 @@ git clone https://github.com/rust-lang-nursery/rust-cookbook.git
 cd rust-cookbook
 ```
 
-Cookbooks is built with [mdBook], spell checked with aspell, and link checked
+Cookbook is built with [mdBook], spell checked with aspell, and link checked
 with lychee. To install these automatically, run:
 
 ```sh
