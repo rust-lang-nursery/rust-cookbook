@@ -35,4 +35,4 @@ struct Point point_midpoint(struct Point a, struct Point b);
  */
 enum Quadrant point_quadrant(struct Point p);
 
-#endif /* GEOMETRY_H */
+#endif  /* GEOMETRY_H */
