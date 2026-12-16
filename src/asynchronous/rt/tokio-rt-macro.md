@@ -1,8 +1,9 @@
 ## Macro
+
 [![tokio-badge]][tokio] [![cat-asynchronous-badge]][cat-asynchronous]
 
 The easiest way to start the Tokio runtime is with the [`tokio::main`] macro. Put it above your
-main function and it handles everything for you, starting the runtime, running your code, and 
+main function and it handles everything for you, starting the runtime, running your code, and
 shutting it down when done. It also lets `main` be non-blocking, so you can use `.await` directly
 inside it.
 

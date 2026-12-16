@@ -5,10 +5,10 @@
 A [`bounded channel`] has a limit on how many messages it can hold at once. If the channel is full,
 the sender has to wait until there is room before it can send another message.
 
-Think of it like a physical mailbox. It can only hold a fixed number of letters. If it's full, 
+Think of it like a physical mailbox. It can only hold a fixed number of letters. If it's full,
 the postman has to wait until someone clears it out before dropping in another letter.
 
-In this recipe, two book stores send books through a channel with a capacity of 5. 
+In this recipe, two book stores send books through a channel with a capacity of 5.
 A shelf collects whatever comes through.
 
 > This recipe requires the [`macros`] and [`sync`] feature flags of `tokio` to be enabled in `Cargo.toml`.

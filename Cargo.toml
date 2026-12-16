@@ -7,8 +7,8 @@ members = [
   "crates/concurrency/*",
   "crates/configuration/*",
   "crates/cryptography/*",
-  "crates/database/rusqlite",
   "crates/data_structures/bitfield",
+  "crates/database/rusqlite",
   "crates/datetime/*",
   "crates/development_tools/build_tools/*",
   "crates/development_tools/debugging/config_log",
@@ -42,7 +42,6 @@ exclude = [
 ]
 
 [workspace.package]
-edition = "2024"
 version = "1.1.0"
 authors = [
   "Brian Anderson <banderson@mozilla.com>",
@@ -51,6 +50,7 @@ authors = [
   "Brad Anderson <brad.anderson1995@gmail.com>",
   "David Harris <dhharris9@gmail.com>",
 ]
+edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
@@ -67,10 +67,10 @@ authors = [
   "Brad Anderson <brad.anderson1995@gmail.com>",
   "David Harris <dhharris9@gmail.com>",
 ]
+build = "build.rs"
 edition = "2018"
 license = "MIT OR Apache-2.0"
 publish = false
-build = "build.rs"
 
 [package.metadata]
 curator = "Andrew Gauger <andygauge@gmail.com>"

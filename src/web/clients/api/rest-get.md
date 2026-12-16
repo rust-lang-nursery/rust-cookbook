@@ -3,7 +3,7 @@
 [![reqwest-badge]][reqwest] [![serde-badge]][serde] [![cat-net-badge]][cat-net] [![cat-encoding-badge]][cat-encoding]
 
 Queries [GitHub stargazers API v3][github-api-stargazers] with a
-[`reqwest::blocking::Client`] to get list of all users who have marked a GitHub repository with a star. 
+[`reqwest::blocking::Client`] to get list of all users who have marked a GitHub repository with a star.
 [`reqwest::Response`] is deserialized into `User` objects implementing [`serde::Deserialize`].
 
 The program expects the GitHub personal access token to be specified in the

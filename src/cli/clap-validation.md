@@ -1,4 +1,5 @@
 # Clap Argument Validation
+
 [![clap-badge]][clap] [![cat-command-line-badge]][cat-command-line]
 
 Not every argument can be trusted simply because it parses into the right type. A string might

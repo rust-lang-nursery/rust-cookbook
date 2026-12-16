@@ -2,27 +2,27 @@
 
 **Hashing**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Calculate the SHA-256 digest of a file][ex-sha-digest] | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Sign and verify a message with an HMAC digest][ex-hmac] | [![hmac-badge]][hmac] [![sha2-badge]][sha2] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Salt and hash a password with PBKDF2][ex-pbkdf2] | [![pbkdf2-badge]][pbkdf2] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Salt and hash a password with Argon2][ex-argon2] | [![argon2-badge]][argon2] | [![cat-cryptography-badge]][cat-cryptography] |
+| Recipe                                                   | Crates                                                        | Categories                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| [Calculate the SHA-256 digest of a file][ex-sha-digest]  | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
+| [Sign and verify a message with an HMAC digest][ex-hmac] | [![hmac-badge]][hmac] [![sha2-badge]][sha2]                   | [![cat-cryptography-badge]][cat-cryptography] |
+| [Salt and hash a password with PBKDF2][ex-pbkdf2]        | [![pbkdf2-badge]][pbkdf2]                                     | [![cat-cryptography-badge]][cat-cryptography] |
+| [Salt and hash a password with Argon2][ex-argon2]        | [![argon2-badge]][argon2]                                     | [![cat-cryptography-badge]][cat-cryptography] |
 
 **Extensible RustCrypto**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Choose a hash algorithm at runtime][ex-dyn-digest] | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Hash data while writing it][ex-tee-hash] | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Upgrade stored password hashes on login][ex-rehash] | [![argon2-badge]][argon2] | [![cat-cryptography-badge]][cat-cryptography] |
-| [Write code that is generic over the MAC][ex-generic-mac] | [![hmac-badge]][hmac] [![sha2-badge]][sha2] | [![cat-cryptography-badge]][cat-cryptography] |
+| Recipe                                                    | Crates                                                        | Categories                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| [Choose a hash algorithm at runtime][ex-dyn-digest]       | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
+| [Hash data while writing it][ex-tee-hash]                 | [![sha2-badge]][sha2] [![data-encoding-badge]][data-encoding] | [![cat-cryptography-badge]][cat-cryptography] |
+| [Upgrade stored password hashes on login][ex-rehash]      | [![argon2-badge]][argon2]                                     | [![cat-cryptography-badge]][cat-cryptography] |
+| [Write code that is generic over the MAC][ex-generic-mac] | [![hmac-badge]][hmac] [![sha2-badge]][sha2]                   | [![cat-cryptography-badge]][cat-cryptography] |
 
 **Post-Quantum**
 
-| Recipe | Crates | Categories |
-|--------|--------|------------|
-| [Agree on a shared secret with ML-KEM][ex-ml-kem] | [![aws-lc-rs-badge]][aws-lc-rs] | [![cat-cryptography-badge]][cat-cryptography] |
+| Recipe                                             | Crates                          | Categories                                    |
+| -------------------------------------------------- | ------------------------------- | --------------------------------------------- |
+| [Agree on a shared secret with ML-KEM][ex-ml-kem]  | [![aws-lc-rs-badge]][aws-lc-rs] | [![cat-cryptography-badge]][cat-cryptography] |
 | [Sign and verify a message with ML-DSA][ex-ml-dsa] | [![aws-lc-rs-badge]][aws-lc-rs] | [![cat-cryptography-badge]][cat-cryptography] |
 
 [ex-sha-digest]: cryptography/hashing.html#calculate-the-sha-256-digest-of-a-file

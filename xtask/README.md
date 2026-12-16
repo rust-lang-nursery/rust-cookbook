@@ -8,6 +8,7 @@
 tasks, ensure you already [have them installed](./../CONTRIBUTING.md#building-and-testing).
 
 ### `test`
+
 Run various tests for the project. You can specify individual tests or run them all.
 
 - `cargo`: Run the `cargo test` command for the Rust code.
@@ -18,7 +19,7 @@ Run various tests for the project. You can specify individual tests or run them 
 **Usage:**
 
 ```bash
-cargo xtask test [all|cargo|spellcheck|link]
+cargo xtask test [all | cargo | spellcheck | link]
 ```
 
 ### `book`
@@ -31,7 +32,17 @@ Build or serve the project's documentation using `mdbook`.
 **Usage:**
 
 ```bash
-cargo xtask book [build|serve]
+cargo xtask book [build | serve]
+```
+
+### fmt
+
+Formats the rust code using `rustfmt` (including inlined in the markdown), and other languages, including markdown prose, using `dprint`.
+
+**Usage:**
+
+```bash
+cargo xtask fmt [--check]
 ```
 
 ### CI checks

@@ -9,7 +9,7 @@ only one thread mutates it at a time. For a plain integer counter, prefer
 [`AtomicUsize`] (above); reach for `Arc<Mutex<T>>` once an update touches several
 fields that must change together.
 
-Each thread acquires the lock through [`Mutex::lock`], updates *both* fields of
+Each thread acquires the lock through [`Mutex::lock`], updates _both_ fields of
 the shared `Stats`, and releases the lock when the returned [`MutexGuard`] drops.
 Holding one lock across the whole update is what keeps `count` and `total` from
 ever being observed out of sync — something separate atomics could not

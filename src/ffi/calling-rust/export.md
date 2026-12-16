@@ -45,7 +45,7 @@ the ones your platform needs. On Linux the build looks like this.
 ```sh
 cargo build --release
 cc c/main.c -I include target/release/libffi_export.a \
-    -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
+	-lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
 ./words
 ```
 

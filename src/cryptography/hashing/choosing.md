@@ -1,4 +1,5 @@
 ## The RustCrypto crates
+
 <!-- not-a-recipe -->
 
 These recipes use [RustCrypto], a family of separate crates ([`sha2`],

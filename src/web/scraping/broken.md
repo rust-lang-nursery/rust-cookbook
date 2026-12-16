@@ -8,10 +8,10 @@ get the href [`attr`] from the `base[href]` element, which
 [`Selector::parse`] and [`Html::select`] find with a CSS selector.
 [`Position::BeforePath`] of the original URL acts as a default.
 
-Iterates through links in the document and creates a [`tokio::task::spawn`] task that will 
-parse an individual link with [`url::ParseOptions`] and [`Url::parse`]). 
+Iterates through links in the document and creates a [`tokio::task::spawn`] task that will
+parse an individual link with [`url::ParseOptions`] and [`Url::parse`]).
 The task makes a request to the links with [reqwest] and verifies
-[`StatusCode`].  Then the tasks `await` completion before ending the program.
+[`StatusCode`]. Then the tasks `await` completion before ending the program.
 
 > This recipe requires the [`macros`] and [`rt-multi-thread`] feature flags of `tokio` to be enabled in `Cargo.toml`.
 

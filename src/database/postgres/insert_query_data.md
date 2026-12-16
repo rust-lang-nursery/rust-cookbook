@@ -2,8 +2,7 @@
 
 [![postgres-badge]][postgres] [![cat-database-badge]][cat-database]
 
-The recipe inserts data into the `author` table using [`execute`] method of `Client`. Then, displays the data from the `author` table  using [`query`] method of `Client`.
-
+The recipe inserts data into the `author` table using [`execute`] method of `Client`. Then, displays the data from the `author` table using [`query`] method of `Client`.
 
 ```rust,edition2024,no_run
 use postgres::{Client, Error, NoTls};

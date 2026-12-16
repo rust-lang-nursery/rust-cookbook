@@ -13,7 +13,7 @@ atomicity of the operation itself but imposes no ordering relative to other
 memory operations — perfect for a standalone counter. [`Ordering::SeqCst`]
 (sequentially consistent) is the strongest, establishing a single global order
 across all `SeqCst` operations; reach for it when an atomic guards access to
-*other* data and you need those accesses to be visible in a predictable order.
+_other_ data and you need those accesses to be visible in a predictable order.
 
 This counter needs neither. The increments are [`Ordering::Relaxed`] because only
 their atomicity matters, and the final read is `Relaxed` too: [`JoinHandle::join`]

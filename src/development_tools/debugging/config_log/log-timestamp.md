@@ -13,7 +13,9 @@ message text with timestamp, [`Record::level`] and body ([`Record::args`]).
 ```rust,no_run
 {{#include ../../../../crates/development_tools/debugging/config_log/src/bin/log-timestamp.rs }}
 ```
+
 stderr output will contain
+
 ```
 2017-05-22T21:57:06 [WARN] - warn
 2017-05-22T21:57:06 [INFO] - info

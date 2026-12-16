@@ -27,4 +27,4 @@ fn main() {
 [`time::Duration`]: https://doc.rust-lang.org/std/time/struct.Duration.html
 [`time::Instant::elapsed`]: https://doc.rust-lang.org/std/time/struct.Instant.html#method.elapsed
 [`time::Instant::now`]: https://doc.rust-lang.org/std/time/struct.Instant.html#method.now
-[`time::Instant`]:https://doc.rust-lang.org/std/time/struct.Instant.html
+[`time::Instant`]: https://doc.rust-lang.org/std/time/struct.Instant.html

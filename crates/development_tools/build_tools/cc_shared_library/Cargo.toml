@@ -2,10 +2,10 @@
 name = "cc-shared-library"
 version.workspace = true
 authors.workspace = true
+build = "build.rs"
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
-build = "build.rs"
 
 [dependencies]
 anyhow = "1"

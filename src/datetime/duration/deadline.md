@@ -22,5 +22,6 @@ fn main() {
     }
 }
 ```
+
 [`Duration`]: https://doc.rust-lang.org/std/time/struct.Duration.html
 [`Instant::now`]: https://doc.rust-lang.org/std/time/struct.Instant.html#method.now

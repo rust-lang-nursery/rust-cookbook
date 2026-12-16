@@ -12,4 +12,5 @@ so daylight saving time is never applied.
 
 [`OffsetDateTime`]: https://docs.rs/time/*/time/struct.OffsetDateTime.html
 [`OffsetDateTime::to_offset`]: https://docs.rs/time/*/time/struct.OffsetDateTime.html#method.to_offset
+
 <!-- needs-no-features: time -->

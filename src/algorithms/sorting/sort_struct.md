@@ -56,7 +56,7 @@ fn main() {
 }
 ```
 
-[`Eq`]: https://doc.rust-lang.org/std/cmp/trait.Eq.html 
+[`Eq`]: https://doc.rust-lang.org/std/cmp/trait.Eq.html
 [`PartialEq`]: https://doc.rust-lang.org/std/cmp/trait.PartialEq.html
 [`Ord`]: https://doc.rust-lang.org/std/cmp/trait.Ord.html
 [`PartialOrd`]: https://doc.rust-lang.org/std/cmp/trait.PartialOrd.html

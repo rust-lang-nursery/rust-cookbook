@@ -16,4 +16,5 @@ Parse TOML into your own structs using [Serde].
 ```rust
 {{#include ../../../crates/encoding/toml/src/bin/structs.rs }}
 ```
+
 [`derive`]: https://docs.rs/crate/serde/*/features#derive

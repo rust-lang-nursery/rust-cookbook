@@ -3,10 +3,10 @@
 The cookbook needs contributors and is intended to be easy to
 contribute to. Help is welcome.
 
-* [Building and testing](#building-and-testing)
-* [Finding what to contribute](#finding-what-to-contribute)
-* [Adding an example](#adding-an-example)
-* [Example guidelines](#example-guidelines)
+- [Building and testing](#building-and-testing)
+- [Finding what to contribute](#finding-what-to-contribute)
+- [Adding an example](#adding-an-example)
+- [Example guidelines](#example-guidelines)
 
 ## Building and testing
 
@@ -116,7 +116,7 @@ For more details on available tasks, please check the full [xtask README](./xtas
 ## Linters
 
 The Rust Cookbook comes with link checking and spell checking linters that
-run on the continuous integration server.  These linters should be run locally
+run on the continuous integration server. These linters should be run locally
 before submitting a pull request to ensure there are no dead links or spelling
 errors made.
 
@@ -151,7 +151,7 @@ LANG=en_US.UTF-8 ./ci/spellcheck.sh
 ```
 
 If the spell checker finds a misspelled word, you have the opportunity to
-correct the spelling mistake with the number keys.  If the spelling mistake
+correct the spelling mistake with the number keys. If the spelling mistake
 is erroneous, add the word to the dictionary located in `ci/dictionary.txt`.
 Pressing `a` or `l` will not add the word to the custom dictionary.
 
@@ -160,7 +160,6 @@ If there are no errors, it will just print the local Aspell version and exit.
 [mdbook]: https://github.com/rust-lang-nursery/mdBook
 [lychee]: https://github.com/lycheeverse/lychee
 [skeptic]: https://github.com/brson/rust-skeptic
-
 
 ## Finding what to contribute
 
@@ -259,10 +258,10 @@ description to 1-4 sentences, avoiding explanations outside the scope of the
 code sample.
 
 Use third person narrative of the code execution, taking the opportunity
-to link to API documentation.  Always use
+to link to API documentation. Always use
 [active voice](https://www.plainlanguage.gov/guidelines/conversational/use-active-voice/).
 Hyperlink all references to APIs, either
-on doc.rust-lang.org/std or docs.rs, and style them as `code`.  Use
+on doc.rust-lang.org/std or docs.rs, and style them as `code`. Use
 wildcard version specifiers for crate links.
 
 Any requirements to execute the code that are not apparent, such as
@@ -325,11 +324,11 @@ Examples should be simple and obvious enough that an experienced dev
 do not need comments.
 
 Examples should compile without warnings, clippy lint warnings, or panics.
-The code should be formatted by rustfmt.  Hide all error boilerplate and
+The code should be formatted by rustfmt. Hide all error boilerplate and
 parts of the sample that do not accomplish the subject of the example.
 
 Mark examples that depend on external systems with `no_run` or remove them
-if they are not required for the example.  Avoid inline comments, preferring
+if they are not required for the example. Avoid inline comments, preferring
 explanation in the description.
 
 > ```rust,edition2018

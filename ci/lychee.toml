@@ -17,11 +17,10 @@ timeout = 20
 retry_wait_time = 20
 
 # Comma-separated list of accepted status codes for valid links.
-accept = ["200", "429"] # 429 for ratelimits 
+accept = ["200", "429"] # 429 for ratelimits
 
 # Request method
 method = "get"
-
 
 # Exclude loopback IP address range and localhost from checking.
 exclude_loopback = false
@@ -35,13 +34,13 @@ include_mail = true
 
 # Exclude problematic links that consistently fail
 exclude = [
-    # Creative Commons links return 403 for automated requests
-    "https://creativecommons.org/publicdomain/zero/1.0/",
-    "https://creativecommons.org/",
-    # crates.io returns 403 for automated requests
-    "^https://crates\\.io/",
-    # mdBook's "edit this page" links and the Playground run links are
-    # generated from templates, one per page or code block
-    "^https://github\\.com/rust-lang-nursery/rust-cookbook/edit/",
-    "^https://play\\.rust-lang\\.org/"
+  # Creative Commons links return 403 for automated requests
+  "https://creativecommons.org/publicdomain/zero/1.0/",
+  "https://creativecommons.org/",
+  # crates.io returns 403 for automated requests
+  "^https://crates\\.io/",
+  # mdBook's "edit this page" links and the Playground run links are
+  # generated from templates, one per page or code block
+  "^https://github\\.com/rust-lang-nursery/rust-cookbook/edit/",
+  "^https://play\\.rust-lang\\.org/",
 ]

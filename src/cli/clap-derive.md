@@ -1,4 +1,5 @@
 # Clap Derive Parser Macro
+
 [![clap-badge]][clap] [![cat-command-line-badge]][cat-command-line]
 
 Clap's [`Parser`] derive macro is the most common way to define a command line interface in Rust.
@@ -14,7 +15,7 @@ omitted when running the program.
 Since command line input always arrives as plain text, custom types like `LogLevel` need a way to be
 matched against text. Deriving [`ValueEnum`] tells Clap which strings map to which variants, by
 default the lowercased variant names, so `--log-level warn` selects `LogLevel::Warn`. Any other
-value is rejected before the program runs, with an error that lists the valid choices.  Each field's
+value is rejected before the program runs, with an error that lists the valid choices. Each field's
 `///` doc comment becomes part of the generated `--help` output.
 
 > This recipe requires the [`derive`] feature flag of `clap` to be enabled in `Cargo.toml`.
@@ -55,7 +56,8 @@ fn main() {
     let args = CliArgs::parse();
     dbg!(args);
 }
- ```
+```
+
 [`Parser`]: https://docs.rs/clap/*/clap/trait.Parser.html
 [`ValueEnum`]: https://docs.rs/clap/*/clap/trait.ValueEnum.html
 [`derive`]: https://docs.rs/clap/*/clap/_features/index.html

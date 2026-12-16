@@ -1,6 +1,7 @@
 # Structured Concurrency
-When your program runs multiple tasks at the same time, you need a way to keep track of them, 
-know when they finish, collect their results, and clean up if something goes wrong. 
+
+When your program runs multiple tasks at the same time, you need a way to keep track of them,
+know when they finish, collect their results, and clean up if something goes wrong.
 This section shows how to do that.
 
 ## Join Sets

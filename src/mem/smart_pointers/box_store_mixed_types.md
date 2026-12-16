@@ -1,4 +1,5 @@
 ## Store different types in one vector with `Box`
+
 [![std-badge]][std] [![cat-rust-patterns-badge]][cat-rust-patterns]
 
 Defines the trait `Notification` that requires the implementation of the function `send(&self)`. Implement `Notification` trait for `Email` and `Sms`.

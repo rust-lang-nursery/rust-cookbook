@@ -6,7 +6,7 @@ This recipe generates thumbnails for all .jpg files in the current directory
 then saves them in a new folder called `thumbnails`.
 
 [`glob::glob_with`] finds jpeg files in current directory. `rayon` resizes
-images in parallel using [`par_iter`] calling  [`DynamicImage::resize`].
+images in parallel using [`par_iter`] calling [`DynamicImage::resize`].
 
 ```rust,no_run
 {{#include ../../../crates/concurrency/parallel/src/bin/rayon_thumbnails.rs }}

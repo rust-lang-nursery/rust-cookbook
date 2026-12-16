@@ -14,6 +14,7 @@ fetches the next page of results from the remote server as it arrives at the end
 ```rust,no_run
 {{#include ../../../../crates/web/src/bin/paginated.rs }}
 ```
+
 [`blocking`]: https://docs.rs/crate/reqwest/*/features#blocking
 [`json`]: https://docs.rs/crate/reqwest/*/features#json
 [`derive`]: https://docs.rs/crate/serde/*/features#derive

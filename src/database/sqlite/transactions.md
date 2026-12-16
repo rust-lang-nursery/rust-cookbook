@@ -11,7 +11,6 @@ In the following recipe, colors add to a table having
 a unique constraint on the color name. When an attempt to insert
 a duplicate color is made, the transaction rolls back.
 
-
 ```rust,no_run
 {{#include ../../../crates/database/rusqlite/src/bin/transactions.rs::33 }}
 ```

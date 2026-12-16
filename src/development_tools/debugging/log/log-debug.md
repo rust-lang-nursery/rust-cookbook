@@ -3,7 +3,7 @@
 [![log-badge]][log] [![env_logger-badge]][env_logger] [![cat-debugging-badge]][cat-debugging]
 
 The `log` crate provides logging utilities. The `env_logger` crate configures
-logging via an environment variable.  The [`log::debug!`] macro works like other
+logging via an environment variable. The [`log::debug!`] macro works like other
 [`std::fmt`] formatted strings.
 
 ```rust,edition2024

@@ -1,4 +1,4 @@
-## Read Environment Variable 
+## Read Environment Variable
 
 [![std-badge]][std] [![cat-os-badge]][cat-os]
 

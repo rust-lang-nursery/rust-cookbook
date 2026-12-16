@@ -2,7 +2,7 @@
 
 [![tokio-badge]][tokio] [![cat-asynchronous-badge]][cat-asynchronous]
 
-Creating files and directories on disk takes time. Tokio provides non-blocking versions of these 
+Creating files and directories on disk takes time. Tokio provides non-blocking versions of these
 operations so your program does not have to stop and wait while the work is done.
 
 [`File::create`] creates a new file. If the file already exists, it is overwritten.

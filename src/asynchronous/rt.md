@@ -1,4 +1,5 @@
 # Async Runtime
+
 [![tokio-badge]][tokio] [![cat-asynchronous-badge]][cat-asynchronous]
 
 When your program asks for something that takes time, e.g reading a file, fetching data from a
@@ -12,13 +13,14 @@ Nothing else can happen in the meantime.
 the result when it is ready. While it waits, it can work on other things.
 
 In Rust, async code is written using two keywords:
+
 - `async` marks a function as non-blocking. Calling it does not run it immediately. It gives you
-back a task that is ready to be run.
+  back a task that is ready to be run.
 - `.await` is where you hand control back and say "run this task, and come back to me when it is
-done."
+  done."
 
 Before your non-blocking code can run, something needs to manage it, deciding which tasks run,
-when they run, and what to do while they are waiting. That manager is called a runtime. 
+when they run, and what to do while they are waiting. That manager is called a runtime.
 
 Think of it like a coordinator at a call center; instead of one person sitting idle waiting for a
 call back, the coordinator keeps everyone busy by assigning new work while others wait.

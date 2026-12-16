@@ -23,7 +23,7 @@ const BOOK = path.resolve(__dirname, "..", "..", "book");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const THEMES = ["light", "rust", "coal", "navy", "ayu"].filter(
-  (t) => !process.env.A11Y_ONLY || t === process.env.A11Y_ONLY
+  (t) => !process.env.A11Y_ONLY || t === process.env.A11Y_ONLY,
 );
 
 const PAGES = [
@@ -51,7 +51,7 @@ const seen = KNOWN.map(() => false);
 
 function known(rule, target) {
   const i = KNOWN.findIndex(
-    ([r, sel]) => r === rule && (sel instanceof RegExp ? sel.test(target) : sel === target)
+    ([r, sel]) => r === rule && (sel instanceof RegExp ? sel.test(target) : sel === target),
   );
   if (i >= 0) seen[i] = true;
   return i >= 0;
@@ -72,7 +72,15 @@ function chromePath() {
 }
 
 function serve() {
-  const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".woff2": "font/woff2" };
+  const types = {
+    ".html": "text/html",
+    ".css": "text/css",
+    ".js": "text/javascript",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".json": "application/json",
+    ".woff2": "font/woff2",
+  };
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://x");
     const file = path.join(BOOK, path.normalize(decodeURIComponent(url.pathname)));
@@ -89,8 +97,7 @@ function serve() {
 
 // Keyboard and focus behaviour of the Cmd/Ctrl+K search dialog, one run per theme.
 async function keyboardChecks(browser, base, theme, failures) {
-  const fail = (target, why) =>
-    failures.push({ theme, name: "search dialog", rule: "keyboard", target, why });
+  const fail = (target, why) => failures.push({ theme, name: "search dialog", rule: "keyboard", target, why });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 900 });
@@ -207,7 +214,7 @@ async function keyboardChecks(browser, base, theme, failures) {
           if (document.querySelector("img[src*='img.shields.io']")) gone.push("no shields.io images");
           return gone;
         },
-        name
+        name,
       );
       for (const sel of missing) {
         failures.push({ theme, name, rule: "theme-hooks", target: sel, why: "expected by theme/*.js" });
@@ -220,7 +227,10 @@ async function keyboardChecks(browser, base, theme, failures) {
         return res.violations.map((v) => ({
           id: v.id,
           help: v.help,
-          nodes: v.nodes.map((n) => ({ target: n.target.join(" "), why: n.failureSummary.replace(/\s+/g, " ").slice(0, 200) })),
+          nodes: v.nodes.map((n) => ({
+            target: n.target.join(" "),
+            why: n.failureSummary.replace(/\s+/g, " ").slice(0, 200),
+          })),
         }));
       });
       for (const v of violations) {

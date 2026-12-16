@@ -2,6 +2,6 @@
 extern "C" {
 
 int add_numbers(int a, int b);
-void greet(const char* name);
+void greet(const char *name);
 
-}  // extern "C"
+} // extern "C"

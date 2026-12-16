@@ -2,7 +2,7 @@
 
 [![regex-badge]][regex] [![cat-text-processing-badge]][cat-text-processing]
 
-Replaces all occurrences of the standard ISO 8601 *YYYY-MM-DD* date pattern
+Replaces all occurrences of the standard ISO 8601 _YYYY-MM-DD_ date pattern
 with the equivalent American English date with slashes.
 For example `2013-01-15` becomes `01/15/2013`.
 

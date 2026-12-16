@@ -22,7 +22,7 @@ rustup target add wasm32-wasip2
 
 ## Define the interface in WIT
 
-A WIT *world* declares what a component exports and imports. This one exports a
+A WIT _world_ declares what a component exports and imports. This one exports a
 single `greet` function that takes and returns a `string`.
 
 ```wit

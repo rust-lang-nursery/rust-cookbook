@@ -2,8 +2,8 @@
 
 [![flate2-badge]][flate2] [![tar-badge]][tar] [![cat-compression-badge]][cat-compression]
 
-Iterate over the [`Archive::entries`].  Use [`Path::strip_prefix`] to remove
-the specified path prefix (`bundle/logs`).  Finally, extract the [`tar::Entry`]
+Iterate over the [`Archive::entries`]. Use [`Path::strip_prefix`] to remove
+the specified path prefix (`bundle/logs`). Finally, extract the [`tar::Entry`]
 via [`Entry::unpack`].
 
 ```rust,edition2024,no_run

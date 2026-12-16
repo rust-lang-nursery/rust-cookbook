@@ -1,4 +1,5 @@
 ## Basic Argument Parsing
+
 [![std-badge]][std] [![cat-command-line-badge]][cat-command-line]
 This section covers a basic implementation of commandline argument parsing.
 Use [`args`] to get the arguments this process was started with:
@@ -27,11 +28,13 @@ fn main() {
 ```
 
 ## Calculate File Stats
+
 [![std-badge]][std] [![cat-command-line-badge]][cat-command-line]
 In this section we parse CLI args and compute per-file stats (line/word counts). A mini [`wc`]-like
 utility
 
 Flags:
+
 - --lines, -l Count lines per file
 - --words, -w Count words per file
 - --paths, -p Remaining args treated as file paths
@@ -50,7 +53,7 @@ the stat was never computed, while `Some(n)` means the flag was set and the coun
 distinction matters because it avoids confusing "not requested" with a legitimate count of zero.
 
 `stat_files` is the core logic. Iterates over `cli_args.paths` and builds a `Vec<Stats<'_>>`.
-Non-files and IO errors are skipped silently via `continue` for simplicity.  Each file is read
+Non-files and IO errors are skipped silently via `continue` for simplicity. Each file is read
 to a string buffer with fs::[`read_to_string()`] for processing. Line count uses
 content.[`lines()`].[`count()`]. Word count splits each line on whitespace via
 [`split_whitespace()`], counts tokens per line, then sums across all lines, which correctly handles

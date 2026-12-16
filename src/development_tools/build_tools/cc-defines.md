@@ -8,7 +8,6 @@ as well as `#define WELCOME` (pass `None` as the value for a value-less define).
 a bundled C file with dynamic defines set in `build.rs` and prints "**Welcome to foo - version 1.0.2**"
 when run. Cargo sets some [environment variables][cargo-env] which may be useful for some custom defines.
 
-
 `build.rs`
 
 ```rust,noplayground

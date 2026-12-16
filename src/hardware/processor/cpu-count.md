@@ -10,7 +10,7 @@ reports the total number of logical cores on the machine, whereas
 process, accounting for CPU affinity masks and container limits such as Linux
 cgroup quotas. `num_cpus::get` also returns a plain `usize` rather than a
 [`Result`], so it needs no error handling, and [`num_cpus::get_physical`]
-additionally exposes the count of *physical* cores, which the standard library
+additionally exposes the count of _physical_ cores, which the standard library
 does not provide.
 
 ```rust,edition2024

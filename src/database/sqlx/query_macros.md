@@ -18,6 +18,7 @@ to a `.env` file or running:
 ```shell
 export DATABASE_URL=<your_database_url>
 ```
+
 [`Query::fetch_one`]: https://docs.rs/sqlx/latest/sqlx/query/struct.Query.html#method.fetch_one
 [`Connection::connect`]: https://docs.rs/sqlx/*/sqlx/trait.Connection.html#tymethod.connect
 [`sqlx::query_as!`]: https://docs.rs/sqlx/*/sqlx/macro.query_as.html

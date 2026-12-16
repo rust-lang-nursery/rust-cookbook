@@ -2,6 +2,7 @@
 
 [`sqlx`][sqlx] is an async SQL toolkit for Rust. It supports connection pools, prepared queries, transactions, and compile-time
 checked queries for supported databases.
+
 > This recipe requires the [`sqlite`], [`postgres`] and [`runtime-tokio`] feature flags of `sqlx` and the [`full`] feature flag of `tokio` to be enabled in `Cargo.toml`.
 
 Add both crates to your project with:
