@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-b9ab04a7.css">
+        <link rel="stylesheet" href="../theme/custom-82cc59e8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f824602.js";
+            window.path_to_searchindex_js = "../searchindex-f9a62d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-18f0ea98.js"></script>
@@ -207,14 +207,9 @@ For more complex build requirements, <a href="https://docs.rs/cc/*/cc/struct.Bui
 <p><code>src/hello.c</code></p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
+void hello() { printf("Hello from C!\n"); }
 
-void hello() {
-    printf("Hello from C!\n");
-}
-
-void greet(const char* name) {
-    printf("Hello, %s!\n", name);
-}
+void greet(const char *name) { printf("Hello, %s!\n", name); }
 </code></pre>
 <p><code>src/main.rs</code></p>
 <pre><code class="language-rust noplayground">use anyhow::Result;
@@ -266,9 +261,9 @@ when run. Cargo sets some <a href="https://doc.rust-lang.org/cargo/reference/env
 
 void print_app_info() {
 #ifdef WELCOME
-    printf("Welcome to ");
+  printf("Welcome to ");
 #endif
-    printf("%s - version %s\n", APP_NAME, VERSION);
+  printf("%s - version %s\n", APP_NAME, VERSION);
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -333,12 +328,12 @@ uint64_t fnv1a_64(const uint8_t *data, size_t len);
 #define FNV_PRIME 0x100000001b3ULL
 
 uint64_t fnv1a_64(const uint8_t *data, size_t len) {
-    uint64_t hash = FNV_OFFSET_BASIS;
-    for (size_t i = 0; i &lt; len; i++) {
-        hash ^= data[i];
-        hash *= FNV_PRIME;
-    }
-    return hash;
+  uint64_t hash = FNV_OFFSET_BASIS;
+  for (size_t i = 0; i &lt; len; i++) {
+    hash ^= data[i];
+    hash *= FNV_PRIME;
+  }
+  return hash;
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -373,11 +368,11 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
 }</code></pre>
 <p><code>src/foo.cpp</code></p>
 <pre><code class="language-cpp">extern "C" {
-    int multiply(int x, int y);
+  int multiply(int x, int y);
 }
 
 int multiply(int x, int y) {
-    return x*y;
+  return x * y;
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -467,9 +462,9 @@ $(OUT_DIR)/libmylibrary.so: src/mylibrary.cc src/mylibrary.h
 extern "C" {
 
 int add_numbers(int a, int b);
-void greet(const char* name);
+void greet(const char *name);
 
-}  // extern "C"
+} // extern "C"
 </code></pre>
 <p><code>src/mylibrary.cc</code></p>
 <pre><code class="language-cpp">#include "mylibrary.h"
@@ -478,15 +473,13 @@ void greet(const char* name);
 
 extern "C" {
 
-int add_numbers(int a, int b) {
-    return a + b;
+int add_numbers(int a, int b) { return a + b; }
+
+void greet(const char *name) {
+  std::cout &lt;&lt; "Hello from a C++ shared library, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;
 }
 
-void greet(const char* name) {
-    std::cout &lt;&lt; "Hello from a C++ shared library, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;
-}
-
-}  // extern "C"
+} // extern "C"
 </code></pre>
 <p><code>src/main.rs</code></p>
 <pre><code class="language-rust noplayground">use anyhow::Result;
@@ -583,12 +576,12 @@ Keep lines sorted.
         <script src="../book-c22b7243.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="../theme/crate-chips-3ad48973.js"></script>
-        <script src="../theme/command-k-d04cf434.js"></script>
-        <script src="../theme/quick-search-27d0fdac.js"></script>
-        <script src="../theme/crate-index-573f4501.js"></script>
-        <script src="../theme/nav-labels-024a746c.js"></script>
-        <script src="../theme/card-tabs-846c0337.js"></script>
+        <script src="../theme/crate-chips-103f8646.js"></script>
+        <script src="../theme/command-k-5539ba75.js"></script>
+        <script src="../theme/quick-search-11aae3a6.js"></script>
+        <script src="../theme/crate-index-1dbe1752.js"></script>
+        <script src="../theme/nav-labels-dbe49486.js"></script>
+        <script src="../theme/card-tabs-12b30734.js"></script>
 
 
 

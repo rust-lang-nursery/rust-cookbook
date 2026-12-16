@@ -29,7 +29,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/custom-b9ab04a7.css">
+        <link rel="stylesheet" href="theme/custom-82cc59e8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9f824602.js";
+            window.path_to_searchindex_js = "searchindex-f9a62d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-18f0ea98.js"></script>
@@ -243,7 +243,7 @@ should find in the recipes an easy reminder of how to accomplish
 common tasks.</p>
 <h2 id="how-to-read-this-book"><a class="header" href="#how-to-read-this-book">How to read this book</a></h2>
 <p>The cookbook <a href="#cookin-with-rust">index</a> contains the full list of recipes, organized into
-a number of sections: “basics”, “encoding”, “concurrency”, etc.  The
+a number of sections: “basics”, “encoding”, “concurrency”, etc. The
 sections themselves are more or less ordered in progression, with
 later sections being more advanced, and occasionally building on
 concepts from earlier sections.</p>
@@ -1676,7 +1676,7 @@ always the first arg. Once <code>-p</code> flag is is encountered, all remaining
 the stat was never computed, while <code>Some(n)</code> means the flag was set and the count is <code>n</code>. This
 distinction matters because it avoids confusing “not requested” with a legitimate count of zero.</p>
 <p><code>stat_files</code> is the core logic. Iterates over <code>cli_args.paths</code> and builds a <code>Vec&lt;Stats&lt;'_&gt;&gt;</code>.
-Non-files and IO errors are skipped silently via <code>continue</code> for simplicity.  Each file is read
+Non-files and IO errors are skipped silently via <code>continue</code> for simplicity. Each file is read
 to a string buffer with fs::<a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>read_to_string()</code></a> for processing. Line count uses
 content.<a href="https://doc.rust-lang.org/std/primitive.str.html#method.lines"><code>lines()</code></a>.<a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.count"><code>count()</code></a>. Word count splits each line on whitespace via
 <a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_whitespace"><code>split_whitespace()</code></a>, counts tokens per line, then sums across all lines, which correctly handles
@@ -1900,7 +1900,7 @@ omitted when running the program.</p>
 <p>Since command line input always arrives as plain text, custom types like <code>LogLevel</code> need a way to be
 matched against text. Deriving <a href="https://docs.rs/clap/*/clap/trait.ValueEnum.html"><code>ValueEnum</code></a> tells Clap which strings map to which variants, by
 default the lowercased variant names, so <code>--log-level warn</code> selects <code>LogLevel::Warn</code>. Any other
-value is rejected before the program runs, with an error that lists the valid choices.  Each field’s
+value is rejected before the program runs, with an error that lists the valid choices. Each field’s
 <code>///</code> doc comment becomes part of the generated <code>--help</code> output.</p>
 <blockquote>
 <p>This recipe requires the <a href="https://docs.rs/clap/*/clap/_features/index.html"><code>derive</code></a> feature flag of <code>clap</code> to be enabled in <code>Cargo.toml</code>.</p>
@@ -2471,8 +2471,8 @@ fn main() -&gt; Result&lt;(), std::io::Error&gt; {
 notably <a href="https://docs.rs/tar/latest/tar/struct.Builder.html#method.follow_symlinks"><code>tar::Builder::follow_symlinks(true)</code></a> is the equivalent of <code>tar --dereference</code>.</p>
 <h2 id="decompress-a-tarball-while-removing-a-prefix-from-the-paths"><a class="header" href="#decompress-a-tarball-while-removing-a-prefix-from-the-paths">Decompress a tarball while removing a prefix from the paths</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/flate2/" title="Open flate2 on docs.rs">flate2</a><button type="button" class="crate-chip-copy" data-copy="flate2 = &quot;1.0&quot;" title="Copy flate2 = &quot;1.0&quot;" aria-label="Copy flate2 = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20std%3A%3Aio%3A%3A%7BRead%2C%20Write%7D%3B%0A%0Ause%20flate2%3A%3ACompression%3B%0Ause%20flate2%3A%3Aread%3A%3AGzDecoder%3B%0Ause%20flate2%3A%3Awrite%3A%3AGzEncoder%3B%0A%0Afn%20main%28%29%20-%3E%20std%3A%3Aio%3A%3AResult%3C%28%29%3E%20%7B%0A%20%20%20%20let%20data%20%3D%20b%22hello%2C%20gzip%21%20%22.repeat%28100%29%3B%0A%0A%20%20%20%20let%20mut%20encoder%20%3D%20GzEncoder%3A%3Anew%28Vec%3A%3Anew%28%29%2C%20Compression%3A%3Adefault%28%29%29%3B%0A%20%20%20%20encoder.write_all%28%26data%29%3F%3B%0A%20%20%20%20let%20compressed%20%3D%20encoder.finish%28%29%3F%3B%0A%20%20%20%20println%21%28%22%7B%7D%20bytes%20-%3E%20%7B%7D%20bytes%22%2C%20data.len%28%29%2C%20compressed.len%28%29%29%3B%0A%0A%20%20%20%20let%20mut%20decompressed%20%3D%20Vec%3A%3Anew%28%29%3B%0A%20%20%20%20GzDecoder%3A%3Anew%28compressed.as_slice%28%29%29.read_to_end%28%26mut%20decompressed%29%3F%3B%0A%20%20%20%20assert_eq%21%28decompressed%2C%20data%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try flate2 in the Rust Playground" aria-label="Try flate2 in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/flate2-rs" title="Open flate2 source repository" aria-label="flate2 source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/tar/" title="Open tar on docs.rs">tar</a><button type="button" class="crate-chip-copy" data-copy="tar = &quot;0.4&quot;" title="Copy tar = &quot;0.4&quot;" aria-label="Copy tar = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20tar%3A%3A%7BArchive%2C%20Builder%2C%20Header%7D%3B%0A%0Afn%20main%28%29%20-%3E%20std%3A%3Aio%3A%3AResult%3C%28%29%3E%20%7B%0A%20%20%20%20let%20contents%20%3D%20b%22hello%2C%20tar%22%3B%0A%20%20%20%20let%20mut%20header%20%3D%20Header%3A%3Anew_gnu%28%29%3B%0A%20%20%20%20header.set_size%28contents.len%28%29%20as%20u64%29%3B%0A%20%20%20%20header.set_mode%280o644%29%3B%0A%20%20%20%20header.set_cksum%28%29%3B%0A%0A%20%20%20%20let%20mut%20builder%20%3D%20Builder%3A%3Anew%28Vec%3A%3Anew%28%29%29%3B%0A%20%20%20%20builder.append_data%28%26mut%20header%2C%20%22hello.txt%22%2C%20%26contents%5B..%5D%29%3F%3B%0A%20%20%20%20let%20bytes%20%3D%20builder.into_inner%28%29%3F%3B%0A%0A%20%20%20%20for%20entry%20in%20Archive%3A%3Anew%28bytes.as_slice%28%29%29.entries%28%29%3F%20%7B%0A%20%20%20%20%20%20%20%20let%20entry%20%3D%20entry%3F%3B%0A%20%20%20%20%20%20%20%20println%21%28%22%7B%7D%20%28%7B%7D%20bytes%29%22%2C%20entry.path%28%29%3F.display%28%29%2C%20entry.size%28%29%29%3B%0A%20%20%20%20%7D%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try tar in the Rust Playground" aria-label="Try tar in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/composefs/tar-rs" title="Open tar source repository" aria-label="tar source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/compression">Compression</a></p>
-<p>Iterate over the <a href="https://docs.rs/tar/*/tar/struct.Archive.html#method.entries"><code>Archive::entries</code></a>.  Use <a href="https://doc.rust-lang.org/std/path/struct.Path.html#method.strip_prefix"><code>Path::strip_prefix</code></a> to remove
-the specified path prefix (<code>bundle/logs</code>).  Finally, extract the <a href="https://docs.rs/tar/*/tar/struct.Entry.html"><code>tar::Entry</code></a>
+<p>Iterate over the <a href="https://docs.rs/tar/*/tar/struct.Archive.html#method.entries"><code>Archive::entries</code></a>. Use <a href="https://doc.rust-lang.org/std/path/struct.Path.html#method.strip_prefix"><code>Path::strip_prefix</code></a> to remove
+the specified path prefix (<code>bundle/logs</code>). Finally, extract the <a href="https://docs.rs/tar/*/tar/struct.Entry.html"><code>tar::Entry</code></a>
 via <a href="https://docs.rs/tar/*/tar/struct.Entry.html#method.unpack"><code>Entry::unpack</code></a>.</p>
 <pre class="playground"><code class="language-rust edition2024 no_run">use anyhow::Result;
 use flate2::read::GzDecoder;
@@ -3363,7 +3363,7 @@ fn main() {
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/rayon/" title="Open rayon on docs.rs">rayon</a><button type="button" class="crate-chip-copy" data-copy="rayon = &quot;1.10&quot;" title="Copy rayon = &quot;1.10&quot;" aria-label="Copy rayon = &quot;1.10&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20rayon%3A%3Aprelude%3A%3A%2A%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20squares%3A%20u64%20%3D%20%281..%3D1_000u64%29.into_par_iter%28%29.map%28%7Cn%7C%20n%20%2A%20n%29.sum%28%29%3B%0A%20%20%20%20println%21%28%22sum%20of%20squares%3A%20%7Bsquares%7D%22%29%3B%0A%0A%20%20%20%20let%20mut%20v%20%3D%20vec%21%5B5%2C%203%2C%208%2C%201%2C%209%2C%202%5D%3B%0A%20%20%20%20v.par_sort%28%29%3B%0A%20%20%20%20println%21%28%22%7Bv%3A%3F%7D%22%29%3B%0A%7D%0A" title="Try rayon in the Rust Playground" aria-label="Try rayon in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rayon-rs/rayon" title="Open rayon source repository" aria-label="rayon source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/rand/" title="Open rand on docs.rs">rand</a><button type="button" class="crate-chip-copy" data-copy="rand = &quot;0.10&quot;" title="Copy rand = &quot;0.10&quot;" aria-label="Copy rand = &quot;0.10&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20rand%3A%3ARngExt%3B%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20let%20mut%20rng%20%3D%20rand%3A%3Arng%28%29%3B%0A%20%20%20%20println%21%28%22a%20die%20roll%3A%20%7B%7D%22%2C%20rng.random_range%281..%3D6%29%29%3B%0A%20%20%20%20println%21%28%22a%20float%3A%20%20%20%20%7B%7D%22%2C%20rng.random%3A%3A%3Cf64%3E%28%29%29%3B%0A%20%20%20%20println%21%28%22a%20coin%3A%20%20%20%20%20%7B%7D%22%2C%20rng.random_bool%280.5%29%29%3B%0A%7D%0A" title="Try rand in the Rust Playground" aria-label="Try rand in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-random/rand" title="Open rand source repository" aria-label="rand source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/concurrency">Concurrency</a></p>
 <p>This recipe will sort in parallel a vector of Strings.</p>
 <p>Allocate a vector of empty Strings. <code>par_iter_mut().for_each</code> populates random
-values in parallel.  Although <a href="https://docs.rs/rayon/*/rayon/slice/trait.ParallelSliceMut.html">multiple options</a>
+values in parallel. Although <a href="https://docs.rs/rayon/*/rayon/slice/trait.ParallelSliceMut.html">multiple options</a>
 exist to sort an enumerable data type, <a href="https://docs.rs/rayon/*/rayon/slice/trait.ParallelSliceMut.html#method.par_sort_unstable"><code>par_sort_unstable</code></a>
 is usually faster than <a href="https://docs.rs/rayon/*/rayon/slice/trait.ParallelSliceMut.html#method.par_sort">stable sorting</a> algorithms.</p>
 <pre class="playground"><code class="language-rust edition2018">use rand::RngExt;
@@ -3384,9 +3384,9 @@ fn main() {
 <p>This recipe uses <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.filter"><code>rayon::filter</code></a>, <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.map"><code>rayon::map</code></a>, and <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.reduce"><code>rayon::reduce</code></a>
 to calculate the average age of <code>Person</code> objects whose age is over 30.</p>
 <p><a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.filter"><code>rayon::filter</code></a> returns elements from a collection that satisfy the given
-predicate.  <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.map"><code>rayon::map</code></a> performs an operation on every element, creating a
+predicate. <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.map"><code>rayon::map</code></a> performs an operation on every element, creating a
 new iteration, and <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.reduce"><code>rayon::reduce</code></a> performs an operation given the previous
-reduction and the current element.  Also shows use of <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.sum"><code>rayon::sum</code></a>,
+reduction and the current element. Also shows use of <a href="https://docs.rs/rayon/*/rayon/iter/trait.ParallelIterator.html#method.sum"><code>rayon::sum</code></a>,
 which has the same result as the reduce operation in this recipe.</p>
 <pre class="playground"><code class="language-rust edition2024">use rayon::prelude::*;
 
@@ -3425,7 +3425,7 @@ fn main() {
 <p>This recipe generates thumbnails for all .jpg files in the current directory
 then saves them in a new folder called <code>thumbnails</code>.</p>
 <p><a href="https://docs.rs/glob/*/glob/fn.glob_with.html"><code>glob::glob_with</code></a> finds jpeg files in current directory. <code>rayon</code> resizes
-images in parallel using <a href="https://docs.rs/rayon/*/rayon/iter/trait.IntoParallelRefIterator.html#tymethod.par_iter"><code>par_iter</code></a> calling  <a href="https://docs.rs/image/*/image/enum.DynamicImage.html#method.resize"><code>DynamicImage::resize</code></a>.</p>
+images in parallel using <a href="https://docs.rs/rayon/*/rayon/iter/trait.IntoParallelRefIterator.html#tymethod.par_iter"><code>par_iter</code></a> calling <a href="https://docs.rs/image/*/image/enum.DynamicImage.html#method.resize"><code>DynamicImage::resize</code></a>.</p>
 <pre class="playground"><code class="language-rust no_run edition2018">use anyhow::Result;
 use std::fs::create_dir_all;
 use std::path::Path;
@@ -3692,8 +3692,8 @@ instead of relying on <code>async</code>/<code>await</code>.</p>
 </div>
 
 <p>The recipe below builds a simple <code>Delay</code> future that resolves after a
-deadline.  It has no self-referential fields, so it is <code>Unpin</code> automatically—
-pinning costs nothing.  A production timer would register with a reactor;
+deadline. It has no self-referential fields, so it is <code>Unpin</code> automatically—
+pinning costs nothing. A production timer would register with a reactor;
 here we call <code>wake_by_ref()</code> immediately so the executor re-polls us.</p>
 <blockquote>
 <p>This recipe requires the <a href="https://docs.rs/crate/tokio/*/features#macros"><code>macros</code></a> and <a href="https://docs.rs/crate/tokio/*/features#rt-multi-thread"><code>rt-multi-thread</code></a> feature flags of <code>tokio</code> to be enabled in <code>Cargo.toml</code>.</p>
@@ -5365,7 +5365,7 @@ fn main() -&gt; Result&lt;(), Error&gt; {
 }</code></pre>
 <h2 id="insert-and-query-data"><a class="header" href="#insert-and-query-data">Insert and Query data</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/postgres/0.15.2/postgres/" title="Open postgres on docs.rs">postgres</a><button type="button" class="crate-chip-copy" data-copy="postgres = &quot;0.19.7&quot;" title="Copy postgres = &quot;0.19.7&quot;" aria-label="Copy postgres = &quot;0.19.7&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20postgres%3A%3AConfig%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20postgres%3A%3AError%3E%20%7B%0A%20%20%20%20%2F%2F%20The%20playground%20has%20no%20database%3B%20this%20parses%20a%20connection%20string%20without%20connecting.%0A%20%20%20%20let%20config%3A%20Config%20%3D%20%22host%3Dlocalhost%20user%3Dpostgres%20dbname%3Dcookbook%22.parse%28%29%3F%3B%0A%20%20%20%20println%21%28%22%7Bconfig%3A%3F%7D%22%29%3B%0A%20%20%20%20%2F%2F%20let%20mut%20client%20%3D%20config.connect%28postgres%3A%3ANoTls%29%3F%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try postgres in the Rust Playground" aria-label="Try postgres in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-postgres/rust-postgres" title="Open postgres source repository" aria-label="postgres source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/database">Database</a></p>
-<p>The recipe inserts data into the <code>author</code> table using <a href="https://docs.rs/postgres/0.17.2/postgres/struct.Client.html#method.execute"><code>execute</code></a> method of <code>Client</code>. Then, displays the data from the <code>author</code> table  using <a href="https://docs.rs/postgres/0.17.2/postgres/struct.Client.html#method.query"><code>query</code></a> method of <code>Client</code>.</p>
+<p>The recipe inserts data into the <code>author</code> table using <a href="https://docs.rs/postgres/0.17.2/postgres/struct.Client.html#method.execute"><code>execute</code></a> method of <code>Client</code>. Then, displays the data from the <code>author</code> table using <a href="https://docs.rs/postgres/0.17.2/postgres/struct.Client.html#method.query"><code>query</code></a> method of <code>Client</code>.</p>
 <pre class="playground"><code class="language-rust edition2024 no_run">use postgres::{Client, Error, NoTls};
 use std::collections::HashMap;
 
@@ -6265,7 +6265,7 @@ Keep lines sorted.
 <h2 id="log-a-debug-message-to-the-console"><a class="header" href="#log-a-debug-message-to-the-console">Log a debug message to the console</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/log/" title="Open log on docs.rs">log</a><button type="button" class="crate-chip-copy" data-copy="log = &quot;0.4&quot;" title="Copy log = &quot;0.4&quot;" aria-label="Copy log = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20log%3A%3A%7BLevel%2C%20LevelFilter%2C%20Log%2C%20Metadata%2C%20Record%7D%3B%0A%0Astruct%20StdoutLogger%3B%0A%0Aimpl%20Log%20for%20StdoutLogger%20%7B%0A%20%20%20%20fn%20enabled%28%26self%2C%20metadata%3A%20%26Metadata%29%20-%3E%20bool%20%7B%0A%20%20%20%20%20%20%20%20metadata.level%28%29%20%3C%3D%20Level%3A%3AInfo%0A%20%20%20%20%7D%0A%0A%20%20%20%20fn%20log%28%26self%2C%20record%3A%20%26Record%29%20%7B%0A%20%20%20%20%20%20%20%20if%20self.enabled%28record.metadata%28%29%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20println%21%28%22%5B%7B%7D%5D%20%7B%7D%22%2C%20record.level%28%29%2C%20record.args%28%29%29%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%0A%20%20%20%20fn%20flush%28%26self%29%20%7B%7D%0A%7D%0A%0Astatic%20LOGGER%3A%20StdoutLogger%20%3D%20StdoutLogger%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20log%3A%3ASetLoggerError%3E%20%7B%0A%20%20%20%20log%3A%3Aset_logger%28%26LOGGER%29%3F%3B%0A%20%20%20%20log%3A%3Aset_max_level%28LevelFilter%3A%3AInfo%29%3B%0A%0A%20%20%20%20log%3A%3Ainfo%21%28%22shown%22%29%3B%0A%20%20%20%20log%3A%3Adebug%21%28%22filtered%20out%22%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try log in the Rust Playground" aria-label="Try log in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/log" title="Open log source repository" aria-label="log source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/env_logger/" title="Open env_logger on docs.rs">env_logger</a><button type="button" class="crate-chip-copy" data-copy="env_logger = &quot;0.11.3&quot;" title="Copy env_logger = &quot;0.11.3&quot;" aria-label="Copy env_logger = &quot;0.11.3&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=fn%20main%28%29%20%7B%0A%20%20%20%20%2F%2F%20RUST_LOG%20overrides%20this%20default.%0A%20%20%20%20env_logger%3A%3ABuilder%3A%3Afrom_env%28env_logger%3A%3AEnv%3A%3Adefault%28%29.default_filter_or%28%22debug%22%29%29.init%28%29%3B%0A%0A%20%20%20%20log%3A%3Adebug%21%28%22a%20debug%20message%22%29%3B%0A%20%20%20%20log%3A%3Ainfo%21%28%22an%20info%20message%22%29%3B%0A%20%20%20%20log%3A%3Awarn%21%28%22a%20warning%22%29%3B%0A%7D%0A" title="Try env_logger in the Rust Playground" aria-label="Try env_logger in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-cli/env_logger" title="Open env_logger source repository" aria-label="env_logger source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools::debugging">Debugging</a></p>
 <p>The <code>log</code> crate provides logging utilities. The <code>env_logger</code> crate configures
-logging via an environment variable.  The <a href="https://docs.rs/log/*/log/macro.debug.html"><code>log::debug!</code></a> macro works like other
+logging via an environment variable. The <a href="https://docs.rs/log/*/log/macro.debug.html"><code>log::debug!</code></a> macro works like other
 <a href="https://doc.rust-lang.org/std/fmt/"><code>std::fmt</code></a> formatted strings.</p>
 <pre class="playground"><code class="language-rust edition2024">fn execute_query(query: &amp;str) {
     log::debug!("Executing query: {}", query);
@@ -6287,7 +6287,7 @@ following line at the very end of the output:</p>
 </code></pre>
 <h2 id="log-an-error-message-to-the-console"><a class="header" href="#log-an-error-message-to-the-console">Log an error message to the console</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/log/" title="Open log on docs.rs">log</a><button type="button" class="crate-chip-copy" data-copy="log = &quot;0.4&quot;" title="Copy log = &quot;0.4&quot;" aria-label="Copy log = &quot;0.4&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20log%3A%3A%7BLevel%2C%20LevelFilter%2C%20Log%2C%20Metadata%2C%20Record%7D%3B%0A%0Astruct%20StdoutLogger%3B%0A%0Aimpl%20Log%20for%20StdoutLogger%20%7B%0A%20%20%20%20fn%20enabled%28%26self%2C%20metadata%3A%20%26Metadata%29%20-%3E%20bool%20%7B%0A%20%20%20%20%20%20%20%20metadata.level%28%29%20%3C%3D%20Level%3A%3AInfo%0A%20%20%20%20%7D%0A%0A%20%20%20%20fn%20log%28%26self%2C%20record%3A%20%26Record%29%20%7B%0A%20%20%20%20%20%20%20%20if%20self.enabled%28record.metadata%28%29%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20println%21%28%22%5B%7B%7D%5D%20%7B%7D%22%2C%20record.level%28%29%2C%20record.args%28%29%29%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%0A%20%20%20%20fn%20flush%28%26self%29%20%7B%7D%0A%7D%0A%0Astatic%20LOGGER%3A%20StdoutLogger%20%3D%20StdoutLogger%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20log%3A%3ASetLoggerError%3E%20%7B%0A%20%20%20%20log%3A%3Aset_logger%28%26LOGGER%29%3F%3B%0A%20%20%20%20log%3A%3Aset_max_level%28LevelFilter%3A%3AInfo%29%3B%0A%0A%20%20%20%20log%3A%3Ainfo%21%28%22shown%22%29%3B%0A%20%20%20%20log%3A%3Adebug%21%28%22filtered%20out%22%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try log in the Rust Playground" aria-label="Try log in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/log" title="Open log source repository" aria-label="log source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/env_logger/" title="Open env_logger on docs.rs">env_logger</a><button type="button" class="crate-chip-copy" data-copy="env_logger = &quot;0.11.3&quot;" title="Copy env_logger = &quot;0.11.3&quot;" aria-label="Copy env_logger = &quot;0.11.3&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=fn%20main%28%29%20%7B%0A%20%20%20%20%2F%2F%20RUST_LOG%20overrides%20this%20default.%0A%20%20%20%20env_logger%3A%3ABuilder%3A%3Afrom_env%28env_logger%3A%3AEnv%3A%3Adefault%28%29.default_filter_or%28%22debug%22%29%29.init%28%29%3B%0A%0A%20%20%20%20log%3A%3Adebug%21%28%22a%20debug%20message%22%29%3B%0A%20%20%20%20log%3A%3Ainfo%21%28%22an%20info%20message%22%29%3B%0A%20%20%20%20log%3A%3Awarn%21%28%22a%20warning%22%29%3B%0A%7D%0A" title="Try env_logger in the Rust Playground" aria-label="Try env_logger in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-cli/env_logger" title="Open env_logger source repository" aria-label="env_logger source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/development-tools::debugging">Debugging</a></p>
-<p>Proper error handling considers exceptions exceptional.  Here, an error logs
+<p>Proper error handling considers exceptions exceptional. Here, an error logs
 to stderr with <code>log</code>’s convenience macro <a href="https://docs.rs/log/*/log/macro.error.html"><code>log::error!</code></a>.</p>
 <pre class="playground"><code class="language-rust edition2024">fn execute_query(_query: &amp;str) -&gt; Result&lt;(), &amp;'static str&gt; {
     Err("I'm afraid I can't do that")
@@ -6481,7 +6481,7 @@ fn main() {
 <p><a href="https://docs.rs/log4rs/">log4rs</a> configures log output to a custom location. <a href="https://docs.rs/log4rs/">log4rs</a> can use either an
 external YAML file or a builder configuration.</p>
 <p>Create the log configuration with <a href="https://docs.rs/log4rs/*/log4rs/append/file/struct.FileAppender.html"><code>log4rs::append::file::FileAppender</code></a>. An
-appender defines the logging destination.  The configuration continues with
+appender defines the logging destination. The configuration continues with
 encoding using a custom pattern from <a href="https://docs.rs/log4rs/*/log4rs/encode/pattern/index.html"><code>log4rs::encode::pattern</code></a>.
 Assigns the configuration to <a href="https://docs.rs/log4rs/*/log4rs/config/runtime/struct.Config.html"><code>log4rs::config::Config</code></a> and sets the default
 <a href="https://docs.rs/log/*/log/enum.LevelFilter.html"><code>log::LevelFilter</code></a>.</p>
@@ -6546,7 +6546,7 @@ fn test_main() {
 }</code></pre>
 <p>The default log level is <code>INFO</code>. Tracing will drop events logged at lower levels. Running this code
 prints the following to the console:</p>
-<!-- 
+<!--
     Generated using https://crates.io/crates/to-html, running:
     RUST_LOG=trace to-html --no-prompt  "cargo run --quiet --example=tracing-console
 -->
@@ -6688,7 +6688,7 @@ fn main() -&gt; Result&lt;()&gt; {
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/semver/" title="Open semver on docs.rs">semver</a><button type="button" class="crate-chip-copy" data-copy="semver = &quot;1.0&quot;" title="Copy semver = &quot;1.0&quot;" aria-label="Copy semver = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20semver%3A%3A%7BVersion%2C%20VersionReq%7D%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20semver%3A%3AError%3E%20%7B%0A%20%20%20%20let%20version%20%3D%20Version%3A%3Aparse%28%221.4.2-beta.1%22%29%3F%3B%0A%20%20%20%20let%20req%20%3D%20VersionReq%3A%3Aparse%28%22%3E%3D1.2%2C%20%3C2.0%22%29%3F%3B%0A%0A%20%20%20%20println%21%28%0A%20%20%20%20%20%20%20%20%22%7Bversion%7D%3A%20major%20%7B%7D%2C%20pre-release%20%7B%3A%3F%7D%22%2C%0A%20%20%20%20%20%20%20%20version.major%2C%20version.pre%0A%20%20%20%20%29%3B%0A%20%20%20%20println%21%28%22matches%20%7Breq%7D%3A%20%7B%7D%22%2C%20req.matches%28%26Version%3A%3Aparse%28%221.9.0%22%29%3F%29%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try semver in the Rust Playground" aria-label="Try semver in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/dtolnay/semver" title="Open semver source repository" aria-label="semver source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/text-processing">Text processing</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/os">OS</a></p>
 <p>Runs <code>git --version</code> using <a href="https://doc.rust-lang.org/std/process/struct.Command.html"><code>Command</code></a>, then parses the version number into a
 <a href="https://docs.rs/semver/*/semver/struct.Version.html"><code>semver::Version</code></a> using <a href="https://docs.rs/semver/*/semver/struct.Version.html#method.parse"><code>Version::parse</code></a>. <a href="https://docs.rs/semver/*/semver/struct.VersionReq.html#method.matches"><code>VersionReq::matches</code></a> compares
-<a href="https://docs.rs/semver/*/semver/struct.VersionReq.html"><code>semver::VersionReq</code></a> to the parsed version.  The command output resembles
+<a href="https://docs.rs/semver/*/semver/struct.VersionReq.html"><code>semver::VersionReq</code></a> to the parsed version. The command output resembles
 “git version x.y.z”.</p>
 <pre class="playground"><code class="language-rust edition2024 no_run">use anyhow::{Result, anyhow};
 use semver::{Version, VersionReq};
@@ -6753,14 +6753,9 @@ For more complex build requirements, <a href="https://docs.rs/cc/*/cc/struct.Bui
 <p><code>src/hello.c</code></p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
+void hello() { printf("Hello from C!\n"); }
 
-void hello() {
-    printf("Hello from C!\n");
-}
-
-void greet(const char* name) {
-    printf("Hello, %s!\n", name);
-}
+void greet(const char *name) { printf("Hello, %s!\n", name); }
 </code></pre>
 <p><code>src/main.rs</code></p>
 <pre><code class="language-rust noplayground">use anyhow::Result;
@@ -6812,9 +6807,9 @@ when run. Cargo sets some <a href="https://doc.rust-lang.org/cargo/reference/env
 
 void print_app_info() {
 #ifdef WELCOME
-    printf("Welcome to ");
+  printf("Welcome to ");
 #endif
-    printf("%s - version %s\n", APP_NAME, VERSION);
+  printf("%s - version %s\n", APP_NAME, VERSION);
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -6879,12 +6874,12 @@ uint64_t fnv1a_64(const uint8_t *data, size_t len);
 #define FNV_PRIME 0x100000001b3ULL
 
 uint64_t fnv1a_64(const uint8_t *data, size_t len) {
-    uint64_t hash = FNV_OFFSET_BASIS;
-    for (size_t i = 0; i &lt; len; i++) {
-        hash ^= data[i];
-        hash *= FNV_PRIME;
-    }
-    return hash;
+  uint64_t hash = FNV_OFFSET_BASIS;
+  for (size_t i = 0; i &lt; len; i++) {
+    hash ^= data[i];
+    hash *= FNV_PRIME;
+  }
+  return hash;
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -6919,11 +6914,11 @@ fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
 }</code></pre>
 <p><code>src/foo.cpp</code></p>
 <pre><code class="language-cpp">extern "C" {
-    int multiply(int x, int y);
+  int multiply(int x, int y);
 }
 
 int multiply(int x, int y) {
-    return x*y;
+  return x * y;
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -7013,9 +7008,9 @@ $(OUT_DIR)/libmylibrary.so: src/mylibrary.cc src/mylibrary.h
 extern "C" {
 
 int add_numbers(int a, int b);
-void greet(const char* name);
+void greet(const char *name);
 
-}  // extern "C"
+} // extern "C"
 </code></pre>
 <p><code>src/mylibrary.cc</code></p>
 <pre><code class="language-cpp">#include "mylibrary.h"
@@ -7024,15 +7019,13 @@ void greet(const char* name);
 
 extern "C" {
 
-int add_numbers(int a, int b) {
-    return a + b;
+int add_numbers(int a, int b) { return a + b; }
+
+void greet(const char *name) {
+  std::cout &lt;&lt; "Hello from a C++ shared library, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;
 }
 
-void greet(const char* name) {
-    std::cout &lt;&lt; "Hello from a C++ shared library, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;
-}
-
-}  // extern "C"
+} // extern "C"
 </code></pre>
 <p><code>src/main.rs</code></p>
 <pre><code class="language-rust noplayground">use anyhow::Result;
@@ -7192,7 +7185,7 @@ takes a <code>&amp;[u8]</code> and returns a <code>String</code> containing the 
 representation of the data.</p>
 <p>Similarly, a <code>HEXUPPER::decode</code> method is provided which takes a <code>&amp;[u8]</code> and
 returns a <code>Vec&lt;u8&gt;</code> if the input data is successfully decoded.</p>
-<p>The recipe below converts <code>&amp;[u8]</code> data to hexadecimal equivalent.  Compares this
+<p>The recipe below converts <code>&amp;[u8]</code> data to hexadecimal equivalent. Compares this
 value to the expected value.</p>
 <pre class="playground"><code class="language-rust edition2024">use data_encoding::{DecodeError, HEXUPPER};
 
@@ -7509,7 +7502,7 @@ fn main() -&gt; Result&lt;()&gt; {
 <h2 id="transform-csv-column"><a class="header" href="#transform-csv-column">Transform CSV column</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/csv/" title="Open csv on docs.rs">csv</a><button type="button" class="crate-chip-copy" data-copy="csv = &quot;1.0&quot;" title="Copy csv = &quot;1.0&quot;" aria-label="Copy csv = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=fn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20csv%3A%3AError%3E%20%7B%0A%20%20%20%20let%20data%20%3D%20%22name%2Cyear%5CnRust%2C2015%5CnGo%2C2009%5Cn%22%3B%0A%20%20%20%20let%20mut%20reader%20%3D%20csv%3A%3AReader%3A%3Afrom_reader%28data.as_bytes%28%29%29%3B%0A%0A%20%20%20%20for%20record%20in%20reader.records%28%29%20%7B%0A%20%20%20%20%20%20%20%20let%20record%20%3D%20record%3F%3B%0A%20%20%20%20%20%20%20%20println%21%28%22%7B%7D%20first%20appeared%20in%20%7B%7D%22%2C%20%26record%5B0%5D%2C%20%26record%5B1%5D%29%3B%0A%20%20%20%20%7D%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try csv in the Rust Playground" aria-label="Try csv in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/BurntSushi/rust-csv" title="Open csv source repository" aria-label="csv source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/serde/" title="Open serde on docs.rs">serde</a><button type="button" class="crate-chip-copy" data-copy="serde = &quot;1.0&quot;" title="Copy serde = &quot;1.0&quot;" aria-label="Copy serde = &quot;1.0&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20serde%3A%3A%7BDeserialize%2C%20Serialize%7D%3B%0A%0A%23%5Bderive%28Debug%2C%20Serialize%2C%20Deserialize%29%5D%0Astruct%20Point%20%7B%0A%20%20%20%20x%3A%20i32%2C%0A%20%20%20%20y%3A%20i32%2C%0A%7D%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20serde_json%3A%3AError%3E%20%7B%0A%20%20%20%20%2F%2F%20serde%20defines%20the%20derive%20and%20traits%3B%20a%20format%20crate%20such%20as%20serde_json%20does%20the%20encoding.%0A%20%20%20%20let%20json%20%3D%20serde_json%3A%3Ato_string%28%26Point%20%7B%20x%3A%201%2C%20y%3A%202%20%7D%29%3F%3B%0A%20%20%20%20println%21%28%22%7Bjson%7D%22%29%3B%0A%0A%20%20%20%20let%20point%3A%20Point%20%3D%20serde_json%3A%3Afrom_str%28%26json%29%3F%3B%0A%20%20%20%20println%21%28%22%7Bpoint%3A%3F%7D%22%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try serde in the Rust Playground" aria-label="Try serde in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/serde-rs/serde" title="Open serde source repository" aria-label="serde source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/encoding">Encoding</a></p>
 <p>Transform a CSV file containing a color name and a hex color into one with a
-color name and an rgb color.  Utilizes the <a href="https://docs.rs/csv/">csv</a> crate to read and write the
+color name and an rgb color. Utilizes the <a href="https://docs.rs/csv/">csv</a> crate to read and write the
 csv file, and <a href="https://docs.rs/serde/">serde</a> to deserialize and serialize the rows to and from bytes.</p>
 <p>See <a href="https://docs.rs/csv/*/csv/struct.Reader.html#method.deserialize">csv::Reader::deserialize</a>, <a href="https://docs.rs/serde/*/serde/trait.Deserialize.html">serde::Deserialize</a>, and <a href="https://doc.rust-lang.org/std/str/trait.FromStr.html">std::str::FromStr</a></p>
 <pre class="playground"><code class="language-rust edition2024">use anyhow::{Result, anyhow};
@@ -7595,7 +7588,7 @@ Keep lines sorted.
 JSON.</p>
 <p>Unstructured JSON can be parsed into a universal <a href="https://docs.serde.rs/serde_json/enum.Value.html"><code>serde_json::Value</code></a> type that
 is able to represent any valid JSON data.</p>
-<p>The recipe below shows a <code>&amp;str</code> of JSON being parsed.  The expected value is declared using the <a href="https://docs.serde.rs/serde_json/macro.json.html"><code>json!</code></a> macro.</p>
+<p>The recipe below shows a <code>&amp;str</code> of JSON being parsed. The expected value is declared using the <a href="https://docs.serde.rs/serde_json/macro.json.html"><code>json!</code></a> macro.</p>
 <pre class="playground"><code class="language-rust edition2024">use serde_json::json;
 use serde_json::{Error, Value};
 
@@ -8258,7 +8251,7 @@ fn main() -&gt; io::Result&lt;()&gt; {
 <p>Writes a three-line message to a file, then reads it back a line at a
 time with the <a href="https://doc.rust-lang.org/std/io/struct.Lines.html"><code>Lines</code></a> iterator created by
 <a href="https://doc.rust-lang.org/std/io/trait.BufRead.html#method.lines"><code>BufRead::lines</code></a>. <a href="https://doc.rust-lang.org/std/fs/struct.File.html"><code>File</code></a> implements <a href="https://doc.rust-lang.org/std/io/trait.Read.html"><code>Read</code></a> which provides <a href="https://doc.rust-lang.org/std/io/struct.BufReader.html"><code>BufReader</code></a>
-trait.  <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.create"><code>File::create</code></a> opens a <a href="https://doc.rust-lang.org/std/fs/struct.File.html"><code>File</code></a> for writing, <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.open"><code>File::open</code></a> for
+trait. <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.create"><code>File::create</code></a> opens a <a href="https://doc.rust-lang.org/std/fs/struct.File.html"><code>File</code></a> for writing, <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.open"><code>File::open</code></a> for
 reading.</p>
 <pre class="playground"><code class="language-rust edition2024">use std::fs::File;
 use std::io::{BufRead, BufReader, Error, Write};
@@ -8660,7 +8653,7 @@ fn main() -&gt; Result&lt;()&gt; {
 <p>Use <a href="https://docs.rs/same-file/*/same_file/fn.is_same_file.html"><code>same_file::is_same_file</code></a> to detect loops for a given path.
 For example, a loop is created on a Unix system via symlinks:</p>
 <pre><code class="language-bash">mkdir -p /tmp/foo/bar/baz
-ln -s /tmp/foo/  /tmp/foo/bar/baz/qux
+ln -s /tmp/foo/ /tmp/foo/bar/baz/qux
 </code></pre>
 <p>The following would assert that a loop exists.</p>
 <pre class="playground"><code class="language-rust edition2024">use same_file::is_same_file;
@@ -9055,14 +9048,14 @@ Tooling</a>.</p>
  * `init(argc, argv)` function. Walks `argv` to its NULL terminator, printing
  * each argument, and returns how many it found. */
 int print_args(int argc, char **argv) {
-    int n = 0;
-    while (argv[n] != NULL) {
-        printf("argv[%d] = %s\n", n, argv[n]);
-        n++;
-    }
-    printf("argc = %d\n", argc);
-    fflush(stdout);
-    return n;
+  int n = 0;
+  while (argv[n] != NULL) {
+    printf("argv[%d] = %s\n", n, argv[n]);
+    n++;
+  }
+  printf("argc = %d\n", argc);
+  fflush(stdout);
+  return n;
 }
 </code></pre>
 <p><code>src/main.rs</code></p>
@@ -9209,8 +9202,8 @@ fn main() {
 #define GEOMETRY_H
 
 typedef struct {
-    double x;
-    double y;
+  double x;
+  double y;
 } Point;
 
 /* Distance between two points. */
@@ -9364,14 +9357,14 @@ int count_words(const char *text);
 #endif
 </code></pre>
 <p><code>c/main.c</code></p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-#include "words.h"
+<pre><code class="language-c">#include "words.h"
+#include &lt;stdio.h&gt;
 
 int main(void) {
-    const char *text = "the quick brown fox";
-    int words = count_words(text);
-    printf("\"%s\" has %d words\n", text, words);
-    return words == 4 ? 0 : 1;
+  const char *text = "the quick brown fox";
+  int words = count_words(text);
+  printf("\"%s\" has %d words\n", text, words);
+  return words == 4 ? 0 : 1;
 }
 </code></pre>
 <p>A static library doesn’t carry the system libraries that Rust’s standard
@@ -9380,7 +9373,7 @@ library depends on, so the C build has to link them itself. Running
 the ones your platform needs. On Linux the build looks like this.</p>
 <pre><code class="language-sh">cargo build --release
 cc c/main.c -I include target/release/libffi_export.a \
-    -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
+	-lgcc_s -lutil -lrt -lpthread -lm -ldl -lc -o words
 ./words
 </code></pre>
 <h2 id="generate-a-c-header-with-cbindgen"><a class="header" href="#generate-a-c-header-with-cbindgen">Generate a C header with cbindgen</a></h2>
@@ -9623,7 +9616,8 @@ typedef struct WordCounter WordCounter;
 /* Returns a new counter, which the caller must pass to word_counter_free. */
 WordCounter *word_counter_new(void);
 
-/* Adds the words in `text`. Returns 0, or -1 on a NULL or non-UTF-8 argument. */
+/* Adds the words in `text`. Returns 0, or -1 on a NULL or non-UTF-8 argument.
+ */
 int word_counter_add(WordCounter *counter, const char *text);
 
 /* How many times `word` has been added. */
@@ -9635,17 +9629,17 @@ void word_counter_free(WordCounter *counter);
 #endif
 </code></pre>
 <p><code>c/main.c</code></p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-#include "word_counter.h"
+<pre><code class="language-c">#include "word_counter.h"
+#include &lt;stdio.h&gt;
 
 int main(void) {
-    WordCounter *counter = word_counter_new();
-    word_counter_add(counter, "The cat and the hat");
-    word_counter_add(counter, "the end");
-    unsigned int the = word_counter_get(counter, "the");
-    printf("\"the\" appears %u times\n", the);
-    word_counter_free(counter);
-    return the == 3 ? 0 : 1;
+  WordCounter *counter = word_counter_new();
+  word_counter_add(counter, "The cat and the hat");
+  word_counter_add(counter, "the end");
+  unsigned int the = word_counter_get(counter, "the");
+  printf("\"the\" appears %u times\n", the);
+  word_counter_free(counter);
+  return the == 3 ? 0 : 1;
 }
 </code></pre>
 <h2 id="keep-panics-from-crossing-the-boundary"><a class="header" href="#keep-panics-from-crossing-the-boundary">Keep panics from crossing the boundary</a></h2>
@@ -9722,20 +9716,21 @@ int mean_i32(const int *values, size_t len, int *out);
 #endif
 </code></pre>
 <p><code>c/main.c</code></p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-#include "mean.h"
+<pre><code class="language-c">#include "mean.h"
+#include &lt;stdio.h&gt;
 
 int main(void) {
-    int values[] = {2, 4, 9};
-    int mean = 0;
-    int status = mean_i32(values, 3, &amp;mean);
-    printf("mean of 3 values: status %d, mean %d\n", status, mean);
+  int values[] = {2, 4, 9};
+  int mean = 0;
+  int status = mean_i32(values, 3, &amp;mean);
+  printf("mean of 3 values: status %d, mean %d\n", status, mean);
 
-    /* An empty array makes the Rust code panic. The program keeps running. */
-    int empty_status = mean_i32(values, 0, &amp;mean);
-    printf("mean of 0 values: status %d\n", empty_status);
+  /* An empty array makes the Rust code panic. The program keeps running. */
+  int empty_status = mean_i32(values, 0, &amp;mean);
+  printf("mean of 0 values: status %d\n", empty_status);
 
-    return status == MEAN_OK &amp;&amp; mean == 5 &amp;&amp; empty_status == MEAN_PANICKED ? 0 : 1;
+  return status == MEAN_OK &amp;&amp; mean == 5 &amp;&amp; empty_status == MEAN_PANICKED ? 0
+                                                                         : 1;
 }
 </code></pre>
 <!--
@@ -10546,7 +10541,7 @@ Keep lines sorted.
 <h2 id="listen-on-unused-port-tcpip"><a class="header" href="#listen-on-unused-port-tcpip">Listen on unused port TCP/IP</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://doc.rust-lang.org/std" title="Open the std documentation">std</a><a class="crate-chip-repo" href="https://github.com/rust-lang/rust" title="Open std source repository" aria-label="std source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/network-programming">Net</a></p>
 <p>In this recipe, the port is displayed on the console, and the program will
-listen until a request is made.  <a href="https://doc.rust-lang.org/std/net/struct.TcpListener.html#method.bind"><code>TcpListener::bind</code></a> uses a random port
+listen until a request is made. <a href="https://doc.rust-lang.org/std/net/struct.TcpListener.html#method.bind"><code>TcpListener::bind</code></a> uses a random port
 allocated by the OS when requested to bind to port 0.</p>
 <pre class="playground"><code class="language-rust edition2024 no_run">use std::io::{Error, Read};
 use std::net::TcpListener;
@@ -11063,7 +11058,7 @@ fn main() -&gt; Result&lt;()&gt; {
 <p>Spawns a child process and redirects <code>stdout</code> and <code>stderr</code> to the same
 file. It follows the same idea as <a href="#run-piped-external-commands">run piped external
 commands</a>, however <a href="https://doc.rust-lang.org/std/process/struct.Stdio.html"><code>process::Stdio</code></a>
-writes to a specified file.  <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.try_clone"><code>File::try_clone</code></a> references the same file handle
+writes to a specified file. <a href="https://doc.rust-lang.org/std/fs/struct.File.html#method.try_clone"><code>File::try_clone</code></a> references the same file handle
 for <code>stdout</code> and <code>stderr</code>. It will ensure that both handles write with the same
 cursor position.</p>
 <p>The below recipe is equivalent to run the Unix shell command <code>ls . oops &gt;out.txt 2&gt;&amp;1</code>.</p>
@@ -11494,10 +11489,10 @@ Keep lines sorted.
 <h2 id="compile-time-no-panic-guarantee"><a class="header" href="#compile-time-no-panic-guarantee">Compile-Time No-Panic Guarantee</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/no-panic/" title="Open no-panic on docs.rs">no-panic</a><button type="button" class="crate-chip-copy" data-copy="no-panic = &quot;0.1&quot;" title="Copy no-panic = &quot;0.1&quot;" aria-label="Copy no-panic = &quot;0.1&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/dtolnay/no-panic" title="Open no-panic source repository" aria-label="no-panic source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/no-std">no_std</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/rust-patterns">Rust patterns</a></p>
 <p>In safety-critical systems—automotive braking, medical devices, aerospace—a
-<code>panic!</code> is a catastrophic failure, not just a crash.  Standard operations like
+<code>panic!</code> is a catastrophic failure, not just a crash. Standard operations like
 <code>array[i]</code> insert a hidden bounds check that panics on out-of-bounds access.</p>
 <p>The <a href="https://docs.rs/no-panic"><code>#[no_panic]</code></a> attribute macro makes the <strong>compiler prove</strong> at
-link time that a function can never reach a panicking code path.  If it can’t
+link time that a function can never reach a panicking code path. If it can’t
 prove it, the build fails.</p>
 <div class="comparison">
 <div class="table-wrapper">
@@ -11591,7 +11586,7 @@ Keep lines sorted.
 <h1 id="deterministic-memory"><a class="header" href="#deterministic-memory">Deterministic Memory</a></h1>
 <h2 id="deterministic-memory-with-heapless-collections"><a class="header" href="#deterministic-memory-with-heapless-collections">Deterministic Memory with Heapless Collections</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/heapless/" title="Open heapless on docs.rs">heapless</a><button type="button" class="crate-chip-copy" data-copy="heapless = &quot;0.9&quot;" title="Copy heapless = &quot;0.9&quot;" aria-label="Copy heapless = &quot;0.9&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/rust-embedded/heapless" title="Open heapless source repository" aria-label="heapless source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/thiserror/" title="Open thiserror on docs.rs">thiserror</a><button type="button" class="crate-chip-copy" data-copy="thiserror = &quot;2&quot;" title="Copy thiserror = &quot;2&quot;" aria-label="Copy thiserror = &quot;2&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20thiserror%3A%3AError%3B%0A%0A%23%5Bderive%28Debug%2C%20Error%29%5D%0Aenum%20AppError%20%7B%0A%20%20%20%20%23%5Berror%28%22could%20not%20parse%20%7B0%3A%3F%7D%20as%20a%20number%22%29%5D%0A%20%20%20%20Parse%28String%2C%20%23%5Bsource%5D%20std%3A%3Anum%3A%3AParseIntError%29%2C%0A%20%20%20%20%23%5Berror%28%22%7B0%7D%20is%20too%20large%20%28max%20100%29%22%29%5D%0A%20%20%20%20TooLarge%28u32%29%2C%0A%7D%0A%0Afn%20parse%28input%3A%20%26str%29%20-%3E%20Result%3Cu32%2C%20AppError%3E%20%7B%0A%20%20%20%20let%20n%3A%20u32%20%3D%20input%0A%20%20%20%20%20%20%20%20.parse%28%29%0A%20%20%20%20%20%20%20%20.map_err%28%7Ce%7C%20AppError%3A%3AParse%28input.to_owned%28%29%2C%20e%29%29%3F%3B%0A%20%20%20%20if%20n%20%3E%20100%20%7B%0A%20%20%20%20%20%20%20%20return%20Err%28AppError%3A%3ATooLarge%28n%29%29%3B%0A%20%20%20%20%7D%0A%20%20%20%20Ok%28n%29%0A%7D%0A%0Afn%20main%28%29%20%7B%0A%20%20%20%20for%20input%20in%20%5B%2242%22%2C%20%22abc%22%2C%20%22500%22%5D%20%7B%0A%20%20%20%20%20%20%20%20match%20parse%28input%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20Ok%28n%29%20%3D%3E%20println%21%28%22ok%3A%20%7Bn%7D%22%29%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Err%28err%29%20%3D%3E%20println%21%28%22error%3A%20%7Berr%7D%22%29%2C%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A" title="Try thiserror in the Rust Playground" aria-label="Try thiserror in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/dtolnay/thiserror" title="Open thiserror source repository" aria-label="thiserror source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/no-std">no_std</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/data-structures">Data structures</a></p>
-<p>Safety-critical and real-time systems often <strong>forbid the heap</strong> entirely.  The
+<p>Safety-critical and real-time systems often <strong>forbid the heap</strong> entirely. The
 global allocator is non-deterministic—allocation time varies, and long-running
 firmware risks fragmentation and silent OOM failures.</p>
 <p><a href="https://docs.rs/heapless"><code>heapless</code></a> provides <code>Vec</code>, <code>String</code>, <code>Deque</code>, and map types that store data
@@ -12226,7 +12221,7 @@ fn main() {
     let med = median(&amp;data);
     println!("Median is {:?}", med);
 }</code></pre>
-<p>The final function calculates the  mode using a mutable <a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html"><code>HashMap</code></a> to collect counts of each distinct integer from the set, using a <a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold"><code>fold</code></a> and the <a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html"><code>entry</code></a> API. The most frequent value in the <a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html"><code>HashMap</code></a> surfaces with <a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.max_by_key"><code>max_by_key</code></a>.</p>
+<p>The final function calculates the mode using a mutable <a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html"><code>HashMap</code></a> to collect counts of each distinct integer from the set, using a <a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.fold"><code>fold</code></a> and the <a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html"><code>entry</code></a> API. The most frequent value in the <a href="https://doc.rust-lang.org/std/collections/struct.HashMap.html"><code>HashMap</code></a> surfaces with <a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.max_by_key"><code>max_by_key</code></a>.</p>
 <pre class="playground"><code class="language-rust edition2024">use std::collections::HashMap;
 
 fn main() {
@@ -12434,7 +12429,7 @@ fn main() {
 <h2 id="extract-phone-numbers-from-text"><a class="header" href="#extract-phone-numbers-from-text">Extract phone numbers from text</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/regex/" title="Open regex on docs.rs">regex</a><button type="button" class="crate-chip-copy" data-copy="regex = &quot;1.11&quot;" title="Copy regex = &quot;1.11&quot;" aria-label="Copy regex = &quot;1.11&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20regex%3A%3ARegex%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20regex%3A%3AError%3E%20%7B%0A%20%20%20%20let%20re%20%3D%20Regex%3A%3Anew%28r%22%28%3F%3Cyear%3E%5Cd%7B4%7D%29-%28%3F%3Cmonth%3E%5Cd%7B2%7D%29-%28%3F%3Cday%3E%5Cd%7B2%7D%29%22%29%3F%3B%0A%20%20%20%20let%20text%20%3D%20%22released%20on%202015-05-15%2C%20updated%202024-02-22%22%3B%0A%0A%20%20%20%20for%20caps%20in%20re.captures_iter%28text%29%20%7B%0A%20%20%20%20%20%20%20%20println%21%28%22%7B%7D%20%2F%20%7B%7D%20%2F%20%7B%7D%22%2C%20%26caps%5B%22year%22%5D%2C%20%26caps%5B%22month%22%5D%2C%20%26caps%5B%22day%22%5D%29%3B%0A%20%20%20%20%7D%0A%20%20%20%20println%21%28%22%7B%7D%22%2C%20re.replace_all%28text%2C%20%22%24day.%24month.%24year%22%29%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try regex in the Rust Playground" aria-label="Try regex in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/rust-lang/regex" title="Open regex source repository" aria-label="regex source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/text-processing">Text processing</a></p>
 <p>Processes a string of text using <a href="https://docs.rs/regex/*/regex/struct.Regex.html#method.captures_iter"><code>Regex::captures_iter</code></a> to capture multiple
-phone numbers.  This recipe handles US convention phone numbers.</p>
+phone numbers. This recipe handles US convention phone numbers.</p>
 <pre class="playground"><code class="language-rust edition2024">use anyhow::Result;
 use regex::Regex;
 use std::fmt;
@@ -12846,7 +12841,7 @@ get the href <a href="https://docs.rs/scraper/*/scraper/node/struct.Element.html
 <p>Iterates through links in the document and creates a <a href="https://docs.rs/tokio/*/tokio/task/fn.spawn.html"><code>tokio::task::spawn</code></a> task that will
 parse an individual link with <a href="https://docs.rs/url/*/url/struct.ParseOptions.html"><code>url::ParseOptions</code></a> and <a href="https://docs.rs/url/*/url/struct.Url.html#method.parse"><code>Url::parse</code></a>).
 The task makes a request to the links with <a href="https://docs.rs/reqwest/">reqwest</a> and verifies
-<a href="https://docs.rs/reqwest/*/reqwest/struct.StatusCode.html"><code>StatusCode</code></a>.  Then the tasks <code>await</code> completion before ending the program.</p>
+<a href="https://docs.rs/reqwest/*/reqwest/struct.StatusCode.html"><code>StatusCode</code></a>. Then the tasks <code>await</code> completion before ending the program.</p>
 <blockquote>
 <p>This recipe requires the <a href="https://docs.rs/crate/tokio/*/features#macros"><code>macros</code></a> and <a href="https://docs.rs/crate/tokio/*/features#rt-multi-thread"><code>rt-multi-thread</code></a> feature flags of <code>tokio</code> to be enabled in <code>Cargo.toml</code>.</p>
 </blockquote>
@@ -12951,7 +12946,7 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
 <p>Pull the source of a MediaWiki page using <a href="https://docs.rs/reqwest/*/reqwest/fn.get.html"><code>reqwest::get</code></a> and then
 look for all entries of internal and external links with
 <a href="https://docs.rs/regex/*/regex/struct.Regex.html#method.captures_iter"><code>Regex::captures_iter</code></a>. Using <a href="https://doc.rust-lang.org/std/borrow/enum.Cow.html"><code>Cow</code></a> avoids excessive <a href="https://doc.rust-lang.org/std/string/struct.String.html"><code>String</code></a> allocations.</p>
-<p>MediaWiki link syntax is described <a href="https://www.mediawiki.org/wiki/Help:Links">here</a>.  The calling
+<p>MediaWiki link syntax is described <a href="https://www.mediawiki.org/wiki/Help:Links">here</a>. The calling
 function will retain the whole document, and links will be returned as slice
 references to the original document. The request sets a user agent, since
 Wikipedia rejects requests without one.</p>
@@ -13034,9 +13029,9 @@ fn main() -&gt; Result&lt;(), ParseError&gt; {
 }</code></pre>
 <h2 id="create-a-base-url-by-removing-path-segments"><a class="header" href="#create-a-base-url-by-removing-path-segments">Create a base URL by removing path segments</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/url/" title="Open url on docs.rs">url</a><button type="button" class="crate-chip-copy" data-copy="url = &quot;2.5&quot;" title="Copy url = &quot;2.5&quot;" aria-label="Copy url = &quot;2.5&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20url%3A%3AUrl%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20url%3A%3AParseError%3E%20%7B%0A%20%20%20%20let%20url%20%3D%20Url%3A%3Aparse%28%22https%3A%2F%2Fexample.com%3A8080%2Fa%2Fb%3Fx%3D1%26y%3Dtwo%23frag%22%29%3F%3B%0A%20%20%20%20println%21%28%0A%20%20%20%20%20%20%20%20%22host%20%7B%3A%3F%7D%2C%20port%20%7B%3A%3F%7D%2C%20path%20%7B%7D%22%2C%0A%20%20%20%20%20%20%20%20url.host_str%28%29%2C%0A%20%20%20%20%20%20%20%20url.port%28%29%2C%0A%20%20%20%20%20%20%20%20url.path%28%29%0A%20%20%20%20%29%3B%0A%20%20%20%20for%20%28key%2C%20value%29%20in%20url.query_pairs%28%29%20%7B%0A%20%20%20%20%20%20%20%20println%21%28%22%7Bkey%7D%20%3D%20%7Bvalue%7D%22%29%3B%0A%20%20%20%20%7D%0A%20%20%20%20println%21%28%22%7B%7D%22%2C%20url.join%28%22..%2Fc%22%29%3F%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try url in the Rust Playground" aria-label="Try url in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/servo/rust-url" title="Open url source repository" aria-label="url source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/network-programming">Net</a></p>
-<p>A base URL includes a protocol and a domain.  Base URLs have no folders,
-files or query strings.  Each of those items are stripped out of the given
-URL.  <a href="https://docs.rs/url/*/url/struct.PathSegmentsMut.html#method.clear"><code>PathSegmentsMut::clear</code></a> removes paths and <a href="https://docs.rs/url/*/url/struct.Url.html#method.set_query"><code>Url::set_query</code></a> removes
+<p>A base URL includes a protocol and a domain. Base URLs have no folders,
+files or query strings. Each of those items are stripped out of the given
+URL. <a href="https://docs.rs/url/*/url/struct.PathSegmentsMut.html#method.clear"><code>PathSegmentsMut::clear</code></a> removes paths and <a href="https://docs.rs/url/*/url/struct.Url.html#method.set_query"><code>Url::set_query</code></a> removes
 query string.</p>
 <pre class="playground"><code class="language-rust edition2024">use anyhow::{Result, anyhow};
 use url::Url;
@@ -13179,8 +13174,8 @@ fn main() {
 <h2 id="get-mime-type-from-filename"><a class="header" href="#get-mime-type-from-filename">Get MIME type from filename</a></h2>
 <p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/mime/" title="Open mime on docs.rs">mime</a><button type="button" class="crate-chip-copy" data-copy="mime = &quot;0.3&quot;" title="Copy mime = &quot;0.3&quot;" aria-label="Copy mime = &quot;0.3&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-playground" href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;code=use%20mime%3A%3AMime%3B%0A%0Afn%20main%28%29%20-%3E%20Result%3C%28%29%2C%20mime%3A%3AFromStrError%3E%20%7B%0A%20%20%20%20let%20m%3A%20Mime%20%3D%20%22text%2Fhtml%3B%20charset%3Dutf-8%22.parse%28%29%3F%3B%0A%20%20%20%20println%21%28%22type%3A%20%7B%7D%2C%20subtype%3A%20%7B%7D%22%2C%20m.type_%28%29%2C%20m.subtype%28%29%29%3B%0A%20%20%20%20println%21%28%22charset%3A%20%7B%3A%3F%7D%22%2C%20m.get_param%28mime%3A%3ACHARSET%29%29%3B%0A%20%20%20%20println%21%28%0A%20%20%20%20%20%20%20%20%22is%20html%3A%20%7B%7D%22%2C%0A%20%20%20%20%20%20%20%20m.essence_str%28%29%20%3D%3D%20mime%3A%3ATEXT_HTML.essence_str%28%29%0A%20%20%20%20%29%3B%0A%20%20%20%20Ok%28%28%29%29%0A%7D%0A" title="Try mime in the Rust Playground" aria-label="Try mime in the Rust Playground"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg></a><a class="crate-chip-repo" href="https://github.com/hyperium/mime" title="Open mime source repository" aria-label="mime source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/encoding">Encoding</a></p>
 <p>The following recipe shows how to return the correct MIME type from a given
-filename using the <a href="https://docs.rs/mime/">mime</a> crate.  The program will check for file extensions
-and match against a known list.  The return value is <a href="https://docs.rs/mime/*/mime/struct.Mime.html"><code>mime:Mime</code></a>.</p>
+filename using the <a href="https://docs.rs/mime/">mime</a> crate. The program will check for file extensions
+and match against a known list. The return value is <a href="https://docs.rs/mime/*/mime/struct.Mime.html"><code>mime:Mime</code></a>.</p>
 <pre class="playground"><code class="language-rust edition2024">use mime::Mime;
 
 fn find_mimetype(filename: &amp;String) -&gt; Mime {
@@ -13987,14 +13982,14 @@ the WASM client. <a href="https://github.com/leptos-rs/cargo-leptos"><code>cargo
 <pre><code class="language-toml">crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+axum = { version = "0.8", optional = true }
+console_error_panic_hook = "0.1"
 leptos = "0.8.19"
 leptos_axum = { version = "0.8.9", optional = true }
 leptos_router = "0.8.13"
-axum = { version = "0.8", optional = true }
 tokio = { version = "1.42", features = ["rt-multi-thread", "macros"], optional = true }
 tower-http = "0.7"
 wasm-bindgen = "=0.2.130"
-console_error_panic_hook = "0.1"
 
 [dev-dependencies]
 cargo-leptos = "0.3.6"
@@ -14002,11 +13997,11 @@ cargo-leptos = "0.3.6"
 [features]
 hydrate = ["leptos/hydrate"]
 ssr = [
-    "dep:leptos_axum",
-    "dep:axum",
-    "dep:tokio",
-    "leptos/ssr",
-    "leptos_router/ssr",
+  "dep:leptos_axum",
+  "dep:axum",
+  "dep:tokio",
+  "leptos/ssr",
+  "leptos_router/ssr",
 ]
 
 [package.metadata.leptos]
@@ -14504,12 +14499,12 @@ Keep lines sorted.
         <script src="book-c22b7243.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="theme/crate-chips-3ad48973.js"></script>
-        <script src="theme/command-k-d04cf434.js"></script>
-        <script src="theme/quick-search-27d0fdac.js"></script>
-        <script src="theme/crate-index-573f4501.js"></script>
-        <script src="theme/nav-labels-024a746c.js"></script>
-        <script src="theme/card-tabs-846c0337.js"></script>
+        <script src="theme/crate-chips-103f8646.js"></script>
+        <script src="theme/command-k-5539ba75.js"></script>
+        <script src="theme/quick-search-11aae3a6.js"></script>
+        <script src="theme/crate-index-1dbe1752.js"></script>
+        <script src="theme/nav-labels-dbe49486.js"></script>
+        <script src="theme/card-tabs-12b30734.js"></script>
 
         <script>
         window.addEventListener('load', function() {

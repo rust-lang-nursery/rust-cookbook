@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-b9ab04a7.css">
+        <link rel="stylesheet" href="../theme/custom-82cc59e8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f824602.js";
+            window.path_to_searchindex_js = "../searchindex-f9a62d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-18f0ea98.js"></script>
@@ -225,7 +225,7 @@ always the first arg. Once <code>-p</code> flag is is encountered, all remaining
 the stat was never computed, while <code>Some(n)</code> means the flag was set and the count is <code>n</code>. This
 distinction matters because it avoids confusing “not requested” with a legitimate count of zero.</p>
 <p><code>stat_files</code> is the core logic. Iterates over <code>cli_args.paths</code> and builds a <code>Vec&lt;Stats&lt;'_&gt;&gt;</code>.
-Non-files and IO errors are skipped silently via <code>continue</code> for simplicity.  Each file is read
+Non-files and IO errors are skipped silently via <code>continue</code> for simplicity. Each file is read
 to a string buffer with fs::<a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>read_to_string()</code></a> for processing. Line count uses
 content.<a href="https://doc.rust-lang.org/std/primitive.str.html#method.lines"><code>lines()</code></a>.<a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.count"><code>count()</code></a>. Word count splits each line on whitespace via
 <a href="https://doc.rust-lang.org/std/primitive.str.html#method.split_whitespace"><code>split_whitespace()</code></a>, counts tokens per line, then sums across all lines, which correctly handles
@@ -487,12 +487,12 @@ Keep lines sorted.
         <script src="../book-c22b7243.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="../theme/crate-chips-3ad48973.js"></script>
-        <script src="../theme/command-k-d04cf434.js"></script>
-        <script src="../theme/quick-search-27d0fdac.js"></script>
-        <script src="../theme/crate-index-573f4501.js"></script>
-        <script src="../theme/nav-labels-024a746c.js"></script>
-        <script src="../theme/card-tabs-846c0337.js"></script>
+        <script src="../theme/crate-chips-103f8646.js"></script>
+        <script src="../theme/command-k-5539ba75.js"></script>
+        <script src="../theme/quick-search-11aae3a6.js"></script>
+        <script src="../theme/crate-index-1dbe1752.js"></script>
+        <script src="../theme/nav-labels-dbe49486.js"></script>
+        <script src="../theme/card-tabs-12b30734.js"></script>
 
 
 

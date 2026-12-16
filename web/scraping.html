@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-b9ab04a7.css">
+        <link rel="stylesheet" href="../theme/custom-82cc59e8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f824602.js";
+            window.path_to_searchindex_js = "../searchindex-f9a62d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-18f0ea98.js"></script>
@@ -241,7 +241,7 @@ get the href <a href="https://docs.rs/scraper/*/scraper/node/struct.Element.html
 <p>Iterates through links in the document and creates a <a href="https://docs.rs/tokio/*/tokio/task/fn.spawn.html"><code>tokio::task::spawn</code></a> task that will
 parse an individual link with <a href="https://docs.rs/url/*/url/struct.ParseOptions.html"><code>url::ParseOptions</code></a> and <a href="https://docs.rs/url/*/url/struct.Url.html#method.parse"><code>Url::parse</code></a>).
 The task makes a request to the links with <a href="https://docs.rs/reqwest/">reqwest</a> and verifies
-<a href="https://docs.rs/reqwest/*/reqwest/struct.StatusCode.html"><code>StatusCode</code></a>.  Then the tasks <code>await</code> completion before ending the program.</p>
+<a href="https://docs.rs/reqwest/*/reqwest/struct.StatusCode.html"><code>StatusCode</code></a>. Then the tasks <code>await</code> completion before ending the program.</p>
 <blockquote>
 <p>This recipe requires the <a href="https://docs.rs/crate/tokio/*/features#macros"><code>macros</code></a> and <a href="https://docs.rs/crate/tokio/*/features#rt-multi-thread"><code>rt-multi-thread</code></a> feature flags of <code>tokio</code> to be enabled in <code>Cargo.toml</code>.</p>
 </blockquote>
@@ -346,7 +346,7 @@ async fn main() -&gt; anyhow::Result&lt;()&gt; {
 <p>Pull the source of a MediaWiki page using <a href="https://docs.rs/reqwest/*/reqwest/fn.get.html"><code>reqwest::get</code></a> and then
 look for all entries of internal and external links with
 <a href="https://docs.rs/regex/*/regex/struct.Regex.html#method.captures_iter"><code>Regex::captures_iter</code></a>. Using <a href="https://doc.rust-lang.org/std/borrow/enum.Cow.html"><code>Cow</code></a> avoids excessive <a href="https://doc.rust-lang.org/std/string/struct.String.html"><code>String</code></a> allocations.</p>
-<p>MediaWiki link syntax is described <a href="https://www.mediawiki.org/wiki/Help:Links">here</a>.  The calling
+<p>MediaWiki link syntax is described <a href="https://www.mediawiki.org/wiki/Help:Links">here</a>. The calling
 function will retain the whole document, and links will be returned as slice
 references to the original document. The request sets a user agent, since
 Wikipedia rejects requests without one.</p>
@@ -460,12 +460,12 @@ Keep lines sorted.
         <script src="../book-c22b7243.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="../theme/crate-chips-3ad48973.js"></script>
-        <script src="../theme/command-k-d04cf434.js"></script>
-        <script src="../theme/quick-search-27d0fdac.js"></script>
-        <script src="../theme/crate-index-573f4501.js"></script>
-        <script src="../theme/nav-labels-024a746c.js"></script>
-        <script src="../theme/card-tabs-846c0337.js"></script>
+        <script src="../theme/crate-chips-103f8646.js"></script>
+        <script src="../theme/command-k-5539ba75.js"></script>
+        <script src="../theme/quick-search-11aae3a6.js"></script>
+        <script src="../theme/crate-index-1dbe1752.js"></script>
+        <script src="../theme/nav-labels-dbe49486.js"></script>
+        <script src="../theme/card-tabs-12b30734.js"></script>
 
 
 

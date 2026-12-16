@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-b9ab04a7.css">
+        <link rel="stylesheet" href="../theme/custom-82cc59e8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f824602.js";
+            window.path_to_searchindex_js = "../searchindex-f9a62d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-18f0ea98.js"></script>
@@ -345,14 +345,14 @@ the WASM client. <a href="https://github.com/leptos-rs/cargo-leptos"><code>cargo
 <pre><code class="language-toml">crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+axum = { version = "0.8", optional = true }
+console_error_panic_hook = "0.1"
 leptos = "0.8.19"
 leptos_axum = { version = "0.8.9", optional = true }
 leptos_router = "0.8.13"
-axum = { version = "0.8", optional = true }
 tokio = { version = "1.42", features = ["rt-multi-thread", "macros"], optional = true }
 tower-http = "0.7"
 wasm-bindgen = "=0.2.130"
-console_error_panic_hook = "0.1"
 
 [dev-dependencies]
 cargo-leptos = "0.3.6"
@@ -360,11 +360,11 @@ cargo-leptos = "0.3.6"
 [features]
 hydrate = ["leptos/hydrate"]
 ssr = [
-    "dep:leptos_axum",
-    "dep:axum",
-    "dep:tokio",
-    "leptos/ssr",
-    "leptos_router/ssr",
+  "dep:leptos_axum",
+  "dep:axum",
+  "dep:tokio",
+  "leptos/ssr",
+  "leptos_router/ssr",
 ]
 
 [package.metadata.leptos]
@@ -558,12 +558,12 @@ Keep lines sorted.
         <script src="../book-c22b7243.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="../theme/crate-chips-3ad48973.js"></script>
-        <script src="../theme/command-k-d04cf434.js"></script>
-        <script src="../theme/quick-search-27d0fdac.js"></script>
-        <script src="../theme/crate-index-573f4501.js"></script>
-        <script src="../theme/nav-labels-024a746c.js"></script>
-        <script src="../theme/card-tabs-846c0337.js"></script>
+        <script src="../theme/crate-chips-103f8646.js"></script>
+        <script src="../theme/command-k-5539ba75.js"></script>
+        <script src="../theme/quick-search-11aae3a6.js"></script>
+        <script src="../theme/crate-index-1dbe1752.js"></script>
+        <script src="../theme/nav-labels-dbe49486.js"></script>
+        <script src="../theme/card-tabs-12b30734.js"></script>
 
 
 

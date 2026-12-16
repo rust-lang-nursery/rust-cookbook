@@ -2,7 +2,7 @@
 // a centred modal over a dimmed backdrop. Cmd/Ctrl+K, / and S all open it. mdBook keeps doing the searching,
 // highlighting and keyboard handling (S, /, Esc); this only adds the shortcut,
 // a click-outside to close, and the layout hooks used by custom.css.
-(function () {
+(function() {
   var wrapper = document.getElementById("mdbook-search-wrapper");
   var toggle = document.getElementById("mdbook-search-toggle");
   var input = document.getElementById("mdbook-searchbar");
@@ -33,13 +33,13 @@
   // Focus moving into the dialog from outside tells us where to send it back to. (Recording every
   // outside focus would pick up the throwaway input mdBook focuses when Esc closes the search.)
   var returnTo = null;
-  document.addEventListener("focusin", function (e) {
+  document.addEventListener("focusin", function(e) {
     if (isOpen() && wrapper.contains(e.target) && !wrapper.contains(e.relatedTarget)) {
       returnTo = e.relatedTarget || toggle;
     }
   });
   var wasOpen = isOpen();
-  new MutationObserver(function () {
+  new MutationObserver(function() {
     var open = isOpen();
     if (wasOpen && !open) {
       (returnTo && document.contains(returnTo) ? returnTo : toggle).focus();
@@ -50,7 +50,9 @@
   function focusable() {
     return Array.prototype.filter.call(
       wrapper.querySelectorAll("a[href], button, input, [tabindex]:not([tabindex='-1'])"),
-      function (n) { return !n.disabled && n.getClientRects().length > 0; }
+      function(n) {
+        return !n.disabled && n.getClientRects().length > 0;
+      },
     );
   }
 
@@ -58,7 +60,7 @@
     return node && (node.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(node.tagName));
   }
 
-  document.addEventListener("keydown", function (e) {
+  document.addEventListener("keydown", function(e) {
     if (e.key === "Tab" && isOpen()) {
       var nodes = focusable();
       if (!nodes.length) return;
@@ -90,7 +92,7 @@
   });
 
   // Click or tap on the backdrop closes the overlay, like Esc does.
-  wrapper.addEventListener("click", function (e) {
+  wrapper.addEventListener("click", function(e) {
     if (e.target === wrapper && isOpen()) toggle.click();
   });
 
@@ -99,15 +101,15 @@
   // arrows instead, get a centred copy under the content (CSS picks which shows).
   var nav = document.querySelector(".nav-wrapper");
   if (nav) {
-    var make = function (className) {
+    var make = function(className) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "bottom-search " + className;
       b.title = "Search (" + shortcuts + ")";
       b.setAttribute("aria-label", "Search the cookbook");
       b.innerHTML =
-        '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
-      b.addEventListener("click", function () {
+        "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5 21 21\"/></svg>";
+      b.addEventListener("click", function() {
         if (!isOpen()) toggle.click();
         input.focus();
       });
