@@ -9,6 +9,7 @@
 | [Multiply a scalar with a vector with a matrix][multiply-scalar-vector-matrix] | [![ndarray-badge]][ndarray]                                     | [![cat-science-badge]][cat-science]                                             |
 | [Vector comparison][ex-vector-comparison]                                      | [![ndarray-badge]][ndarray]                                     | [![cat-science-badge]][cat-science]                                             |
 | [Vector Norm][vector-norm]                                                     | [![ndarray-badge]][ndarray]                                     | [![cat-science-badge]][cat-science]                                             |
+| [Apply activation functions][activation-functions]                             | [![std-badge]][std] [![ndarray-badge]][ndarray]                 | [![cat-science-badge]][cat-science]                                             |
 | [Invert matrix][invert-matrix]                                                 | [![nalgebra-badge]][nalgebra]                                   | [![cat-science-badge]][cat-science] [![cat-mathematics-badge]][cat-mathematics] |
 | [(De)-Serialize a Matrix][ex-de-serialize-a-matrix]                            | [![nalgebra-badge]][nalgebra] [![serde-json-badge]][serde-json] | [![cat-science-badge]][cat-science]                                             |
 
@@ -37,6 +38,7 @@
 | [Big integers][big-integers]                          | [![num-badge]][num] | [![cat-science-badge]][cat-science] |
 
 [vector-norm]: science/mathematics/linear_algebra.html#vector-norm
+[activation-functions]: science/mathematics/linear_algebra.html#apply-activation-functions
 [add-matrices]: science/mathematics/linear_algebra.html#adding-matrices
 [multiply-matrices]: science/mathematics/linear_algebra.html#multiplying-matrices
 [multiply-scalar-vector-matrix]: science/mathematics/linear_algebra.html#multiply-a-scalar-with-a-vector-with-a-matrix
