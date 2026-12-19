@@ -23,6 +23,7 @@ members = [
   "crates/parsing/*",
   "crates/playground",
   "crates/safety_critical/*",
+  "crates/science/decimal",
   "crates/science/linear_algebra",
   "crates/wasm",
   "crates/web",
