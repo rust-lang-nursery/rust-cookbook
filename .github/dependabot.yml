@@ -64,6 +64,7 @@ updates:
       - "/crates/playground"
       - "/crates/safety_critical/heapless_alloc"
       - "/crates/safety_critical/no_panic"
+      - "/crates/science/decimal"
       - "/crates/science/linear_algebra"
       - "/crates/wasm"
       - "/crates/wasm_component_guest"

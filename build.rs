@@ -9,6 +9,7 @@ const REMOVED_TESTS: &[&str] = &[
     "./src/file/which.md",
     "./src/file/read-write/memmap.md",
     "./src/concurrency/parallel/rayon-parallel-sort.md",
+    "./src/science/mathematics/miscellaneous/budget.md",
     "./src/web/leptos.md",
     "./src/wasm.md",
     "./src/data_structures/bitfield/bitfield.md",

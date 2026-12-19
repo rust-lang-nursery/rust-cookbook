@@ -1,0 +1,10 @@
+[package]
+name = "decimal"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rust_decimal = "1"
