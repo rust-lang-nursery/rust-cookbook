@@ -20,7 +20,7 @@ fn main() -> Result<(), std::io::Error> {
     let enc = GzEncoder::new(tar_gz, Compression::default());
     let mut tar = tar::Builder::new(enc);
     tar.append_dir_all("backup/logs", "/var/log")?;
-    tar.finish()?;
+    tar.into_inner()?.finish()?;
     Ok(())
 }
 ```
@@ -37,10 +37,11 @@ fn main() -> Result<(), std::io::Error> {
     let enc = GzEncoder::new(tar_gz, Compression::default());
     let mut tar = tar::Builder::new(enc);
     tar.append_dir_all("", "/var/log")?;
-    tar.finish()?;
+    tar.into_inner()?.finish()?;
     Ok(())
 }
 ```
+[`Builder::into_inner`] is called to signal the end of the tar archive. [`GzEncoder::finish`] then completes the gzip stream.
 
 The default behavior of [`tar::Builder`] differs from the GNU `tar` utility's defaults [tar(1)],
 notably [`tar::Builder::follow_symlinks(true)`] is the equivalent of `tar --dereference`.
@@ -51,3 +52,5 @@ notably [`tar::Builder::follow_symlinks(true)`] is the equivalent of `tar --dere
 [`GzEncoder`]: https://docs.rs/flate2/*/flate2/write/struct.GzEncoder.html
 [`tar::Builder`]: https://docs.rs/tar/*/tar/struct.Builder.html
 [`tar::Builder::follow_symlinks(true)`]: https://docs.rs/tar/latest/tar/struct.Builder.html#method.follow_symlinks
+[`Builder::into_inner`]: https://docs.rs/tar/*/tar/struct.Builder.html#method.into_inner
+[`GzEncoder::finish`]: https://docs.rs/flate2/*/flate2/write/struct.GzEncoder.html#method.finish
