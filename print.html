@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-f9a62d32.js";
+            window.path_to_searchindex_js = "searchindex-bb56d3c2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-18f0ea98.js"></script>
@@ -2451,7 +2451,7 @@ fn main() -&gt; Result&lt;(), std::io::Error&gt; {
     let enc = GzEncoder::new(tar_gz, Compression::default());
     let mut tar = tar::Builder::new(enc);
     tar.append_dir_all("backup/logs", "/var/log")?;
-    tar.finish()?;
+    tar.into_inner()?.finish()?;
     Ok(())
 }</code></pre>
 <p>To add the contents without renaming them, an empty string can be used as the first argument of <a href="https://docs.rs/tar/*/tar/struct.Builder.html#method.append_dir_all"><code>Builder::append_dir_all</code></a>:</p>
@@ -2464,9 +2464,10 @@ fn main() -&gt; Result&lt;(), std::io::Error&gt; {
     let enc = GzEncoder::new(tar_gz, Compression::default());
     let mut tar = tar::Builder::new(enc);
     tar.append_dir_all("", "/var/log")?;
-    tar.finish()?;
+    tar.into_inner()?.finish()?;
     Ok(())
 }</code></pre>
+<p><a href="https://docs.rs/tar/*/tar/struct.Builder.html#method.into_inner"><code>Builder::into_inner</code></a> is called to signal the end of the tar archive. <a href="https://docs.rs/flate2/*/flate2/write/struct.GzEncoder.html#method.finish"><code>GzEncoder::finish</code></a> then completes the gzip stream.</p>
 <p>The default behavior of <a href="https://docs.rs/tar/*/tar/struct.Builder.html"><code>tar::Builder</code></a> differs from the GNU <code>tar</code> utility’s defaults <a href="https://man7.org/linux/man-pages/man1/tar.1.html">tar(1)</a>,
 notably <a href="https://docs.rs/tar/latest/tar/struct.Builder.html#method.follow_symlinks"><code>tar::Builder::follow_symlinks(true)</code></a> is the equivalent of <code>tar --dereference</code>.</p>
 <h2 id="decompress-a-tarball-while-removing-a-prefix-from-the-paths"><a class="header" href="#decompress-a-tarball-while-removing-a-prefix-from-the-paths">Decompress a tarball while removing a prefix from the paths</a></h2>
