@@ -35,6 +35,7 @@
 | [Measures of central tendency][ex-central-tendency]   | [![std-badge]][std] | [![cat-science-badge]][cat-science] |
 | [Computing standard deviation][ex-standard-deviation] | [![std-badge]][std] | [![cat-science-badge]][cat-science] |
 | [Big integers][big-integers]                          | [![num-badge]][num] | [![cat-science-badge]][cat-science] |
+| [Balance a budget with fixed-precision decimals][budget] | [![rust-decimal-badge]][rust-decimal] | [![cat-science-badge]][cat-science] |
 
 [vector-norm]: science/mathematics/linear_algebra.html#vector-norm
 [add-matrices]: science/mathematics/linear_algebra.html#adding-matrices
@@ -52,5 +53,6 @@
 [ex-de-serialize-a-matrix]: science/mathematics/linear_algebra.html#de-serialize-a-matrix
 [ex-vector-comparison]: science/mathematics/linear_algebra.html#vector-comparison
 [big-integers]: science/mathematics/miscellaneous.html#big-integers
+[budget]: science/mathematics/miscellaneous.html#balance-a-budget-with-fixed-precision-decimals
 
 {{#include links.md}}
