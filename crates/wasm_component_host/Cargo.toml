@@ -7,4 +7,4 @@ publish = false
 [dependencies]
 anyhow = "1.0"
 wasmtime = { version = "51", features = ["component-model"] }
-wasmtime-wasi = "51"
+wasmtime-wasi = "52"
