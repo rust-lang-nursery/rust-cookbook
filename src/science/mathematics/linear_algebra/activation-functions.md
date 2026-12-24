@@ -29,11 +29,11 @@ entry, then [`Array2::dot`] multiplies the result by the weight matrix. Iteratin
 {{#include ../../../../crates/science/linear_algebra/src/bin/activation_functions.rs::62 }}
 ```
 
-[`f64::exp`]: https://doc.rust-lang.org/std/primitive.f64.html#method.exp
-[`f64::tanh`]: https://doc.rust-lang.org/std/primitive.f64.html#method.tanh
-[`f64::max`]: https://doc.rust-lang.org/std/primitive.f64.html#method.max
-[`mapv`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.mapv
 [`Array2::dot`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.dot-1
+[`f64::exp`]: https://doc.rust-lang.org/std/primitive.f64.html#method.exp
+[`f64::max`]: https://doc.rust-lang.org/std/primitive.f64.html#method.max
+[`f64::tanh`]: https://doc.rust-lang.org/std/primitive.f64.html#method.tanh
+[`mapv`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.mapv
 [`rows`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.rows
 
 <!-- needs-no-features: ndarray -->
