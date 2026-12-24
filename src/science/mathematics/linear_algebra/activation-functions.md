@@ -14,8 +14,7 @@ five functions in this example operate on one `f64` at a time.
   overflows.
 - The hyperbolic tangent, [`f64::tanh`], maps inputs to values between −1 and 1.
 - The rectified linear unit (ReLU) replaces negative inputs with zero.
-  [`f64::max`] returns the other argument when one argument is `NaN`, so
-  `relu(f64::NAN)` also returns zero.
+  Calling `relu(f64::NAN)` also returns zero.
 - Leaky ReLU keeps a slope of `0.01` for negative inputs. For example, an
   input of `-2.0` produces `-0.02`.
 
@@ -33,7 +32,6 @@ entry, then [`Array2::dot`] multiplies the result by the weight matrix. Iteratin
 
 [`Array2::dot`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.dot-1
 [`f64::exp`]: https://doc.rust-lang.org/std/primitive.f64.html#method.exp
-[`f64::max`]: https://doc.rust-lang.org/std/primitive.f64.html#method.max
 [`f64::tanh`]: https://doc.rust-lang.org/std/primitive.f64.html#method.tanh
 [`mapv`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.mapv
 [`rows`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.rows
