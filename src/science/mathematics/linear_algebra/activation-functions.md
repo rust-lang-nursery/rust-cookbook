@@ -7,10 +7,9 @@ five functions in this example operate on one `f64` at a time.
 
 - The Heaviside step returns zero for negative inputs and one for positive
   inputs. This example defines the value at zero as one.
-- The sigmoid maps inputs to values between zero and one. For negative `x`,
-  multiplying the numerator and denominator of `1 / (1 + exp(-x))` by `exp(x)`
-  gives `exp(x) / (1 + exp(x))`. Both branches call [`f64::exp`] with a
-  nonpositive argument to avoid overflow.
+- The sigmoid maps inputs to values between zero and one. It uses one of two
+  equivalent forms depending on the sign of `x`, so [`f64::exp`] never
+  overflows.
 - The hyperbolic tangent, [`f64::tanh`], maps inputs to values between −1 and 1.
 - The rectified linear unit (ReLU) replaces negative inputs with zero.
   [`f64::max`] returns the other argument when one argument is `NaN`, so
@@ -19,10 +18,8 @@ five functions in this example operate on one `f64` at a time.
   input of `-2.0` produces `-0.02`.
 
 Softmax converts a slice of finite scores into probabilities that sum to one.
-Subtracting the largest score from every score scales all exponential weights
-by the same factor, which cancels during normalization. The largest weight is
-then `exp(0) = 1`, so no weight can overflow and the sum is at least one.
-An empty slice produces an empty vector.
+Subtracting the largest score first keeps [`f64::exp`] from overflowing and
+does not change the result. An empty slice produces an empty vector.
 
 Each row of `hidden` represents one example. [`mapv`] applies ReLU to every
 entry, then [`Array2::dot`] multiplies the result by the weight matrix. Iterating over
