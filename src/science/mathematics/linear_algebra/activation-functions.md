@@ -22,12 +22,17 @@ Softmax converts a slice of finite scores into probabilities that sum to one.
 Subtracting the largest score first keeps [`f64::exp`] from overflowing and
 does not change the result. An empty slice produces an empty vector.
 
-Each row of `hidden` represents one example. [`mapv`] applies ReLU to every
-entry, then [`Array2::dot`] multiplies the result by the weight matrix. Iterating over
-[`rows`] lets softmax normalize each example's scores independently.
+`main` applies every function to the same `inputs` array, using [`mapv`] for
+the elementwise functions and softmax for the whole array, so the outputs can
+be compared side by side.
+
+It then runs a small layer. Each row of `hidden` represents one example.
+`output_probabilities` applies ReLU to every entry, multiplies the result by
+`weights` with [`Array2::dot`], and iterates over [`rows`] so softmax
+normalizes each example's scores independently.
 
 ```rust
-{{#include ../../../../crates/science/linear_algebra/src/bin/activation_functions.rs::62 }}
+{{#include ../../../../crates/science/linear_algebra/src/bin/activation_functions.rs::64 }}
 ```
 
 [`Array2::dot`]: https://docs.rs/ndarray/*/ndarray/struct.ArrayBase.html#method.dot-1

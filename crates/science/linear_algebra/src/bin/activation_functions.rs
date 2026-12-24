@@ -1,4 +1,4 @@
-use ndarray::array;
+use ndarray::{Array2, array};
 
 fn heaviside(x: f64) -> f64 {
     if x < 0.0 { 0.0 } else { 1.0 }
@@ -37,10 +37,8 @@ fn softmax(scores: &[f64]) -> Vec<f64> {
     weights
 }
 
-fn output_probabilities() -> Vec<Vec<f64>> {
-    let hidden = array![[2.0, -1.0], [-3.0, 1.0]];
-    let weights = array![[1.0, 0.5, 0.0], [0.0, 1.0, 2.0]];
-    let scores = hidden.mapv(relu).dot(&weights);
+fn output_probabilities(hidden: &Array2<f64>, weights: &Array2<f64>) -> Vec<Vec<f64>> {
+    let scores = hidden.mapv(relu).dot(weights);
     scores
         .rows()
         .into_iter()
@@ -49,16 +47,20 @@ fn output_probabilities() -> Vec<Vec<f64>> {
 }
 
 fn main() {
-    for x in [-1.0, 0.0, 1.0] {
-        println!("x = {x}, step = {}, sigmoid = {}", heaviside(x), sigmoid(x));
-        println!(
-            "tanh = {}, ReLU = {}, leaky ReLU = {}",
-            tanh(x),
-            relu(x),
-            leaky_relu(x)
-        );
+    let inputs = array![-2.0, -1.0, 0.0, 1.0, 2.0];
+    println!("inputs:     {inputs}");
+    println!("step:       {}", inputs.mapv(heaviside));
+    println!("sigmoid:    {:.3}", inputs.mapv(sigmoid));
+    println!("tanh:       {:.3}", inputs.mapv(tanh));
+    println!("ReLU:       {}", inputs.mapv(relu));
+    println!("leaky ReLU: {}", inputs.mapv(leaky_relu));
+    println!("softmax:    {:.3?}", softmax(&inputs.to_vec()));
+
+    let hidden = array![[2.0, -1.0], [-3.0, 1.0]];
+    let weights = array![[1.0, 0.5, 0.0], [0.0, 1.0, 2.0]];
+    for (example, probabilities) in output_probabilities(&hidden, &weights).iter().enumerate() {
+        println!("example {example}: {probabilities:.3?}");
     }
-    println!("Output probabilities: {:?}", output_probabilities());
 }
 
 #[cfg(test)]
@@ -102,7 +104,9 @@ mod tests {
 
     #[test]
     fn each_row_is_normalized_independently() {
-        let rows = output_probabilities();
+        let hidden = array![[2.0, -1.0], [-3.0, 1.0]];
+        let weights = array![[1.0, 0.5, 0.0], [0.0, 1.0, 2.0]];
+        let rows = output_probabilities(&hidden, &weights);
         assert_eq!(rows.len(), 2);
         for row in &rows {
             assert_eq!(row.len(), 3);
