@@ -6,7 +6,9 @@ An activation function transforms the weighted input of a neuron. The first
 five functions in this example operate on one `f64` at a time.
 
 - The Heaviside step returns zero for negative inputs and one for positive
-  inputs. This example defines the value at zero as one.
+  inputs. This example defines the value at zero as one. Because `NaN < 0.0`
+  is false, `heaviside(f64::NAN)` also returns one, so check for `NaN` first
+  if your inputs can contain it.
 - The sigmoid maps inputs to values between zero and one. It uses one of two
   equivalent forms depending on the sign of `x`, so [`f64::exp`] never
   overflows.
