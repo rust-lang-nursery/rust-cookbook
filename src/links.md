@@ -185,6 +185,8 @@ Keep lines sorted.
 [rodio]: https://docs.rs/rodio/
 [rusqlite-badge]: https://img.shields.io/crates/v/rusqlite.svg?label=rusqlite
 [rusqlite]: https://crates.io/crates/rusqlite/
+[rust-decimal-badge]: https://img.shields.io/crates/v/rust_decimal.svg?label=rust_decimal
+[rust-decimal]: https://docs.rs/rust_decimal/*/rust_decimal/
 [same_file-badge]: https://img.shields.io/crates/v/same_file.svg?label=same_file
 [same_file]: https://docs.rs/same-file/
 [scraper-badge]: https://img.shields.io/crates/v/scraper.svg?label=scraper

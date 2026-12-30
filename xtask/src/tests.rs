@@ -70,6 +70,7 @@ fn cargo_test_workspace() -> Result<(), Box<dyn Error>> {
 
 fn spellcheck() -> Result<(), Box<dyn Error>> {
     let status = Command::new("./ci/spellcheck.sh")
+        .arg("list")
         .current_dir(project_root())
         .status()?;
 

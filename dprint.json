@@ -9,7 +9,8 @@
   "excludes": [
     "**/node_modules",
     "**/*-lock.json",
-    "crates/development_tools/build_tools/cc_bundled_cpp/src/foo.cpp"
+    "crates/development_tools/build_tools/cc_bundled_cpp/src/foo.cpp",
+    "crates/ffi/cbindgen/include/geometry.h"
   ],
   "plugins": [
     "npm:@dprint/typescript@0.104.2",
