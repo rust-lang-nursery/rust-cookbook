@@ -9,6 +9,7 @@ No worries if anything in these lists is unclear. Just submit the PR and ask awa
 ### Things to check before submitting a PR
 
 - [ ] the tests are passing locally with `cargo xtask test all`
+- [ ] files are formatted with `dprint fmt` (or `cargo xtask fmt`, which also runs `cargo fmt`)
 - [ ] commits are squashed into one and rebased to latest master
 - [ ] PR contains correct "fixes #ISSUE_ID" clause to autoclose the issue on PR merge
   - if issue does not exist consider creating it or remove the clause

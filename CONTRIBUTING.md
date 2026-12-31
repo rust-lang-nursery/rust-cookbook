@@ -17,8 +17,8 @@ git clone https://github.com/rust-lang-nursery/rust-cookbook.git
 cd rust-cookbook
 ```
 
-Cookbook is built with [mdBook], spell checked with aspell, and link checked
-with lychee. To install these automatically, run:
+Cookbook is built with [mdBook], spell checked with aspell, link checked
+with lychee, and formatted with dprint. To install these automatically, run:
 
 ```sh
 cargo xtask install-tools
@@ -29,6 +29,7 @@ Alternatively, you can manually install with:
 ```sh
 cargo install --version "=$(cat .mdbook-version)" --locked mdbook
 cargo install --version "=$(cat .lychee-version)" --locked lychee
+cargo install --locked dprint
 ```
 
 Then install aspell with your package manager. On Debian:
