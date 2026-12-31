@@ -1,6 +1,6 @@
 ## Create a base URL by removing path segments
 
-[![url-badge]][url] [![cat-net-badge]][cat-net]
+[![url-badge]][url] [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming]
 
 A base URL includes a protocol and a domain. Base URLs have no folders,
 files or query strings. Each of those items are stripped out of the given

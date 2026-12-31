@@ -65,6 +65,8 @@ Keep lines sorted.
 [cat-text-processing]: https://crates.io/categories/text-processing
 [cat-wasm-badge]: https://img.shields.io/badge/wasm--x.svg?style=social
 [cat-wasm]: https://crates.io/categories/wasm
+[cat-web-programming-badge]: https://img.shields.io/badge/web_programming--x.svg?style=social
+[cat-web-programming]: https://crates.io/categories/web-programming
 
 <!-- Crates -->
 

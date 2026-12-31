@@ -1,6 +1,6 @@
 ## Extract the URL origin (scheme / host / port)
 
-[![url-badge]][url] [![cat-net-badge]][cat-net]
+[![url-badge]][url] [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming]
 
 The [`Url`] struct exposes various methods to extract information about the URL
 it represents.
