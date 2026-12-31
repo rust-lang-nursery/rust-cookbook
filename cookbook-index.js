@@ -28,7 +28,7 @@ window.COOKBOOK_INDEX = {
     ["Safety-Critical Rust", "safety_critical.html", ["data structures", "no std", "rust patterns"]],
     ["Science", "science.html", ["mathematics", "science"]],
     ["Text Processing", "text.html", ["text processing"]],
-    ["Web Programming", "web.html", ["encoding", "filesystem", "net"]],
+    ["Web Programming", "web.html", ["encoding", "filesystem", "net", "web programming"]],
     ["WebAssembly", "wasm.html", ["wasm"]]
   ],
   "groups": [
