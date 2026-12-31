@@ -12,11 +12,11 @@
 
 | Recipe                                                                   | Crates              | Categories                  |
 | ------------------------------------------------------------------------ | ------------------- | --------------------------- |
-| [Parse a URL from a string to a `Url` type][ex-url-parse]                | [![url-badge]][url] | [![cat-net-badge]][cat-net] |
-| [Create a base URL by removing path segments][ex-url-base]               | [![url-badge]][url] | [![cat-net-badge]][cat-net] |
-| [Create new URLs from a base URL][ex-url-new-from-base]                  | [![url-badge]][url] | [![cat-net-badge]][cat-net] |
-| [Extract the URL origin (scheme / host / port)][ex-url-origin]           | [![url-badge]][url] | [![cat-net-badge]][cat-net] |
-| [Remove fragment identifiers and query pairs from a URL][ex-url-rm-frag] | [![url-badge]][url] | [![cat-net-badge]][cat-net] |
+| [Parse a URL from a string to a `Url` type][ex-url-parse]                | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
+| [Create a base URL by removing path segments][ex-url-base]               | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
+| [Create new URLs from a base URL][ex-url-new-from-base]                  | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
+| [Extract the URL origin (scheme / host / port)][ex-url-origin]           | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
+| [Remove fragment identifiers and query pairs from a URL][ex-url-rm-frag] | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
 
 **Media Types (MIME)**
 

@@ -1,6 +1,6 @@
 ## Remove fragment identifiers and query pairs from a URL
 
-[![url-badge]][url] [![cat-net-badge]][cat-net]
+[![url-badge]][url] [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming]
 
 Parses [`Url`] and slices it with [`url::Position`] to strip unneeded URL parts.
 

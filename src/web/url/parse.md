@@ -1,6 +1,6 @@
 ## Parse a URL from a string to a `Url` type
 
-[![url-badge]][url] [![cat-net-badge]][cat-net]
+[![url-badge]][url] [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming]
 
 The [`parse`] method from the `url` crate validates and parses a `&str` into a
 [`Url`] struct. The input string may be malformed so this method returns

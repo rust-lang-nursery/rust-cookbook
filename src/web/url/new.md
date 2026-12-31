@@ -1,6 +1,6 @@
 ## Create new URLs from a base URL
 
-[![url-badge]][url] [![cat-net-badge]][cat-net]
+[![url-badge]][url] [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming]
 
 The [`join`] method creates a new URL from a base and relative path.
 
