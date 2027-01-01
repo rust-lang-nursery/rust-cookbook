@@ -222,6 +222,7 @@ lazylock
 LazyLock
 leptos
 Leptos
+lettre
 LevelFilter
 libc
 libhello
@@ -351,6 +352,8 @@ SetLoggerError
 SigningKey
 simd
 SIMD
+smtp
+SMTP
 SocketAddrV
 spsc
 sqlite

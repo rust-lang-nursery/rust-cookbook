@@ -79,8 +79,9 @@ fn print_help() {
     eprintln!(
         "  check-all                    - Run all the checks, as close as possible to how CI does it."
 );
+    eprintln!("  install-tools                - Install development tools for check-all.");
     eprintln!("  fmt [--check]                - Format the code and prose in the crate.");
-    eprintln!("  clippy [--check]             - Lint the Rust code in the crate.");
+    eprintln!("  clippy                       - Lint the Rust code in the crate.");
     eprintln!(
         "  test [all|cargo|spellcheck|link|workspace]    - Run the tests. Use 'all' to run all tests (default), or specify individual tests."
     );
@@ -94,9 +95,9 @@ fn print_help() {
     eprintln!();
     eprintln!("Examples:");
     eprintln!("  cargo xtask test");
-    eprintln!("  cargo xtask test all");
+    eprintln!("  cargo xtask check-all");
     eprintln!("  cargo xtask test cargo");
     eprintln!("  cargo xtask book");
     eprintln!("  cargo xtask book serve");
-    eprintln!("  cargo xtask fmt-md --check");
+    eprintln!("  cargo xtask install-tools");
 }

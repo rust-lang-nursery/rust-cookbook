@@ -20,6 +20,7 @@ members = [
   "crates/file/*",
   "crates/hardware/*",
   "crates/multimedia/*",
+  "crates/net/lettre",
   "crates/parsing/*",
   "crates/playground",
   "crates/safety_critical/*",

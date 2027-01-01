@@ -23,10 +23,17 @@
 | [Classify an IP address][ex-addr-classify]                 | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 | [Bind for both IPv4 and IPv6][ex-addr-dual-stack]          | [![std-badge]][std] | [![cat-net-badge]][cat-net] |
 
+**Email**
+
+| Recipe                                   | Crates                    | Categories                                                  |
+| ---------------------------------------- | ------------------------- | ----------------------------------------------------------- |
+| [Send an email over SMTP][ex-send-email] | [![lettre-badge]][lettre] | [![cat-net-badge]][cat-net] [![cat-email-badge]][cat-email] |
+
 [ex-addr-classify]: net/addresses.html#classify-an-ip-address
 [ex-addr-dual-stack]: net/addresses.html#bind-for-both-ipv4-and-ipv6
 [ex-addr-hostname]: net/addresses.html#resolve-a-hostname-to-socket-addresses
 [ex-random-port-tcp]: net/tcp.html#listen-on-unused-port-tcpip
+[ex-send-email]: net/email.html#send-an-email-over-smtp
 [ex-tcp-client]: net/tcp.html#tcp-client
 [ex-tcp-connect-timeout]: net/tcp.html#tcp-connect-with-a-timeout
 [ex-tcp-echo-server]: net/tcp.html#tcp-echo-server
