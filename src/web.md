@@ -10,8 +10,8 @@
 
 **Uniform Resource Locations (URL)**
 
-| Recipe                                                                   | Crates              | Categories                  |
-| ------------------------------------------------------------------------ | ------------------- | --------------------------- |
+| Recipe                                                                   | Crates              | Categories                                                                      |
+| ------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------- |
 | [Parse a URL from a string to a `Url` type][ex-url-parse]                | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
 | [Create a base URL by removing path segments][ex-url-base]               | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |
 | [Create new URLs from a base URL][ex-url-new-from-base]                  | [![url-badge]][url] | [![cat-net-badge]][cat-net] [![cat-web-programming-badge]][cat-web-programming] |

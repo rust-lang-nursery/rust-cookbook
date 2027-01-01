@@ -41,6 +41,7 @@ fn main() -> Result<(), std::io::Error> {
     Ok(())
 }
 ```
+
 [`Builder::into_inner`] is called to signal the end of the tar archive. [`GzEncoder::finish`] then completes the gzip stream.
 
 The default behavior of [`tar::Builder`] differs from the GNU `tar` utility's defaults [tar(1)],

@@ -31,11 +31,11 @@
 
 **Statistics and Miscellaneous**
 
-| Recipe                                                | Crates              | Categories                          |
-| ----------------------------------------------------- | ------------------- | ----------------------------------- |
-| [Measures of central tendency][ex-central-tendency]   | [![std-badge]][std] | [![cat-science-badge]][cat-science] |
-| [Computing standard deviation][ex-standard-deviation] | [![std-badge]][std] | [![cat-science-badge]][cat-science] |
-| [Big integers][big-integers]                          | [![num-badge]][num] | [![cat-science-badge]][cat-science] |
+| Recipe                                                   | Crates                                | Categories                          |
+| -------------------------------------------------------- | ------------------------------------- | ----------------------------------- |
+| [Measures of central tendency][ex-central-tendency]      | [![std-badge]][std]                   | [![cat-science-badge]][cat-science] |
+| [Computing standard deviation][ex-standard-deviation]    | [![std-badge]][std]                   | [![cat-science-badge]][cat-science] |
+| [Big integers][big-integers]                             | [![num-badge]][num]                   | [![cat-science-badge]][cat-science] |
 | [Balance a budget with fixed-precision decimals][budget] | [![rust-decimal-badge]][rust-decimal] | [![cat-science-badge]][cat-science] |
 
 [vector-norm]: science/mathematics/linear_algebra.html#vector-norm
