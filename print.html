@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5fc9ad84.js";
+            window.path_to_searchindex_js = "searchindex-bd564619.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-18f0ea98.js"></script>
+        <script src="toc-54d766ce.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -10531,6 +10531,18 @@ Keep lines sorted.
 </tbody>
 </table>
 </div>
+<p id="group-email"><strong>Email</strong></p>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Recipe</th><th>Crates</th><th>Categories</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#send-an-email-over-smtp">Send an email over SMTP</a></td><td><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/lettre/" title="Open lettre on docs.rs">lettre</a><button type="button" class="crate-chip-copy" data-copy="lettre = &quot;0.11&quot;" title="Copy lettre = &quot;0.11&quot;" aria-label="Copy lettre = &quot;0.11&quot;"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/lettre/lettre" title="Open lettre source repository" aria-label="lettre source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span></td><td><a class="crate-chip cat-chip" href="https://crates.io/categories/network-programming">Net</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/email">Email</a></td></tr>
+</tbody>
+</table>
+</div>
 <!--
 Links, in a few categories. Follow the existing structure.
 Keep lines sorted.
@@ -10918,6 +10930,52 @@ fn main() -&gt; io::Result&lt;()&gt; {
     println!("listening on {addr}");
     Ok(())
 }</code></pre>
+<!--
+Links, in a few categories. Follow the existing structure.
+Keep lines sorted.
+-->
+<!-- Categories -->
+<!-- Crates -->
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="send-an-email-over-smtp"><a class="header" href="#send-an-email-over-smtp">Send an email over SMTP</a></h1>
+<p><span class="crate-chip"><a class="crate-chip-name" href="https://docs.rs/lettre/" title="Open lettre on docs.rs">lettre</a><button type="button" class="crate-chip-copy" data-copy="lettre = { version = &quot;0.11&quot;, features = [&quot;aws-lc-rs&quot;, &quot;builder&quot;, &quot;rustls&quot;, &quot;rustls-platform-verifier&quot;, &quot;smtp-transport&quot;] }" title="Copy lettre = { version = &quot;0.11&quot;, features = [&quot;aws-lc-rs&quot;, &quot;builder&quot;, &quot;rustls&quot;, &quot;rustls-platform-verifier&quot;, &quot;smtp-transport&quot;] }" aria-label="Copy lettre = { version = &quot;0.11&quot;, features = [&quot;aws-lc-rs&quot;, &quot;builder&quot;, &quot;rustls&quot;, &quot;rustls-platform-verifier&quot;, &quot;smtp-transport&quot;] }"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H8.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V7A.5.5 0 0 1 2 6.5h1V5H2z" /></svg></button><a class="crate-chip-repo" href="https://github.com/lettre/lettre" title="Open lettre source repository" aria-label="lettre source repository"><svg viewbox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a></span> <a class="crate-chip cat-chip" href="https://crates.io/categories/network-programming">Net</a> <a class="crate-chip cat-chip" href="https://crates.io/categories/email">Email</a></p>
+<p>Builds a plain text email with <a href="https://docs.rs/lettre/*/lettre/message/struct.Message.html#method.builder"><code>Message::builder</code></a> and sends it through an
+authenticated SMTP server. <a href="https://docs.rs/lettre/*/lettre/transport/smtp/struct.SmtpTransport.html#method.relay"><code>SmtpTransport::relay</code></a> connects over TLS on port 465,
+and <a href="https://docs.rs/lettre/*/lettre/transport/smtp/authentication/struct.Credentials.html"><code>Credentials</code></a> collects the username and password. The <a href="https://docs.rs/lettre/*/lettre/trait.Transport.html"><code>Transport</code></a> trait
+provides <a href="https://docs.rs/lettre/*/lettre/trait.Transport.html#method.send"><code>send</code></a>, which returns an error if the server rejects the message.</p>
+<p>Using <code>aws-lc-rs</code> as the backend, <code>rustls</code> offers a hybrid post-quantum key exchange, if the server supports it. Building <code>aws-lc-rs</code> requires a C compiler.</p>
+<blockquote>
+<p>This recipe requires the <a href="https://docs.rs/crate/lettre/*/features#aws-lc-rs"><code>aws-lc-rs</code></a>, <a href="https://docs.rs/crate/lettre/*/features#builder"><code>builder</code></a>, <a href="https://docs.rs/crate/lettre/*/features#rustls"><code>rustls</code></a>, <a href="https://docs.rs/crate/lettre/*/features#rustls-platform-verifier"><code>rustls-platform-verifier</code></a> and <a href="https://docs.rs/crate/lettre/*/features#smtp-transport"><code>smtp-transport</code></a> feature flags of <code>lettre</code> to be enabled in <code>Cargo.toml</code>. Set <code>default-features = false</code> to exclude <code>native-tls</code>.</p>
+</blockquote>
+<pre class="playground"><code class="language-rust edition2024 no_run">use std::env;
+use std::error::Error;
+
+use lettre::transport::smtp::authentication::Credentials;
+use lettre::{Message, SmtpTransport, Transport};
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let server = env::var("SMTP_SERVER")?;
+    let username = env::var("SMTP_USERNAME")?;
+    let password = env::var("SMTP_PASSWORD")?;
+
+    let email = Message::builder()
+        .from("Ferris &lt;ferris@example.com&gt;".parse()?)
+        .to("Corro &lt;corro@example.com&gt;".parse()?)
+        .subject("Hello from Rust")
+        .body(String::from("This email was sent with lettre."))?;
+
+    let mailer = SmtpTransport::relay(&amp;server)?
+        .credentials(Credentials::new(username, password))
+        .build();
+
+    mailer.send(&amp;email)?;
+    println!("Email sent");
+
+    Ok(())
+}</code></pre>
+<p>Set <code>SMTP_SERVER</code>, <code>SMTP_USERNAME</code> and <code>SMTP_PASSWORD</code> before running the
+example, and replace the <code>from</code> and <code>to</code> addresses with your own. For a server
+that expects STARTTLS on port 587, use <a href="https://docs.rs/lettre/*/lettre/transport/smtp/struct.SmtpTransport.html#method.starttls_relay"><code>SmtpTransport::starttls_relay</code></a> instead.</p>
 <!--
 Links, in a few categories. Follow the existing structure.
 Keep lines sorted.
