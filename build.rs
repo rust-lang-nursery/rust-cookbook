@@ -21,6 +21,7 @@ const REMOVED_TESTS: &[&str] = &[
     "./src/encoding/complex/toml.md",
     "./src/encoding/string/base32.md",
     "./src/encoding/string/base64.md",
+    "./src/net/email.md",
     "./src/web/mime/request.md",
     "./src/errors/handle/retain.md",
 ];

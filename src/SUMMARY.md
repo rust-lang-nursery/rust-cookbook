@@ -90,6 +90,7 @@
   - [TCP](net/tcp.md)
   - [UDP](net/udp.md)
   - [Addresses](net/addresses.md)
+  - [Send an email over SMTP](net/email.md)
 - [Operating System](os.md)
   - [External Command](os/external.md)
 - [Parsing](parsing.md)

@@ -58,6 +58,7 @@ updates:
       - "/crates/multimedia/audio"
       - "/crates/multimedia/image"
       - "/crates/multimedia/playback"
+      - "/crates/net/lettre"
       - "/crates/parsing/nom"
       - "/crates/parsing/pest"
       - "/crates/parsing/winnow"
