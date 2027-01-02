@@ -1,6 +1,6 @@
 ## Parse and format a datetime with format descriptions
 
-[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time]
+[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time] [![cat-value-formatting-badge]][cat-value-formatting]
 
 Parses an RFC 3339 string with [`OffsetDateTime::parse`] and [`Rfc3339`].
 Custom patterns are written with the [`format_description!`] macro, so a typo

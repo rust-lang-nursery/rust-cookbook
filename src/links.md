@@ -65,6 +65,8 @@ Keep lines sorted.
 [cat-science]: https://crates.io/categories/science
 [cat-text-processing-badge]: https://img.shields.io/badge/text_processing--x.svg?style=social
 [cat-text-processing]: https://crates.io/categories/text-processing
+[cat-value-formatting-badge]: https://img.shields.io/badge/value_formatting--x.svg?style=social
+[cat-value-formatting]: https://crates.io/categories/value-formatting
 [cat-wasm-badge]: https://img.shields.io/badge/wasm--x.svg?style=social
 [cat-wasm]: https://crates.io/categories/wasm
 [cat-web-programming-badge]: https://img.shields.io/badge/web_programming--x.svg?style=social

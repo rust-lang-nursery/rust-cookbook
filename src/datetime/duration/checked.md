@@ -1,6 +1,6 @@
 ## Perform checked date and time calculations with Duration
 
-[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time]
+[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time] [![cat-value-formatting-badge]][cat-value-formatting]
 
 Adds a [`Duration`] with [`OffsetDateTime::checked_add`], which returns `None`
 on overflow. A [`Duration`] is an exact length of time, so a day is always 24

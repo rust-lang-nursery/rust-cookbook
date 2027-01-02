@@ -1,6 +1,6 @@
 ## Convert date to UNIX timestamp and vice versa
 
-[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time]
+[![time-badge]][time] [![cat-date-and-time-badge]][cat-date-and-time] [![cat-value-formatting-badge]][cat-value-formatting]
 
 Converts a date and time given with the [`datetime!`] macro to a [UNIX timestamp]
 using [`OffsetDateTime::unix_timestamp`]. Then it calculates what the date was
